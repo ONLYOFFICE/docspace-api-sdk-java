@@ -141,7 +141,7 @@ public class PreferencesApi extends BaseApi {
    * REST API Reference for aiPreferencesGetDeepMode Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-preferences-get-deep-mode/
    *
-   * @param entityId The DocSpace entity the request is scoped to - the room, folder or agent workspace the chat is invoked from. Omit for the portal-wide scope. (optional)
+   * @param entityId The DocSpace folder the request names. For a chat it is the AI project the chat runs in, and is omitted outside a project; the settings operations accept it for the room the client is in, which has to be one the caller can open, but their data is kept per user and portal, not per room. (optional)
    * @return Boolean
    * @throws ApiException if fails to make API call
    */
@@ -157,7 +157,7 @@ public class PreferencesApi extends BaseApi {
    * REST API Reference for aiPreferencesGetDeepMode Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-preferences-get-deep-mode/
    *
-   * @param entityId The DocSpace entity the request is scoped to - the room, folder or agent workspace the chat is invoked from. Omit for the portal-wide scope. (optional)
+   * @param entityId The DocSpace folder the request names. For a chat it is the AI project the chat runs in, and is omitted outside a project; the settings operations accept it for the room the client is in, which has to be one the caller can open, but their data is kept per user and portal, not per room. (optional)
    * @param additionalHeaders additionalHeaders for this call
    * @return Boolean
    * @throws ApiException if fails to make API call
@@ -220,7 +220,7 @@ public class PreferencesApi extends BaseApi {
    * REST API Reference for aiPreferencesGetReasoningLevel Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-preferences-get-reasoning-level/
    *
-   * @param entityId The DocSpace entity the request is scoped to - the room, folder or agent workspace the chat is invoked from. Omit for the portal-wide scope. (optional)
+   * @param entityId The DocSpace folder the request names. For a chat it is the AI project the chat runs in, and is omitted outside a project; the settings operations accept it for the room the client is in, which has to be one the caller can open, but their data is kept per user and portal, not per room. (optional)
    * @return AiReasoningLevel
    * @throws ApiException if fails to make API call
    */
@@ -236,7 +236,7 @@ public class PreferencesApi extends BaseApi {
    * REST API Reference for aiPreferencesGetReasoningLevel Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-preferences-get-reasoning-level/
    *
-   * @param entityId The DocSpace entity the request is scoped to - the room, folder or agent workspace the chat is invoked from. Omit for the portal-wide scope. (optional)
+   * @param entityId The DocSpace folder the request names. For a chat it is the AI project the chat runs in, and is omitted outside a project; the settings operations accept it for the room the client is in, which has to be one the caller can open, but their data is kept per user and portal, not per room. (optional)
    * @param additionalHeaders additionalHeaders for this call
    * @return AiReasoningLevel
    * @throws ApiException if fails to make API call
@@ -299,7 +299,7 @@ public class PreferencesApi extends BaseApi {
    * REST API Reference for aiPreferencesGetToolPermissionMode Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-preferences-get-tool-permission-mode/
    *
-   * @param entityId The DocSpace entity the request is scoped to - the room, folder or agent workspace the chat is invoked from. Omit for the portal-wide scope. (optional)
+   * @param entityId The DocSpace folder the request names. For a chat it is the AI project the chat runs in, and is omitted outside a project; the settings operations accept it for the room the client is in, which has to be one the caller can open, but their data is kept per user and portal, not per room. (optional)
    * @return AiChatToolPermissionMode
    * @throws ApiException if fails to make API call
    */
@@ -315,7 +315,7 @@ public class PreferencesApi extends BaseApi {
    * REST API Reference for aiPreferencesGetToolPermissionMode Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-preferences-get-tool-permission-mode/
    *
-   * @param entityId The DocSpace entity the request is scoped to - the room, folder or agent workspace the chat is invoked from. Omit for the portal-wide scope. (optional)
+   * @param entityId The DocSpace folder the request names. For a chat it is the AI project the chat runs in, and is omitted outside a project; the settings operations accept it for the room the client is in, which has to be one the caller can open, but their data is kept per user and portal, not per room. (optional)
    * @param additionalHeaders additionalHeaders for this call
    * @return AiChatToolPermissionMode
    * @throws ApiException if fails to make API call
@@ -378,7 +378,7 @@ public class PreferencesApi extends BaseApi {
    * REST API Reference for aiPreferencesIsDeepModeSet Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-preferences-is-deep-mode-set/
    *
-   * @param entityId The DocSpace entity the request is scoped to - the room, folder or agent workspace the chat is invoked from. Omit for the portal-wide scope. (optional)
+   * @param entityId The DocSpace folder the request names. For a chat it is the AI project the chat runs in, and is omitted outside a project; the settings operations accept it for the room the client is in, which has to be one the caller can open, but their data is kept per user and portal, not per room. (optional)
    * @return Boolean
    * @throws ApiException if fails to make API call
    */
@@ -394,7 +394,7 @@ public class PreferencesApi extends BaseApi {
    * REST API Reference for aiPreferencesIsDeepModeSet Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-preferences-is-deep-mode-set/
    *
-   * @param entityId The DocSpace entity the request is scoped to - the room, folder or agent workspace the chat is invoked from. Omit for the portal-wide scope. (optional)
+   * @param entityId The DocSpace folder the request names. For a chat it is the AI project the chat runs in, and is omitted outside a project; the settings operations accept it for the room the client is in, which has to be one the caller can open, but their data is kept per user and portal, not per room. (optional)
    * @param additionalHeaders additionalHeaders for this call
    * @return Boolean
    * @throws ApiException if fails to make API call

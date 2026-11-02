@@ -31,12 +31,12 @@ import java.net.URI;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import org.openapitools.client.model.AiFileEntryDtoAllOfAvailableShareRights;
-import org.openapitools.client.model.AiFileEntryDtoAllOfSecurity;
-import org.openapitools.client.model.AiFileEntryDtoAllOfShareSettings;
 import org.openapitools.client.model.ApiDateTime;
 import org.openapitools.client.model.EmployeeDto;
 import org.openapitools.client.model.FileEntryBaseDto;
+import org.openapitools.client.model.FileEntryDtoAllOfAvailableShareRights;
+import org.openapitools.client.model.FileEntryDtoAllOfSecurity;
+import org.openapitools.client.model.FileEntryDtoAllOfShareSettings;
 import org.openapitools.client.model.FileEntryType;
 import org.openapitools.client.model.FileShare;
 import org.openapitools.client.model.FolderType;
@@ -71,6 +71,7 @@ import java.util.StringJoiner;
   ThirdPartyFileEntryDto.JSON_PROPERTY_EXPIRATION_DATE,
   ThirdPartyFileEntryDto.JSON_PROPERTY_IS_LINK_EXPIRED,
   ThirdPartyFileEntryDto.JSON_PROPERTY_ASSIGNED_METADATA_TEMPLATES,
+  ThirdPartyFileEntryDto.JSON_PROPERTY_HAS_METADATA_FIELDS,
   ThirdPartyFileEntryDto.JSON_PROPERTY_METADATA_MATCHES
 })
 
@@ -109,13 +110,13 @@ public class ThirdPartyFileEntryDto extends FileEntryBaseDto {
   @javax.annotation.Nullable  protected Boolean canShare;
 
   public static final String JSON_PROPERTY_SHARE_SETTINGS = "shareSettings";
-  @javax.annotation.Nullable  protected JsonNullable<AiFileEntryDtoAllOfShareSettings> shareSettings = JsonNullable.<AiFileEntryDtoAllOfShareSettings>undefined();
+  @javax.annotation.Nullable  protected JsonNullable<FileEntryDtoAllOfShareSettings> shareSettings = JsonNullable.<FileEntryDtoAllOfShareSettings>undefined();
 
   public static final String JSON_PROPERTY_SECURITY = "security";
-  @javax.annotation.Nullable  protected JsonNullable<AiFileEntryDtoAllOfSecurity> security = JsonNullable.<AiFileEntryDtoAllOfSecurity>undefined();
+  @javax.annotation.Nullable  protected JsonNullable<FileEntryDtoAllOfSecurity> security = JsonNullable.<FileEntryDtoAllOfSecurity>undefined();
 
   public static final String JSON_PROPERTY_AVAILABLE_SHARE_RIGHTS = "availableShareRights";
-  @javax.annotation.Nullable  protected JsonNullable<AiFileEntryDtoAllOfAvailableShareRights> availableShareRights = JsonNullable.<AiFileEntryDtoAllOfAvailableShareRights>undefined();
+  @javax.annotation.Nullable  protected JsonNullable<FileEntryDtoAllOfAvailableShareRights> availableShareRights = JsonNullable.<FileEntryDtoAllOfAvailableShareRights>undefined();
 
   public static final String JSON_PROPERTY_REQUEST_TOKEN = "requestToken";
   @javax.annotation.Nullable  protected JsonNullable<String> requestToken = JsonNullable.<String>undefined();
@@ -131,6 +132,9 @@ public class ThirdPartyFileEntryDto extends FileEntryBaseDto {
 
   public static final String JSON_PROPERTY_ASSIGNED_METADATA_TEMPLATES = "assignedMetadataTemplates";
   @javax.annotation.Nullable  protected JsonNullable<List<Integer>> assignedMetadataTemplates = JsonNullable.<List<Integer>>undefined();
+
+  public static final String JSON_PROPERTY_HAS_METADATA_FIELDS = "hasMetadataFields";
+  @javax.annotation.Nullable  protected JsonNullable<Boolean> hasMetadataFields = JsonNullable.<Boolean>undefined();
 
   public static final String JSON_PROPERTY_METADATA_MATCHES = "metadataMatches";
   @javax.annotation.Nullable  protected JsonNullable<List<MetadataMatchDto>> metadataMatches = JsonNullable.<List<MetadataMatchDto>>undefined();
@@ -350,8 +354,8 @@ public class ThirdPartyFileEntryDto extends FileEntryBaseDto {
     this.canShare = canShare;
   }
 
-  public ThirdPartyFileEntryDto shareSettings(@javax.annotation.Nullable AiFileEntryDtoAllOfShareSettings shareSettings) {
-    this.shareSettings = JsonNullable.<AiFileEntryDtoAllOfShareSettings>of(shareSettings);
+  public ThirdPartyFileEntryDto shareSettings(@javax.annotation.Nullable FileEntryDtoAllOfShareSettings shareSettings) {
+    this.shareSettings = JsonNullable.<FileEntryDtoAllOfShareSettings>of(shareSettings);
     
     return this;
   }
@@ -362,27 +366,27 @@ public class ThirdPartyFileEntryDto extends FileEntryBaseDto {
    */
   @javax.annotation.Nullable  @JsonIgnore
 
-  public AiFileEntryDtoAllOfShareSettings getShareSettings() {
+  public FileEntryDtoAllOfShareSettings getShareSettings() {
         return shareSettings.orElse(null);
   }
 
   @JsonProperty(value = JSON_PROPERTY_SHARE_SETTINGS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public JsonNullable<AiFileEntryDtoAllOfShareSettings> getShareSettings_JsonNullable() {
+  public JsonNullable<FileEntryDtoAllOfShareSettings> getShareSettings_JsonNullable() {
     return shareSettings;
   }
   
   @JsonProperty(JSON_PROPERTY_SHARE_SETTINGS)
-  public void setShareSettings_JsonNullable(JsonNullable<AiFileEntryDtoAllOfShareSettings> shareSettings) {
+  public void setShareSettings_JsonNullable(JsonNullable<FileEntryDtoAllOfShareSettings> shareSettings) {
     this.shareSettings = shareSettings;
   }
 
-  public void setShareSettings(@javax.annotation.Nullable AiFileEntryDtoAllOfShareSettings shareSettings) {
-    this.shareSettings = JsonNullable.<AiFileEntryDtoAllOfShareSettings>of(shareSettings);
+  public void setShareSettings(@javax.annotation.Nullable FileEntryDtoAllOfShareSettings shareSettings) {
+    this.shareSettings = JsonNullable.<FileEntryDtoAllOfShareSettings>of(shareSettings);
   }
 
-  public ThirdPartyFileEntryDto security(@javax.annotation.Nullable AiFileEntryDtoAllOfSecurity security) {
-    this.security = JsonNullable.<AiFileEntryDtoAllOfSecurity>of(security);
+  public ThirdPartyFileEntryDto security(@javax.annotation.Nullable FileEntryDtoAllOfSecurity security) {
+    this.security = JsonNullable.<FileEntryDtoAllOfSecurity>of(security);
     
     return this;
   }
@@ -393,27 +397,27 @@ public class ThirdPartyFileEntryDto extends FileEntryBaseDto {
    */
   @javax.annotation.Nullable  @JsonIgnore
 
-  public AiFileEntryDtoAllOfSecurity getSecurity() {
+  public FileEntryDtoAllOfSecurity getSecurity() {
         return security.orElse(null);
   }
 
   @JsonProperty(value = JSON_PROPERTY_SECURITY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public JsonNullable<AiFileEntryDtoAllOfSecurity> getSecurity_JsonNullable() {
+  public JsonNullable<FileEntryDtoAllOfSecurity> getSecurity_JsonNullable() {
     return security;
   }
   
   @JsonProperty(JSON_PROPERTY_SECURITY)
-  public void setSecurity_JsonNullable(JsonNullable<AiFileEntryDtoAllOfSecurity> security) {
+  public void setSecurity_JsonNullable(JsonNullable<FileEntryDtoAllOfSecurity> security) {
     this.security = security;
   }
 
-  public void setSecurity(@javax.annotation.Nullable AiFileEntryDtoAllOfSecurity security) {
-    this.security = JsonNullable.<AiFileEntryDtoAllOfSecurity>of(security);
+  public void setSecurity(@javax.annotation.Nullable FileEntryDtoAllOfSecurity security) {
+    this.security = JsonNullable.<FileEntryDtoAllOfSecurity>of(security);
   }
 
-  public ThirdPartyFileEntryDto availableShareRights(@javax.annotation.Nullable AiFileEntryDtoAllOfAvailableShareRights availableShareRights) {
-    this.availableShareRights = JsonNullable.<AiFileEntryDtoAllOfAvailableShareRights>of(availableShareRights);
+  public ThirdPartyFileEntryDto availableShareRights(@javax.annotation.Nullable FileEntryDtoAllOfAvailableShareRights availableShareRights) {
+    this.availableShareRights = JsonNullable.<FileEntryDtoAllOfAvailableShareRights>of(availableShareRights);
     
     return this;
   }
@@ -424,23 +428,23 @@ public class ThirdPartyFileEntryDto extends FileEntryBaseDto {
    */
   @javax.annotation.Nullable  @JsonIgnore
 
-  public AiFileEntryDtoAllOfAvailableShareRights getAvailableShareRights() {
+  public FileEntryDtoAllOfAvailableShareRights getAvailableShareRights() {
         return availableShareRights.orElse(null);
   }
 
   @JsonProperty(value = JSON_PROPERTY_AVAILABLE_SHARE_RIGHTS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public JsonNullable<AiFileEntryDtoAllOfAvailableShareRights> getAvailableShareRights_JsonNullable() {
+  public JsonNullable<FileEntryDtoAllOfAvailableShareRights> getAvailableShareRights_JsonNullable() {
     return availableShareRights;
   }
   
   @JsonProperty(JSON_PROPERTY_AVAILABLE_SHARE_RIGHTS)
-  public void setAvailableShareRights_JsonNullable(JsonNullable<AiFileEntryDtoAllOfAvailableShareRights> availableShareRights) {
+  public void setAvailableShareRights_JsonNullable(JsonNullable<FileEntryDtoAllOfAvailableShareRights> availableShareRights) {
     this.availableShareRights = availableShareRights;
   }
 
-  public void setAvailableShareRights(@javax.annotation.Nullable AiFileEntryDtoAllOfAvailableShareRights availableShareRights) {
-    this.availableShareRights = JsonNullable.<AiFileEntryDtoAllOfAvailableShareRights>of(availableShareRights);
+  public void setAvailableShareRights(@javax.annotation.Nullable FileEntryDtoAllOfAvailableShareRights availableShareRights) {
+    this.availableShareRights = JsonNullable.<FileEntryDtoAllOfAvailableShareRights>of(availableShareRights);
   }
 
   public ThirdPartyFileEntryDto requestToken(@javax.annotation.Nullable String requestToken) {
@@ -603,6 +607,37 @@ public class ThirdPartyFileEntryDto extends FileEntryBaseDto {
     this.assignedMetadataTemplates = JsonNullable.<List<Integer>>of(assignedMetadataTemplates);
   }
 
+  public ThirdPartyFileEntryDto hasMetadataFields(@javax.annotation.Nullable Boolean hasMetadataFields) {
+    this.hasMetadataFields = JsonNullable.<Boolean>of(hasMetadataFields);
+    
+    return this;
+  }
+
+  /**
+   * Whether the entry has a metadata field a user can see and fill, by hand or with the AI filling: a field of a  visible assigned template, or a custom field. False when the entry has no metadata, when its assigned templates  are all hidden, or when they have no fields. It says nothing about the values: it stays true once every field is  filled, and nothing about the caller's rights: writing the values still needs the right to edit the entry  (`security.Edit`). It cannot be derived from `assignedMetadataTemplates`, which lists hidden templates too and  never lists the custom fields. Present, with a value, in the folder listing and in the file and folder info  responses; absent in the other responses that carry an entry (the answer to a creation, an upload or a rename),  which do not compute it, and for an entry of a third-party storage, which has no metadata. The same flag is  answered by `GET api/2.0/files/metadata/file/{fileId}` and `GET api/2.0/files/metadata/folder/{folderId}`.
+   * @return hasMetadataFields
+   */
+  @javax.annotation.Nullable  @JsonIgnore
+
+  public Boolean getHasMetadataFields() {
+        return hasMetadataFields.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_HAS_METADATA_FIELDS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public JsonNullable<Boolean> getHasMetadataFields_JsonNullable() {
+    return hasMetadataFields;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_HAS_METADATA_FIELDS)
+  public void setHasMetadataFields_JsonNullable(JsonNullable<Boolean> hasMetadataFields) {
+    this.hasMetadataFields = hasMetadataFields;
+  }
+
+  public void setHasMetadataFields(@javax.annotation.Nullable Boolean hasMetadataFields) {
+    this.hasMetadataFields = JsonNullable.<Boolean>of(hasMetadataFields);
+  }
+
   public ThirdPartyFileEntryDto metadataMatches(@javax.annotation.Nullable List<MetadataMatchDto> metadataMatches) {
     this.metadataMatches = JsonNullable.<List<MetadataMatchDto>>of(metadataMatches);
     
@@ -670,6 +705,7 @@ public class ThirdPartyFileEntryDto extends FileEntryBaseDto {
         Objects.equals(this.expirationDate, thirdPartyFileEntryDto.expirationDate) &&
         equalsNullable(this.isLinkExpired, thirdPartyFileEntryDto.isLinkExpired) &&
         equalsNullable(this.assignedMetadataTemplates, thirdPartyFileEntryDto.assignedMetadataTemplates) &&
+        equalsNullable(this.hasMetadataFields, thirdPartyFileEntryDto.hasMetadataFields) &&
         equalsNullable(this.metadataMatches, thirdPartyFileEntryDto.metadataMatches) &&
         super.equals(o);
   }
@@ -680,7 +716,7 @@ public class ThirdPartyFileEntryDto extends FileEntryBaseDto {
 
   @Override
   public int hashCode() {
-    return Objects.hash(hashCodeNullable(id), hashCodeNullable(rootFolderId), hashCodeNullable(originId), hashCodeNullable(originRoomId), hashCodeNullable(originTitle), hashCodeNullable(originRoomTitle), canShare, hashCodeNullable(shareSettings), hashCodeNullable(security), hashCodeNullable(availableShareRights), hashCodeNullable(requestToken), hashCodeNullable(external), expirationDate, hashCodeNullable(isLinkExpired), hashCodeNullable(assignedMetadataTemplates), hashCodeNullable(metadataMatches), super.hashCode());
+    return Objects.hash(hashCodeNullable(id), hashCodeNullable(rootFolderId), hashCodeNullable(originId), hashCodeNullable(originRoomId), hashCodeNullable(originTitle), hashCodeNullable(originRoomTitle), canShare, hashCodeNullable(shareSettings), hashCodeNullable(security), hashCodeNullable(availableShareRights), hashCodeNullable(requestToken), hashCodeNullable(external), expirationDate, hashCodeNullable(isLinkExpired), hashCodeNullable(assignedMetadataTemplates), hashCodeNullable(hasMetadataFields), hashCodeNullable(metadataMatches), super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -710,6 +746,7 @@ public class ThirdPartyFileEntryDto extends FileEntryBaseDto {
     sb.append("    expirationDate: ").append(toIndentedString(expirationDate)).append("\n");
     sb.append("    isLinkExpired: ").append(toIndentedString(isLinkExpired)).append("\n");
     sb.append("    assignedMetadataTemplates: ").append(toIndentedString(assignedMetadataTemplates)).append("\n");
+    sb.append("    hasMetadataFields: ").append(toIndentedString(hasMetadataFields)).append("\n");
     sb.append("    metadataMatches: ").append(toIndentedString(metadataMatches)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -1084,6 +1121,16 @@ public class ThirdPartyFileEntryDto extends FileEntryBaseDto {
           // Should never happen, UTF-8 is always supported
           throw new RuntimeException(e);
         }
+      }
+    }
+
+    // add `hasMetadataFields` to the URL query string
+    if (getHasMetadataFields() != null) {
+      try {
+        joiner.add(String.format("%shasMetadataFields%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getHasMetadataFields()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
       }
     }
 

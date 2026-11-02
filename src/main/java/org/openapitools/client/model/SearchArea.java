@@ -30,7 +30,7 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 /**
- * [Active - Active, Archive - Archive, Any - Any, RecentByLinks - Recent by links, Templates - Template, Knowledge - Knowledge, ResultStorage - Result storage, AiAgents - AiAgents, Forms - Forms, FormTemplates - Form templates]
+ * [Active - Active, Archive - Archive, Any - Any, RecentByLinks - Recent by links, Templates - Template, Knowledge - Knowledge, ResultStorage - Result storage, AiAgents - AiAgents, Forms - Forms, FormTemplates - Form templates, AiHub - AiHub]
  */
 public enum SearchArea {
   
@@ -52,7 +52,9 @@ public enum SearchArea {
   
   FORMS("Forms"),
   
-  FORM_TEMPLATES("FormTemplates");
+  FORM_TEMPLATES("FormTemplates"),
+  
+  AI_HUB("AiHub");
 
   private String value;
 

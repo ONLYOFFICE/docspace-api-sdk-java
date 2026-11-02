@@ -33,14 +33,14 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import org.openapitools.client.model.AiFileEntryDtoAllOfAvailableShareRights;
-import org.openapitools.client.model.AiFileEntryDtoAllOfSecurity;
-import org.openapitools.client.model.AiFileEntryDtoAllOfShareSettings;
 import org.openapitools.client.model.ApiDateTime;
 import org.openapitools.client.model.DraftLocation;
 import org.openapitools.client.model.EmployeeDto;
 import org.openapitools.client.model.FileDtoAllOfViewAccessibility;
 import org.openapitools.client.model.FileEntryDto;
+import org.openapitools.client.model.FileEntryDtoAllOfAvailableShareRights;
+import org.openapitools.client.model.FileEntryDtoAllOfSecurity;
+import org.openapitools.client.model.FileEntryDtoAllOfShareSettings;
 import org.openapitools.client.model.FileEntryType;
 import org.openapitools.client.model.FileShare;
 import org.openapitools.client.model.FileStatus;
@@ -1691,6 +1691,16 @@ public class FileDto extends FileEntryDto {
           // Should never happen, UTF-8 is always supported
           throw new RuntimeException(e);
         }
+      }
+    }
+
+    // add `hasMetadataFields` to the URL query string
+    if (getHasMetadataFields() != null) {
+      try {
+        joiner.add(String.format("%shasMetadataFields%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getHasMetadataFields()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
       }
     }
 

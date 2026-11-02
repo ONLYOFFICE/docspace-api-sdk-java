@@ -45,7 +45,8 @@ import java.util.StringJoiner;
  */
 @JsonPropertyOrder({
   EntryMetadataDto.JSON_PROPERTY_TEMPLATES,
-  EntryMetadataDto.JSON_PROPERTY_CUSTOM_FIELDS
+  EntryMetadataDto.JSON_PROPERTY_CUSTOM_FIELDS,
+  EntryMetadataDto.JSON_PROPERTY_HAS_METADATA_FIELDS
 })
 
 public class EntryMetadataDto {
@@ -54,6 +55,9 @@ public class EntryMetadataDto {
 
   public static final String JSON_PROPERTY_CUSTOM_FIELDS = "customFields";
   @javax.annotation.Nullable  private JsonNullable<List<CustomFieldValueDto>> customFields = JsonNullable.<List<CustomFieldValueDto>>undefined();
+
+  public static final String JSON_PROPERTY_HAS_METADATA_FIELDS = "hasMetadataFields";
+  @javax.annotation.Nullable  private Boolean hasMetadataFields;
 
   public EntryMetadataDto() {
   }
@@ -145,6 +149,30 @@ public class EntryMetadataDto {
     this.customFields = JsonNullable.<List<CustomFieldValueDto>>of(customFields);
   }
 
+  public EntryMetadataDto hasMetadataFields(@javax.annotation.Nullable Boolean hasMetadataFields) {
+    
+    this.hasMetadataFields = hasMetadataFields;
+    return this;
+  }
+
+  /**
+   * Whether the entry has a metadata field a user can see and fill, by hand or with the AI filling: a field of a  template in `templates` whose `visible` is true, or a custom field in `customFields`. False when both lists are  empty, when every template is hidden, or when none of the visible ones has a field. It says nothing about the  values: it stays true once every field is filled. The same flag is carried by the entry in a folder listing and  in the file and folder info responses as `hasMetadataFields`, so a client that has the listing needs no call here  to decide whether to offer the filling.
+   * @return hasMetadataFields
+   */
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_HAS_METADATA_FIELDS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public Boolean getHasMetadataFields() {
+    return hasMetadataFields;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_HAS_METADATA_FIELDS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setHasMetadataFields(@javax.annotation.Nullable Boolean hasMetadataFields) {
+    this.hasMetadataFields = hasMetadataFields;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -155,7 +183,8 @@ public class EntryMetadataDto {
     }
     EntryMetadataDto entryMetadataDto = (EntryMetadataDto) o;
     return equalsNullable(this.templates, entryMetadataDto.templates) &&
-        equalsNullable(this.customFields, entryMetadataDto.customFields);
+        equalsNullable(this.customFields, entryMetadataDto.customFields) &&
+        Objects.equals(this.hasMetadataFields, entryMetadataDto.hasMetadataFields);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -164,7 +193,7 @@ public class EntryMetadataDto {
 
   @Override
   public int hashCode() {
-    return Objects.hash(hashCodeNullable(templates), hashCodeNullable(customFields));
+    return Objects.hash(hashCodeNullable(templates), hashCodeNullable(customFields), hasMetadataFields);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -180,6 +209,7 @@ public class EntryMetadataDto {
     sb.append("class EntryMetadataDto {\n");
     sb.append("    templates: ").append(toIndentedString(templates)).append("\n");
     sb.append("    customFields: ").append(toIndentedString(customFields)).append("\n");
+    sb.append("    hasMetadataFields: ").append(toIndentedString(hasMetadataFields)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -244,6 +274,16 @@ public class EntryMetadataDto {
           joiner.add(getCustomFields().get(i).toUrlQueryString(String.format("%scustomFields%s%s", prefix, suffix,
               "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
         }
+      }
+    }
+
+    // add `hasMetadataFields` to the URL query string
+    if (getHasMetadataFields() != null) {
+      try {
+        joiner.add(String.format("%shasMetadataFields%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getHasMetadataFields()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
       }
     }
 

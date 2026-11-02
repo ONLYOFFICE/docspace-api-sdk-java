@@ -123,6 +123,82 @@ public class ContextApi extends BaseApi {
   }
 
   /**
+   * Get knowledge folders
+   * 
+   *
+   * REST API Reference for aiContextGetKnowledgeFolders Operation
+   * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-context-get-knowledge-folders/
+   *
+   * @return AiSuccessResponse
+   * @throws ApiException if fails to make API call
+   */
+  public AiSuccessResponse aiContextGetKnowledgeFolders() throws ApiException {
+    return this.aiContextGetKnowledgeFolders(Collections.emptyMap());
+  }
+
+
+  /**
+   * Get knowledge folders
+   * 
+   *
+   * REST API Reference for aiContextGetKnowledgeFolders Operation
+   * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-context-get-knowledge-folders/
+   *
+   * @param additionalHeaders additionalHeaders for this call
+   * @return AiSuccessResponse
+   * @throws ApiException if fails to make API call
+   */
+  public AiSuccessResponse aiContextGetKnowledgeFolders(Map<String, String> additionalHeaders) throws ApiException {
+    Object localVarPostBody = null;
+    
+    // create path and map variables
+    String localVarPath = "/api/2.0/ai/context/get-knowledge-folders";
+
+    StringJoiner localVarQueryStringJoiner = new StringJoiner("&");
+    String localVarQueryParameterBaseName;
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+    Map<String, String> localVarCookieParams = new HashMap<String, String>();
+    Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+      
+    
+    localVarHeaderParams.putAll(additionalHeaders);
+
+    
+    
+    final String[] localVarAccepts = {
+      "application/json"
+    };
+    final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
+
+    final String[] localVarContentTypes = {
+      
+    };
+    final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
+
+    String[] localVarAuthNames = new String[] { "cookieAuth", "bearerAuth" };
+
+    TypeReference<AiSuccessResponse> localVarReturnType = new TypeReference<AiSuccessResponse>() {};
+    return apiClient.invokeAPI(
+        localVarPath,
+        "GET",
+        localVarQueryParams,
+        localVarCollectionQueryParams,
+        localVarQueryStringJoiner.toString(),
+        localVarPostBody,
+        localVarHeaderParams,
+        localVarCookieParams,
+        localVarFormParams,
+        localVarAccept,
+        localVarContentType,
+        localVarAuthNames,
+        localVarReturnType
+    );
+  }
+
+  /**
    * Get room skill
    * 
    *

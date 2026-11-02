@@ -225,7 +225,7 @@ public class WebSearchApi extends BaseApi {
    * REST API Reference for aiWebSearchGetActiveConfig Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-web-search-get-active-config/
    *
-   * @param entityId The DocSpace entity the request is scoped to - the room, folder or agent workspace the chat is invoked from. Omit for the portal-wide scope. (optional)
+   * @param entityId The DocSpace folder the request names. For a chat it is the AI project the chat runs in, and is omitted outside a project; the settings operations accept it for the room the client is in, which has to be one the caller can open, but their data is kept per user and portal, not per room. (optional)
    * @return AiWebSearchConfig
    * @throws ApiException if fails to make API call
    */
@@ -241,7 +241,7 @@ public class WebSearchApi extends BaseApi {
    * REST API Reference for aiWebSearchGetActiveConfig Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-web-search-get-active-config/
    *
-   * @param entityId The DocSpace entity the request is scoped to - the room, folder or agent workspace the chat is invoked from. Omit for the portal-wide scope. (optional)
+   * @param entityId The DocSpace folder the request names. For a chat it is the AI project the chat runs in, and is omitted outside a project; the settings operations accept it for the room the client is in, which has to be one the caller can open, but their data is kept per user and portal, not per room. (optional)
    * @param additionalHeaders additionalHeaders for this call
    * @return AiWebSearchConfig
    * @throws ApiException if fails to make API call
@@ -304,7 +304,7 @@ public class WebSearchApi extends BaseApi {
    * REST API Reference for aiWebSearchIsConfigured Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-web-search-is-configured/
    *
-   * @param entityId The DocSpace entity the request is scoped to - the room, folder or agent workspace the chat is invoked from. Omit for the portal-wide scope. (optional)
+   * @param entityId The DocSpace folder the request names. For a chat it is the AI project the chat runs in, and is omitted outside a project; the settings operations accept it for the room the client is in, which has to be one the caller can open, but their data is kept per user and portal, not per room. (optional)
    * @return Boolean
    * @throws ApiException if fails to make API call
    */
@@ -320,7 +320,7 @@ public class WebSearchApi extends BaseApi {
    * REST API Reference for aiWebSearchIsConfigured Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-web-search-is-configured/
    *
-   * @param entityId The DocSpace entity the request is scoped to - the room, folder or agent workspace the chat is invoked from. Omit for the portal-wide scope. (optional)
+   * @param entityId The DocSpace folder the request names. For a chat it is the AI project the chat runs in, and is omitted outside a project; the settings operations accept it for the room the client is in, which has to be one the caller can open, but their data is kept per user and portal, not per room. (optional)
    * @param additionalHeaders additionalHeaders for this call
    * @return Boolean
    * @throws ApiException if fails to make API call

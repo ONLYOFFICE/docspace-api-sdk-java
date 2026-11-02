@@ -32,7 +32,7 @@ import java.net.URLEncoder;
 import java.util.StringJoiner;
 
 /**
- * The AI settings the editor opens with. They follow the portal-wide AI access setting, so every document of the  portal gets the same value.
+ * The AI settings the editor opens with. They follow the portal-wide AI access setting for signed-in users; an  anonymous visitor who opened the document through an external link always gets AI disabled.
  */
 @JsonPropertyOrder({
   AiConfigDto.JSON_PROPERTY_DISABLED
@@ -53,7 +53,7 @@ public class AiConfigDto {
   }
 
   /**
-   * Indicates whether the AI feature is disabled.
+   * Whether the editor hides its AI tools. It is set when AI is turned off for the portal, and always for an  anonymous visitor of an external link.
    * @return disabled
    */
   @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_DISABLED, required = false)

@@ -129,7 +129,7 @@ public class CreateMetadataTemplateRequestDto {
   }
 
   /**
-   * The template metadata fields.
+   * The template metadata fields. At least one field is required: a template without fields is not created.
    * @return fields
    */
   @javax.annotation.Nullable  @JsonIgnore

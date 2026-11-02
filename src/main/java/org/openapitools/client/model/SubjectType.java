@@ -30,7 +30,7 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 /**
- * [0 - User, 1 - External link, 2 - Group, 3 - Invitation link, 4 - Primary external link]
+ * [0 - User, 1 - External link, 2 - Group, 3 - Invitation link, 4 - Primary external link, 5 - Read access to a room linked to an AI project the user is a member of]
  */
 public enum SubjectType {
   
@@ -42,7 +42,9 @@ public enum SubjectType {
   
   InvitationLink(3),
   
-  PrimaryExternalLink(4);
+  PrimaryExternalLink(4),
+  
+  AiProject(5);
 
   private Integer value;
 
