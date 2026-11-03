@@ -36,7 +36,7 @@ import java.net.URLEncoder;
 import java.util.StringJoiner;
 
 /**
- * Resolved thread state returned by `ThreadsEngine.openOrCreate`.
+ * The thread that was opened or created, with its stored messages.
  */
 @JsonPropertyOrder({
   AiOpenOrCreateResult.JSON_PROPERTY_THREAD_ID,
@@ -89,7 +89,7 @@ public class AiOpenOrCreateResult {
   }
 
   /**
-   * Empty string for existing threads — the engine doesn't re-fetch.
+   * The title generated for a thread this call created; an empty string when it opened an existing thread.
    * @return title
    */
   @javax.annotation.Nonnull  @JsonProperty(value = JSON_PROPERTY_TITLE, required = true)

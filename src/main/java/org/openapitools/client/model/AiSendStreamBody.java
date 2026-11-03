@@ -41,6 +41,7 @@ import java.util.StringJoiner;
   AiSendStreamBody.JSON_PROPERTY_USER_MESSAGE,
   AiSendStreamBody.JSON_PROPERTY_ACTION_ARGS,
   AiSendStreamBody.JSON_PROPERTY_ENTITY_ID,
+  AiSendStreamBody.JSON_PROPERTY_CONTEXT_ENTITY_ID,
   AiSendStreamBody.JSON_PROPERTY_PROFILE_ID
 })
 
@@ -56,6 +57,9 @@ public class AiSendStreamBody {
 
   public static final String JSON_PROPERTY_ENTITY_ID = "entityId";
   @javax.annotation.Nullable  private String entityId;
+
+  public static final String JSON_PROPERTY_CONTEXT_ENTITY_ID = "contextEntityId";
+  @javax.annotation.Nullable  private String contextEntityId;
 
   public static final String JSON_PROPERTY_PROFILE_ID = "profileId";
   @javax.annotation.Nullable  private String profileId;
@@ -119,7 +123,7 @@ public class AiSendStreamBody {
   }
 
   /**
-   * Per-request engine options: extra tools, reasoning, prompt override.
+   * Per-request options of the round: extra tools, reasoning, a prompt override and the connected context.
    * @return actionArgs
    */
   @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_ACTION_ARGS, required = false)
@@ -160,6 +164,30 @@ public class AiSendStreamBody {
     this.entityId = entityId;
   }
 
+  public AiSendStreamBody contextEntityId(@javax.annotation.Nullable String contextEntityId) {
+    
+    this.contextEntityId = contextEntityId;
+    return this;
+  }
+
+  /**
+   * The folder or room the user is in. Tools run against it and the model is told it is the user's location; falls back to `entityId` when omitted.
+   * @return contextEntityId
+   */
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_CONTEXT_ENTITY_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public String getContextEntityId() {
+    return contextEntityId;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_CONTEXT_ENTITY_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setContextEntityId(@javax.annotation.Nullable String contextEntityId) {
+    this.contextEntityId = contextEntityId;
+  }
+
   public AiSendStreamBody profileId(@javax.annotation.Nullable String profileId) {
     
     this.profileId = profileId;
@@ -197,12 +225,13 @@ public class AiSendStreamBody {
         Objects.equals(this.userMessage, aiSendStreamBody.userMessage) &&
         Objects.equals(this.actionArgs, aiSendStreamBody.actionArgs) &&
         Objects.equals(this.entityId, aiSendStreamBody.entityId) &&
+        Objects.equals(this.contextEntityId, aiSendStreamBody.contextEntityId) &&
         Objects.equals(this.profileId, aiSendStreamBody.profileId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(threadId, userMessage, actionArgs, entityId, profileId);
+    return Objects.hash(threadId, userMessage, actionArgs, entityId, contextEntityId, profileId);
   }
 
   @Override
@@ -213,6 +242,7 @@ public class AiSendStreamBody {
     sb.append("    userMessage: ").append(toIndentedString(userMessage)).append("\n");
     sb.append("    actionArgs: ").append(toIndentedString(actionArgs)).append("\n");
     sb.append("    entityId: ").append(toIndentedString(entityId)).append("\n");
+    sb.append("    contextEntityId: ").append(toIndentedString(contextEntityId)).append("\n");
     sb.append("    profileId: ").append(toIndentedString(profileId)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -285,6 +315,16 @@ public class AiSendStreamBody {
     if (getEntityId() != null) {
       try {
         joiner.add(String.format("%sentityId%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getEntityId()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
+    // add `contextEntityId` to the URL query string
+    if (getContextEntityId() != null) {
+      try {
+        joiner.add(String.format("%scontextEntityId%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getContextEntityId()), "UTF-8").replaceAll("\\+", "%20")));
       } catch (UnsupportedEncodingException e) {
         // Should never happen, UTF-8 is always supported
         throw new RuntimeException(e);

@@ -40,7 +40,8 @@ import java.util.StringJoiner;
   AiSendCustomRequest.JSON_PROPERTY_IS_STREAM,
   AiSendCustomRequest.JSON_PROPERTY_SYSTEM_PROMPT,
   AiSendCustomRequest.JSON_PROPERTY_USER_MESSAGE,
-  AiSendCustomRequest.JSON_PROPERTY_ACTION_ARGS
+  AiSendCustomRequest.JSON_PROPERTY_ACTION_ARGS,
+  AiSendCustomRequest.JSON_PROPERTY_PROFILE_ID
 })
 
 public class AiSendCustomRequest {
@@ -55,6 +56,9 @@ public class AiSendCustomRequest {
 
   public static final String JSON_PROPERTY_ACTION_ARGS = "actionArgs";
   @javax.annotation.Nullable  private AiActionArgs actionArgs;
+
+  public static final String JSON_PROPERTY_PROFILE_ID = "profileId";
+  @javax.annotation.Nullable  private String profileId;
 
   public AiSendCustomRequest() {
   }
@@ -139,7 +143,7 @@ public class AiSendCustomRequest {
   }
 
   /**
-   * Per-request engine options: extra tools, reasoning, prompt override.
+   * Per-request options of the round: extra tools, reasoning, a prompt override and the connected context.
    * @return actionArgs
    */
   @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_ACTION_ARGS, required = false)
@@ -156,6 +160,30 @@ public class AiSendCustomRequest {
     this.actionArgs = actionArgs;
   }
 
+  public AiSendCustomRequest profileId(@javax.annotation.Nullable String profileId) {
+    
+    this.profileId = profileId;
+    return this;
+  }
+
+  /**
+   * Profile to run this call on. When omitted, or when no profile has this id, the `Default` assignment is used.
+   * @return profileId
+   */
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_PROFILE_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public String getProfileId() {
+    return profileId;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_PROFILE_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setProfileId(@javax.annotation.Nullable String profileId) {
+    this.profileId = profileId;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -168,12 +196,13 @@ public class AiSendCustomRequest {
     return Objects.equals(this.isStream, aiSendCustomRequest.isStream) &&
         Objects.equals(this.systemPrompt, aiSendCustomRequest.systemPrompt) &&
         Objects.equals(this.userMessage, aiSendCustomRequest.userMessage) &&
-        Objects.equals(this.actionArgs, aiSendCustomRequest.actionArgs);
+        Objects.equals(this.actionArgs, aiSendCustomRequest.actionArgs) &&
+        Objects.equals(this.profileId, aiSendCustomRequest.profileId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(isStream, systemPrompt, userMessage, actionArgs);
+    return Objects.hash(isStream, systemPrompt, userMessage, actionArgs, profileId);
   }
 
   @Override
@@ -184,6 +213,7 @@ public class AiSendCustomRequest {
     sb.append("    systemPrompt: ").append(toIndentedString(systemPrompt)).append("\n");
     sb.append("    userMessage: ").append(toIndentedString(userMessage)).append("\n");
     sb.append("    actionArgs: ").append(toIndentedString(actionArgs)).append("\n");
+    sb.append("    profileId: ").append(toIndentedString(profileId)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -259,6 +289,16 @@ public class AiSendCustomRequest {
     // add `actionArgs` to the URL query string
     if (getActionArgs() != null) {
       joiner.add(getActionArgs().toUrlQueryString(prefix + "actionArgs" + suffix));
+    }
+
+    // add `profileId` to the URL query string
+    if (getProfileId() != null) {
+      try {
+        joiner.add(String.format("%sprofileId%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getProfileId()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
     }
 
     return joiner.toString();

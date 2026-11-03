@@ -28,6 +28,7 @@ import org.openapitools.client.model.AiActionType;
 import org.openapitools.client.model.AiAssignmentMutationResult;
 import org.openapitools.client.model.AiAssignmentsAssignRequest;
 import org.openapitools.client.model.AiAssignmentsCascadeProfileDeleteRequest;
+import org.openapitools.client.model.AiAssignmentsGetAllAssignments200Response;
 import org.openapitools.client.model.AiBulkAssignmentResult;
 import org.openapitools.client.model.AiErrorResponse;
 import org.openapitools.client.model.AiResolvedAssignment;
@@ -310,10 +311,10 @@ public class AssignmentsApi extends BaseApi {
    *
    * @param entityId The DocSpace folder the request names. For a chat it is the AI project the chat runs in, and is omitted outside a project; the settings operations accept it for the room the client is in, which has to be one the caller can open, but their data is kept per user and portal, not per room. (optional)
    * @param expand Set to profile to answer the assigned profiles themselves instead of their IDs: `{ assignments, profilesTotal, chatProfilesTotal }`. Omit for the plain ID map. (optional)
-   * @return Map&lt;String, String&gt;
+   * @return AiAssignmentsGetAllAssignments200Response
    * @throws ApiException if fails to make API call
    */
-  public Map<String, String> aiAssignmentsGetAllAssignments(@javax.annotation.Nullable String entityId, @javax.annotation.Nullable String expand) throws ApiException {
+  public AiAssignmentsGetAllAssignments200Response aiAssignmentsGetAllAssignments(@javax.annotation.Nullable String entityId, @javax.annotation.Nullable String expand) throws ApiException {
     return this.aiAssignmentsGetAllAssignments(entityId, expand, Collections.emptyMap());
   }
 
@@ -328,10 +329,10 @@ public class AssignmentsApi extends BaseApi {
    * @param entityId The DocSpace folder the request names. For a chat it is the AI project the chat runs in, and is omitted outside a project; the settings operations accept it for the room the client is in, which has to be one the caller can open, but their data is kept per user and portal, not per room. (optional)
    * @param expand Set to profile to answer the assigned profiles themselves instead of their IDs: `{ assignments, profilesTotal, chatProfilesTotal }`. Omit for the plain ID map. (optional)
    * @param additionalHeaders additionalHeaders for this call
-   * @return Map&lt;String, String&gt;
+   * @return AiAssignmentsGetAllAssignments200Response
    * @throws ApiException if fails to make API call
    */
-  public Map<String, String> aiAssignmentsGetAllAssignments(@javax.annotation.Nullable String entityId, @javax.annotation.Nullable String expand, Map<String, String> additionalHeaders) throws ApiException {
+  public AiAssignmentsGetAllAssignments200Response aiAssignmentsGetAllAssignments(@javax.annotation.Nullable String entityId, @javax.annotation.Nullable String expand, Map<String, String> additionalHeaders) throws ApiException {
     Object localVarPostBody = null;
     
     // create path and map variables
@@ -365,7 +366,7 @@ public class AssignmentsApi extends BaseApi {
 
     String[] localVarAuthNames = new String[] { "cookieAuth", "bearerAuth" };
 
-    TypeReference<Map<String, String>> localVarReturnType = new TypeReference<Map<String, String>>() {};
+    TypeReference<AiAssignmentsGetAllAssignments200Response> localVarReturnType = new TypeReference<AiAssignmentsGetAllAssignments200Response>() {};
     return apiClient.invokeAPI(
         localVarPath,
         "GET",

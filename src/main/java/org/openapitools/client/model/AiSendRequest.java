@@ -41,7 +41,8 @@ import java.util.StringJoiner;
   AiSendRequest.JSON_PROPERTY_ACTION_TYPE,
   AiSendRequest.JSON_PROPERTY_USER_MESSAGE,
   AiSendRequest.JSON_PROPERTY_ACTION_ARGS,
-  AiSendRequest.JSON_PROPERTY_ENTITY_ID
+  AiSendRequest.JSON_PROPERTY_ENTITY_ID,
+  AiSendRequest.JSON_PROPERTY_CONTEXT_ENTITY_ID
 })
 
 public class AiSendRequest {
@@ -56,6 +57,9 @@ public class AiSendRequest {
 
   public static final String JSON_PROPERTY_ENTITY_ID = "entityId";
   @javax.annotation.Nullable  private String entityId;
+
+  public static final String JSON_PROPERTY_CONTEXT_ENTITY_ID = "contextEntityId";
+  @javax.annotation.Nullable  private String contextEntityId;
 
   public AiSendRequest() {
   }
@@ -116,7 +120,7 @@ public class AiSendRequest {
   }
 
   /**
-   * Per-request engine options: extra tools, reasoning, prompt override.
+   * Per-request options of the round: extra tools, reasoning, a prompt override and the connected context.
    * @return actionArgs
    */
   @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_ACTION_ARGS, required = false)
@@ -157,6 +161,30 @@ public class AiSendRequest {
     this.entityId = entityId;
   }
 
+  public AiSendRequest contextEntityId(@javax.annotation.Nullable String contextEntityId) {
+    
+    this.contextEntityId = contextEntityId;
+    return this;
+  }
+
+  /**
+   * The folder or room the user is in. Tools run against it and the model is told it is the user's location; falls back to `entityId` when omitted.
+   * @return contextEntityId
+   */
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_CONTEXT_ENTITY_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public String getContextEntityId() {
+    return contextEntityId;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_CONTEXT_ENTITY_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setContextEntityId(@javax.annotation.Nullable String contextEntityId) {
+    this.contextEntityId = contextEntityId;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -169,12 +197,13 @@ public class AiSendRequest {
     return Objects.equals(this.actionType, aiSendRequest.actionType) &&
         Objects.equals(this.userMessage, aiSendRequest.userMessage) &&
         Objects.equals(this.actionArgs, aiSendRequest.actionArgs) &&
-        Objects.equals(this.entityId, aiSendRequest.entityId);
+        Objects.equals(this.entityId, aiSendRequest.entityId) &&
+        Objects.equals(this.contextEntityId, aiSendRequest.contextEntityId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(actionType, userMessage, actionArgs, entityId);
+    return Objects.hash(actionType, userMessage, actionArgs, entityId, contextEntityId);
   }
 
   @Override
@@ -185,6 +214,7 @@ public class AiSendRequest {
     sb.append("    userMessage: ").append(toIndentedString(userMessage)).append("\n");
     sb.append("    actionArgs: ").append(toIndentedString(actionArgs)).append("\n");
     sb.append("    entityId: ").append(toIndentedString(entityId)).append("\n");
+    sb.append("    contextEntityId: ").append(toIndentedString(contextEntityId)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -256,6 +286,16 @@ public class AiSendRequest {
     if (getEntityId() != null) {
       try {
         joiner.add(String.format("%sentityId%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getEntityId()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
+    // add `contextEntityId` to the URL query string
+    if (getContextEntityId() != null) {
+      try {
+        joiner.add(String.format("%scontextEntityId%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getContextEntityId()), "UTF-8").replaceAll("\\+", "%20")));
       } catch (UnsupportedEncodingException e) {
         // Should never happen, UTF-8 is always supported
         throw new RuntimeException(e);

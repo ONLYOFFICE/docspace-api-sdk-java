@@ -30,7 +30,7 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 /**
- * Union of all 17 built-in AI provider type identifiers.  The &#x60;external&#x60; provider has no built-in transport — it delegates every HTTP request to &#x60;PlatformAdapter.externalFetch&#x60; and parses the response with the inner provider selected by &#x60;Profile.basedOn&#x60;.
+ * The built-in AI provider types. &#x60;external&#x60; has no transport of its own: the requests go through a transport the embedding application supplies and are parsed with the provider named in &#x60;basedOn&#x60;.
  */
 public enum AiBuiltinProviderType {
   

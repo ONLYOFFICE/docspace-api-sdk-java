@@ -46,6 +46,7 @@ import java.util.StringJoiner;
   AiApproveToolCallRequest.JSON_PROPERTY_MESSAGE,
   AiApproveToolCallRequest.JSON_PROPERTY_ACTION_ARGS,
   AiApproveToolCallRequest.JSON_PROPERTY_ENTITY_ID,
+  AiApproveToolCallRequest.JSON_PROPERTY_CONTEXT_ENTITY_ID,
   AiApproveToolCallRequest.JSON_PROPERTY_PROFILE_ID
 })
 
@@ -73,6 +74,9 @@ public class AiApproveToolCallRequest {
 
   public static final String JSON_PROPERTY_ENTITY_ID = "entityId";
   @javax.annotation.Nullable  private String entityId;
+
+  public static final String JSON_PROPERTY_CONTEXT_ENTITY_ID = "contextEntityId";
+  @javax.annotation.Nullable  private String contextEntityId;
 
   public static final String JSON_PROPERTY_PROFILE_ID = "profileId";
   @javax.annotation.Nullable  private String profileId;
@@ -208,7 +212,7 @@ public class AiApproveToolCallRequest {
   }
 
   /**
-   * Snapshot of the assistant message at the time the tool call surfaced. Optional and ignored: the engine resumes from the stored message, and the copy inflated the body past the parser limit (Bug 84608).
+   * A copy of the assistant message as it was when the tool call surfaced. Optional and ignored: the round resumes from the stored message. Leave it out - a long conversation's copy can push the body past the size limit.
    * @return message
    */
   @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_MESSAGE, required = false)
@@ -232,7 +236,7 @@ public class AiApproveToolCallRequest {
   }
 
   /**
-   * Per-request engine options: extra tools, reasoning, prompt override.
+   * Per-request options of the round: extra tools, reasoning, a prompt override and the connected context.
    * @return actionArgs
    */
   @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_ACTION_ARGS, required = false)
@@ -271,6 +275,30 @@ public class AiApproveToolCallRequest {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setEntityId(@javax.annotation.Nullable String entityId) {
     this.entityId = entityId;
+  }
+
+  public AiApproveToolCallRequest contextEntityId(@javax.annotation.Nullable String contextEntityId) {
+    
+    this.contextEntityId = contextEntityId;
+    return this;
+  }
+
+  /**
+   * The folder or room the user is in. Tools run against it and the model is told it is the user's location; falls back to `entityId` when omitted.
+   * @return contextEntityId
+   */
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_CONTEXT_ENTITY_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public String getContextEntityId() {
+    return contextEntityId;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_CONTEXT_ENTITY_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setContextEntityId(@javax.annotation.Nullable String contextEntityId) {
+    this.contextEntityId = contextEntityId;
   }
 
   public AiApproveToolCallRequest profileId(@javax.annotation.Nullable String profileId) {
@@ -314,12 +342,13 @@ public class AiApproveToolCallRequest {
         Objects.equals(this.message, aiApproveToolCallRequest.message) &&
         Objects.equals(this.actionArgs, aiApproveToolCallRequest.actionArgs) &&
         Objects.equals(this.entityId, aiApproveToolCallRequest.entityId) &&
+        Objects.equals(this.contextEntityId, aiApproveToolCallRequest.contextEntityId) &&
         Objects.equals(this.profileId, aiApproveToolCallRequest.profileId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(result, allowAlways, threadId, messageId, idx, message, actionArgs, entityId, profileId);
+    return Objects.hash(result, allowAlways, threadId, messageId, idx, message, actionArgs, entityId, contextEntityId, profileId);
   }
 
   @Override
@@ -334,6 +363,7 @@ public class AiApproveToolCallRequest {
     sb.append("    message: ").append(toIndentedString(message)).append("\n");
     sb.append("    actionArgs: ").append(toIndentedString(actionArgs)).append("\n");
     sb.append("    entityId: ").append(toIndentedString(entityId)).append("\n");
+    sb.append("    contextEntityId: ").append(toIndentedString(contextEntityId)).append("\n");
     sb.append("    profileId: ").append(toIndentedString(profileId)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -446,6 +476,16 @@ public class AiApproveToolCallRequest {
     if (getEntityId() != null) {
       try {
         joiner.add(String.format("%sentityId%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getEntityId()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
+    // add `contextEntityId` to the URL query string
+    if (getContextEntityId() != null) {
+      try {
+        joiner.add(String.format("%scontextEntityId%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getContextEntityId()), "UTF-8").replaceAll("\\+", "%20")));
       } catch (UnsupportedEncodingException e) {
         // Should never happen, UTF-8 is always supported
         throw new RuntimeException(e);

@@ -24,6 +24,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
+import org.openapitools.client.model.AiThreadMessageLike;
 
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonTypeName;
@@ -41,33 +42,33 @@ import java.util.StringJoiner;
 
 public class AiThreadsAppendUserMessage200Response {
   public static final String JSON_PROPERTY_MESSAGE_ID = "messageId";
-  @javax.annotation.Nonnull  private String messageId;
+  @javax.annotation.Nonnull  private AiThreadMessageLike messageId;
 
   public AiThreadsAppendUserMessage200Response() {
   }
 
 
-  public AiThreadsAppendUserMessage200Response messageId(@javax.annotation.Nonnull String messageId) {
+  public AiThreadsAppendUserMessage200Response messageId(@javax.annotation.Nonnull AiThreadMessageLike messageId) {
     
     this.messageId = messageId;
     return this;
   }
 
   /**
-   * Identifier of the message that was appended to the thread.
+   * The stored message itself - with its storage-assigned `id` and `createdAt` - despite the field name, which is kept for the clients that already read it. The message ID is `messageId.id`.
    * @return messageId
    */
   @javax.annotation.Nonnull  @JsonProperty(value = JSON_PROPERTY_MESSAGE_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
-  public String getMessageId() {
+  public AiThreadMessageLike getMessageId() {
     return messageId;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_MESSAGE_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setMessageId(@javax.annotation.Nonnull String messageId) {
+  public void setMessageId(@javax.annotation.Nonnull AiThreadMessageLike messageId) {
     this.messageId = messageId;
   }
 
@@ -142,12 +143,7 @@ public class AiThreadsAppendUserMessage200Response {
 
     // add `messageId` to the URL query string
     if (getMessageId() != null) {
-      try {
-        joiner.add(String.format("%smessageId%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getMessageId()), "UTF-8").replaceAll("\\+", "%20")));
-      } catch (UnsupportedEncodingException e) {
-        // Should never happen, UTF-8 is always supported
-        throw new RuntimeException(e);
-      }
+      joiner.add(getMessageId().toUrlQueryString(prefix + "messageId" + suffix));
     }
 
     return joiner.toString();

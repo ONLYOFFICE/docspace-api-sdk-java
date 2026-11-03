@@ -24,8 +24,9 @@ import org.openapitools.client.BaseApi;
 import org.openapitools.client.Configuration;
 import org.openapitools.client.Pair;
 
+import org.openapitools.client.model.AiContextFolder;
 import org.openapitools.client.model.AiErrorResponse;
-import org.openapitools.client.model.AiSuccessResponse;
+import org.openapitools.client.model.AiRoomSkill;
 
 
 import java.util.ArrayList;
@@ -48,31 +49,31 @@ public class ContextApi extends BaseApi {
 
   /**
    * Get context folders
-   * 
+   * Lists the Instructions rooms the caller can connect to a chat as context, grouped under the account they belong to (`docspace` for this portal). Only a room the caller can read that holds at least one skill is listed: one without skills would connect nothing. An empty list means there is nothing to connect. At most 1000 Instructions rooms are read; any beyond them are left out without a signal. Read the skills of one room with `GET api/2.0/ai/context/get-room-skills`. This is a read-only operation.
    *
    * REST API Reference for aiContextGetContextFolders Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-context-get-context-folders/
    *
-   * @return AiSuccessResponse
+   * @return List&lt;AiContextFolder&gt;
    * @throws ApiException if fails to make API call
    */
-  public AiSuccessResponse aiContextGetContextFolders() throws ApiException {
+  public List<AiContextFolder> aiContextGetContextFolders() throws ApiException {
     return this.aiContextGetContextFolders(Collections.emptyMap());
   }
 
 
   /**
    * Get context folders
-   * 
+   * Lists the Instructions rooms the caller can connect to a chat as context, grouped under the account they belong to (`docspace` for this portal). Only a room the caller can read that holds at least one skill is listed: one without skills would connect nothing. An empty list means there is nothing to connect. At most 1000 Instructions rooms are read; any beyond them are left out without a signal. Read the skills of one room with `GET api/2.0/ai/context/get-room-skills`. This is a read-only operation.
    *
    * REST API Reference for aiContextGetContextFolders Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-context-get-context-folders/
    *
    * @param additionalHeaders additionalHeaders for this call
-   * @return AiSuccessResponse
+   * @return List&lt;AiContextFolder&gt;
    * @throws ApiException if fails to make API call
    */
-  public AiSuccessResponse aiContextGetContextFolders(Map<String, String> additionalHeaders) throws ApiException {
+  public List<AiContextFolder> aiContextGetContextFolders(Map<String, String> additionalHeaders) throws ApiException {
     Object localVarPostBody = null;
     
     // create path and map variables
@@ -104,7 +105,7 @@ public class ContextApi extends BaseApi {
 
     String[] localVarAuthNames = new String[] { "cookieAuth", "bearerAuth" };
 
-    TypeReference<AiSuccessResponse> localVarReturnType = new TypeReference<AiSuccessResponse>() {};
+    TypeReference<List<AiContextFolder>> localVarReturnType = new TypeReference<List<AiContextFolder>>() {};
     return apiClient.invokeAPI(
         localVarPath,
         "GET",
@@ -124,31 +125,31 @@ public class ContextApi extends BaseApi {
 
   /**
    * Get knowledge folders
-   * 
+   * Lists the Knowledge rooms the caller can connect to a chat as its knowledge base, grouped under the account they belong to (`docspace` for this portal). A connected Knowledge room limits the knowledge search of a round to it (`actionArgs.knowledgeRooms`). An empty list means there is none the caller can read. At most 1000 Knowledge rooms are listed; any beyond them are left out without a signal. This is a read-only operation.
    *
    * REST API Reference for aiContextGetKnowledgeFolders Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-context-get-knowledge-folders/
    *
-   * @return AiSuccessResponse
+   * @return List&lt;AiContextFolder&gt;
    * @throws ApiException if fails to make API call
    */
-  public AiSuccessResponse aiContextGetKnowledgeFolders() throws ApiException {
+  public List<AiContextFolder> aiContextGetKnowledgeFolders() throws ApiException {
     return this.aiContextGetKnowledgeFolders(Collections.emptyMap());
   }
 
 
   /**
    * Get knowledge folders
-   * 
+   * Lists the Knowledge rooms the caller can connect to a chat as its knowledge base, grouped under the account they belong to (`docspace` for this portal). A connected Knowledge room limits the knowledge search of a round to it (`actionArgs.knowledgeRooms`). An empty list means there is none the caller can read. At most 1000 Knowledge rooms are listed; any beyond them are left out without a signal. This is a read-only operation.
    *
    * REST API Reference for aiContextGetKnowledgeFolders Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-context-get-knowledge-folders/
    *
    * @param additionalHeaders additionalHeaders for this call
-   * @return AiSuccessResponse
+   * @return List&lt;AiContextFolder&gt;
    * @throws ApiException if fails to make API call
    */
-  public AiSuccessResponse aiContextGetKnowledgeFolders(Map<String, String> additionalHeaders) throws ApiException {
+  public List<AiContextFolder> aiContextGetKnowledgeFolders(Map<String, String> additionalHeaders) throws ApiException {
     Object localVarPostBody = null;
     
     // create path and map variables
@@ -180,7 +181,7 @@ public class ContextApi extends BaseApi {
 
     String[] localVarAuthNames = new String[] { "cookieAuth", "bearerAuth" };
 
-    TypeReference<AiSuccessResponse> localVarReturnType = new TypeReference<AiSuccessResponse>() {};
+    TypeReference<List<AiContextFolder>> localVarReturnType = new TypeReference<List<AiContextFolder>>() {};
     return apiClient.invokeAPI(
         localVarPath,
         "GET",
@@ -200,43 +201,38 @@ public class ContextApi extends BaseApi {
 
   /**
    * Get room skill
-   * 
+   * Returns the Markdown file of one skill of an Instructions room as a JSON string. `roomId` and `skillId` are required, and the skill has to be one of that room's skills: the ID of any other file, readable or not, answers 404, as does a room that is not an Instructions room the caller can read. Only the first 256 KiB of the file are read, which covers the 64 K characters a chat passes to the model; a longer file comes back cut there without a signal. This is a read-only operation.
    *
    * REST API Reference for aiContextGetRoomSkill Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-context-get-room-skill/
    *
-   * @param cloud  (required)
-   * @param roomId  (required)
-   * @param skillId  (required)
-   * @return AiSuccessResponse
+   * @param roomId The Instructions room identifier. (required)
+   * @param skillId The skill identifier, as `GET api/2.0/ai/context/get-room-skills` lists it. (required)
+   * @param cloud The account the room belongs to. Only `docspace`, this portal, exists, and the value is not read; omit it. (optional)
+   * @return String
    * @throws ApiException if fails to make API call
    */
-  public AiSuccessResponse aiContextGetRoomSkill(@javax.annotation.Nonnull String cloud, @javax.annotation.Nonnull String roomId, @javax.annotation.Nonnull String skillId) throws ApiException {
-    return this.aiContextGetRoomSkill(cloud, roomId, skillId, Collections.emptyMap());
+  public String aiContextGetRoomSkill(@javax.annotation.Nonnull String roomId, @javax.annotation.Nonnull String skillId, @javax.annotation.Nullable String cloud) throws ApiException {
+    return this.aiContextGetRoomSkill(roomId, skillId, cloud, Collections.emptyMap());
   }
 
 
   /**
    * Get room skill
-   * 
+   * Returns the Markdown file of one skill of an Instructions room as a JSON string. `roomId` and `skillId` are required, and the skill has to be one of that room's skills: the ID of any other file, readable or not, answers 404, as does a room that is not an Instructions room the caller can read. Only the first 256 KiB of the file are read, which covers the 64 K characters a chat passes to the model; a longer file comes back cut there without a signal. This is a read-only operation.
    *
    * REST API Reference for aiContextGetRoomSkill Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-context-get-room-skill/
    *
-   * @param cloud  (required)
-   * @param roomId  (required)
-   * @param skillId  (required)
+   * @param roomId The Instructions room identifier. (required)
+   * @param skillId The skill identifier, as `GET api/2.0/ai/context/get-room-skills` lists it. (required)
+   * @param cloud The account the room belongs to. Only `docspace`, this portal, exists, and the value is not read; omit it. (optional)
    * @param additionalHeaders additionalHeaders for this call
-   * @return AiSuccessResponse
+   * @return String
    * @throws ApiException if fails to make API call
    */
-  public AiSuccessResponse aiContextGetRoomSkill(@javax.annotation.Nonnull String cloud, @javax.annotation.Nonnull String roomId, @javax.annotation.Nonnull String skillId, Map<String, String> additionalHeaders) throws ApiException {
+  public String aiContextGetRoomSkill(@javax.annotation.Nonnull String roomId, @javax.annotation.Nonnull String skillId, @javax.annotation.Nullable String cloud, Map<String, String> additionalHeaders) throws ApiException {
     Object localVarPostBody = null;
-    
-    // verify the required parameter 'cloud' is set
-    if (cloud == null) {
-      throw new ApiException(400, "Missing the required parameter 'cloud' when calling aiContextGetRoomSkill");
-    }
     
     // verify the required parameter 'roomId' is set
     if (roomId == null) {
@@ -280,7 +276,7 @@ public class ContextApi extends BaseApi {
 
     String[] localVarAuthNames = new String[] { "cookieAuth", "bearerAuth" };
 
-    TypeReference<AiSuccessResponse> localVarReturnType = new TypeReference<AiSuccessResponse>() {};
+    TypeReference<String> localVarReturnType = new TypeReference<String>() {};
     return apiClient.invokeAPI(
         localVarPath,
         "GET",
@@ -300,41 +296,36 @@ public class ContextApi extends BaseApi {
 
   /**
    * Get room skills
-   * 
+   * Lists the skills of one Instructions room: the ID, name and description from the frontmatter of each skill file, not its body. `roomId` is required; `cloud` is accepted and not read. A room that is not an Instructions room the caller can read answers 404. Read the body of one skill with `GET api/2.0/ai/context/get-room-skill`. This is a read-only operation.
    *
    * REST API Reference for aiContextGetRoomSkills Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-context-get-room-skills/
    *
-   * @param cloud  (required)
-   * @param roomId  (required)
-   * @return AiSuccessResponse
+   * @param roomId The Instructions room identifier. (required)
+   * @param cloud The account the room belongs to. Only `docspace`, this portal, exists, and the value is not read; omit it. (optional)
+   * @return List&lt;AiRoomSkill&gt;
    * @throws ApiException if fails to make API call
    */
-  public AiSuccessResponse aiContextGetRoomSkills(@javax.annotation.Nonnull String cloud, @javax.annotation.Nonnull String roomId) throws ApiException {
-    return this.aiContextGetRoomSkills(cloud, roomId, Collections.emptyMap());
+  public List<AiRoomSkill> aiContextGetRoomSkills(@javax.annotation.Nonnull String roomId, @javax.annotation.Nullable String cloud) throws ApiException {
+    return this.aiContextGetRoomSkills(roomId, cloud, Collections.emptyMap());
   }
 
 
   /**
    * Get room skills
-   * 
+   * Lists the skills of one Instructions room: the ID, name and description from the frontmatter of each skill file, not its body. `roomId` is required; `cloud` is accepted and not read. A room that is not an Instructions room the caller can read answers 404. Read the body of one skill with `GET api/2.0/ai/context/get-room-skill`. This is a read-only operation.
    *
    * REST API Reference for aiContextGetRoomSkills Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-context-get-room-skills/
    *
-   * @param cloud  (required)
-   * @param roomId  (required)
+   * @param roomId The Instructions room identifier. (required)
+   * @param cloud The account the room belongs to. Only `docspace`, this portal, exists, and the value is not read; omit it. (optional)
    * @param additionalHeaders additionalHeaders for this call
-   * @return AiSuccessResponse
+   * @return List&lt;AiRoomSkill&gt;
    * @throws ApiException if fails to make API call
    */
-  public AiSuccessResponse aiContextGetRoomSkills(@javax.annotation.Nonnull String cloud, @javax.annotation.Nonnull String roomId, Map<String, String> additionalHeaders) throws ApiException {
+  public List<AiRoomSkill> aiContextGetRoomSkills(@javax.annotation.Nonnull String roomId, @javax.annotation.Nullable String cloud, Map<String, String> additionalHeaders) throws ApiException {
     Object localVarPostBody = null;
-    
-    // verify the required parameter 'cloud' is set
-    if (cloud == null) {
-      throw new ApiException(400, "Missing the required parameter 'cloud' when calling aiContextGetRoomSkills");
-    }
     
     // verify the required parameter 'roomId' is set
     if (roomId == null) {
@@ -372,7 +363,7 @@ public class ContextApi extends BaseApi {
 
     String[] localVarAuthNames = new String[] { "cookieAuth", "bearerAuth" };
 
-    TypeReference<AiSuccessResponse> localVarReturnType = new TypeReference<AiSuccessResponse>() {};
+    TypeReference<List<AiRoomSkill>> localVarReturnType = new TypeReference<List<AiRoomSkill>>() {};
     return apiClient.invokeAPI(
         localVarPath,
         "GET",

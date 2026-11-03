@@ -13,8 +13,8 @@ A single chat message as it travels on the wire.
 |**content** | [**AiThreadMessageLikeContent**](AiThreadMessageLikeContent.md) |  |  |
 |**createdAt** | **String** | Creation timestamp, ISO-8601 on the wire. |  [optional] |
 |**status** | [**AiThreadMessageLikeStatus**](AiThreadMessageLikeStatus.md) |  |  [optional] |
-|**metadata** | **Object** | Arbitrary per-message metadata. |  [optional] |
-|**attachments** | **List&lt;Object&gt;** | Attachments linked to the message. |  [optional] |
+|**metadata** | **Object** | Per-message metadata. The chat library writes `custom` (with the round's `contextEntityId`) and `steps` (token usage per provider request); `unstable_state`, `unstable_annotations`, `unstable_data` and `submittedFeedback` may appear as well. Read it as an open map. |  [optional] |
+|**attachments** | **List&lt;Object&gt;** | Attachments linked to the message (`id`, `type`, `name`, `contentType`, `status`, `content`). Read them as open objects. |  [optional] |
 
 
 

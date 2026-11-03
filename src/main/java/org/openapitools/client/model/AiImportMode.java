@@ -30,7 +30,7 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 /**
- * Mode passed to &#x60;PromptsEngine.importBundle&#x60;.
+ * How an imported prompt bundle meets the library: &#x60;merge&#x60; adds to it, &#x60;replace&#x60; replaces it.
  */
 public enum AiImportMode {
   

@@ -24,7 +24,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -47,40 +46,8 @@ import java.util.StringJoiner;
 })
 
 public class AiPromptBundle {
-  /**
-   * The bundle format version, so an import can migrate an older export.
-   */
-  public enum VersionEnum {
-    NUMBER_1(new BigDecimal("1"));
-
-    private BigDecimal value;
-
-    VersionEnum(BigDecimal value) {
-      this.value = value;
-    }
-
-    @JsonValue
-    public BigDecimal getValue() {
-      return value;
-    }
-
-    @Override
-    public String toString() {
-      return String.valueOf(value);
-    }
-
-    @JsonCreator
-    public static VersionEnum fromValue(BigDecimal value) {
-      for (VersionEnum b : VersionEnum.values()) {
-        if (b.value.equals(value)) {
-          return b;
-        }
-      }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
-    }
-  }
   public static final String JSON_PROPERTY_VERSION = "version";
-  @javax.annotation.Nonnull  private VersionEnum version;
+  @javax.annotation.Nonnull  private Integer version;
 
   public static final String JSON_PROPERTY_FOLDERS = "folders";
   @javax.annotation.Nonnull  private List<AiPromptFolder> folders = new ArrayList<>();
@@ -92,7 +59,7 @@ public class AiPromptBundle {
   }
 
 
-  public AiPromptBundle version(@javax.annotation.Nonnull VersionEnum version) {
+  public AiPromptBundle version(@javax.annotation.Nonnull Integer version) {
     
     this.version = version;
     return this;
@@ -100,19 +67,21 @@ public class AiPromptBundle {
 
   /**
    * The bundle format version, so an import can migrate an older export.
+   * minimum: 1
+   * maximum: 1
    * @return version
    */
   @javax.annotation.Nonnull  @JsonProperty(value = JSON_PROPERTY_VERSION, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
-  public VersionEnum getVersion() {
+  public Integer getVersion() {
     return version;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_VERSION, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setVersion(@javax.annotation.Nonnull VersionEnum version) {
+  public void setVersion(@javax.annotation.Nonnull Integer version) {
     this.version = version;
   }
 

@@ -24,6 +24,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
+import org.openapitools.client.model.AiChatErrorPayload;
 
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonTypeName;
@@ -35,13 +36,21 @@ import java.util.StringJoiner;
  * Delivery/generation status of the message.
  */
 @JsonPropertyOrder({
-  AiThreadMessageLikeStatus.JSON_PROPERTY_TYPE
+  AiThreadMessageLikeStatus.JSON_PROPERTY_TYPE,
+  AiThreadMessageLikeStatus.JSON_PROPERTY_REASON,
+  AiThreadMessageLikeStatus.JSON_PROPERTY_ERROR
 })
 @JsonTypeName("AiThreadMessageLike_status")
 
 public class AiThreadMessageLikeStatus {
   public static final String JSON_PROPERTY_TYPE = "type";
   @javax.annotation.Nonnull  private String type;
+
+  public static final String JSON_PROPERTY_REASON = "reason";
+  @javax.annotation.Nullable  private String reason;
+
+  public static final String JSON_PROPERTY_ERROR = "error";
+  @javax.annotation.Nullable  private AiChatErrorPayload error;
 
   public AiThreadMessageLikeStatus() {
   }
@@ -54,7 +63,7 @@ public class AiThreadMessageLikeStatus {
   }
 
   /**
-   * Get type
+   * `running`, `requires-action`, `complete` or `incomplete`.
    * @return type
    */
   @javax.annotation.Nonnull  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
@@ -71,6 +80,54 @@ public class AiThreadMessageLikeStatus {
     this.type = type;
   }
 
+  public AiThreadMessageLikeStatus reason(@javax.annotation.Nullable String reason) {
+    
+    this.reason = reason;
+    return this;
+  }
+
+  /**
+   * Why the message is in that state: `tool-calls` or `interrupt` for `requires-action`; `stop` or `unknown` for `complete`; `cancelled`, `tool-calls`, `length`, `content-filter`, `other` or `error` for `incomplete`. An `incomplete` message the chat stored carries `cancelled` (the round was stopped) or `error`.
+   * @return reason
+   */
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_REASON, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public String getReason() {
+    return reason;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_REASON, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setReason(@javax.annotation.Nullable String reason) {
+    this.reason = reason;
+  }
+
+  public AiThreadMessageLikeStatus error(@javax.annotation.Nullable AiChatErrorPayload error) {
+    
+    this.error = error;
+    return this;
+  }
+
+  /**
+   * What failed, on an `incomplete` message whose `reason` is `error`.
+   * @return error
+   */
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_ERROR, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public AiChatErrorPayload getError() {
+    return error;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_ERROR, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setError(@javax.annotation.Nullable AiChatErrorPayload error) {
+    this.error = error;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -80,12 +137,14 @@ public class AiThreadMessageLikeStatus {
       return false;
     }
     AiThreadMessageLikeStatus aiThreadMessageLikeStatus = (AiThreadMessageLikeStatus) o;
-    return Objects.equals(this.type, aiThreadMessageLikeStatus.type);
+    return Objects.equals(this.type, aiThreadMessageLikeStatus.type) &&
+        Objects.equals(this.reason, aiThreadMessageLikeStatus.reason) &&
+        Objects.equals(this.error, aiThreadMessageLikeStatus.error);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type);
+    return Objects.hash(type, reason, error);
   }
 
   @Override
@@ -93,6 +152,8 @@ public class AiThreadMessageLikeStatus {
     StringBuilder sb = new StringBuilder();
     sb.append("class AiThreadMessageLikeStatus {\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
+    sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
+    sb.append("    error: ").append(toIndentedString(error)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -148,6 +209,21 @@ public class AiThreadMessageLikeStatus {
         // Should never happen, UTF-8 is always supported
         throw new RuntimeException(e);
       }
+    }
+
+    // add `reason` to the URL query string
+    if (getReason() != null) {
+      try {
+        joiner.add(String.format("%sreason%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getReason()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
+    // add `error` to the URL query string
+    if (getError() != null) {
+      joiner.add(getError().toUrlQueryString(prefix + "error" + suffix));
     }
 
     return joiner.toString();

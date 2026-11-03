@@ -26,7 +26,7 @@ import org.openapitools.client.Pair;
 
 import org.openapitools.client.model.AiErrorResponse;
 import org.openapitools.client.model.AiSettingsWrapper;
-import org.openapitools.client.model.AiSuccessResponse;
+import org.openapitools.client.model.AiToolPermissionModeWrapper;
 import org.openapitools.client.model.AiUserSettingsWrapper;
 import org.openapitools.client.model.AiVectorizationSettingsWrapper;
 
@@ -127,31 +127,31 @@ public class SettingsApi extends BaseApi {
 
   /**
    * Get the tool permission mode
-   * Returns the calling user's tool permission mode as the DocSpace AI service spells it - `{ mode }` with the service's `ToolPermissionMode` enum (`Ask`, `Auto`, `Allow`), proxied unchanged. The chat reads the same value in its own spelling through `GET api/2.0/ai/preferences/get-tool-permission-mode`. This is a read-only operation.
+   * Returns the calling user's tool permission mode as the DocSpace AI service spells it - `{ mode }` with the service's `ToolPermissionMode` enum (`Ask`, `Auto`, `Allow`), inside the service's `response` envelope, proxied unchanged. The chat reads the same value in its own spelling through `GET api/2.0/ai/preferences/get-tool-permission-mode`. This is a read-only operation.
    *
    * REST API Reference for aiSettingsGetToolMode Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-settings-get-tool-mode/
    *
-   * @return AiSuccessResponse
+   * @return AiToolPermissionModeWrapper
    * @throws ApiException if fails to make API call
    */
-  public AiSuccessResponse aiSettingsGetToolMode() throws ApiException {
+  public AiToolPermissionModeWrapper aiSettingsGetToolMode() throws ApiException {
     return this.aiSettingsGetToolMode(Collections.emptyMap());
   }
 
 
   /**
    * Get the tool permission mode
-   * Returns the calling user's tool permission mode as the DocSpace AI service spells it - `{ mode }` with the service's `ToolPermissionMode` enum (`Ask`, `Auto`, `Allow`), proxied unchanged. The chat reads the same value in its own spelling through `GET api/2.0/ai/preferences/get-tool-permission-mode`. This is a read-only operation.
+   * Returns the calling user's tool permission mode as the DocSpace AI service spells it - `{ mode }` with the service's `ToolPermissionMode` enum (`Ask`, `Auto`, `Allow`), inside the service's `response` envelope, proxied unchanged. The chat reads the same value in its own spelling through `GET api/2.0/ai/preferences/get-tool-permission-mode`. This is a read-only operation.
    *
    * REST API Reference for aiSettingsGetToolMode Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-settings-get-tool-mode/
    *
    * @param additionalHeaders additionalHeaders for this call
-   * @return AiSuccessResponse
+   * @return AiToolPermissionModeWrapper
    * @throws ApiException if fails to make API call
    */
-  public AiSuccessResponse aiSettingsGetToolMode(Map<String, String> additionalHeaders) throws ApiException {
+  public AiToolPermissionModeWrapper aiSettingsGetToolMode(Map<String, String> additionalHeaders) throws ApiException {
     Object localVarPostBody = null;
     
     // create path and map variables
@@ -183,7 +183,7 @@ public class SettingsApi extends BaseApi {
 
     String[] localVarAuthNames = new String[] { "cookieAuth", "bearerAuth" };
 
-    TypeReference<AiSuccessResponse> localVarReturnType = new TypeReference<AiSuccessResponse>() {};
+    TypeReference<AiToolPermissionModeWrapper> localVarReturnType = new TypeReference<AiToolPermissionModeWrapper>() {};
     return apiClient.invokeAPI(
         localVarPath,
         "GET",
@@ -355,33 +355,33 @@ public class SettingsApi extends BaseApi {
 
   /**
    * Set the tool permission mode
-   * Stores the calling user's tool permission mode and returns the stored result. The body (`{ mode }`) is proxied unchanged to the DocSpace AI service, which rejects a value outside its `ToolPermissionMode` enum. The mode applies to every chat of the user in the portal.
+   * Stores the calling user's tool permission mode and returns the stored result. The body (`{ mode }`) is proxied unchanged to the DocSpace AI service, which rejects a value outside its `ToolPermissionMode` enum with 400; the answer is the stored mode inside the service's `response` envelope. The mode applies to every chat of the user in the portal.
    *
    * REST API Reference for aiSettingsSetToolMode Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-settings-set-tool-mode/
    *
    * @param aiSettingsSetToolModeRequest `{ mode }` with the AI service's `ToolPermissionMode` enum, proxied unchanged; the service rejects anything outside the enum. (required)
-   * @return AiSuccessResponse
+   * @return AiToolPermissionModeWrapper
    * @throws ApiException if fails to make API call
    */
-  public AiSuccessResponse aiSettingsSetToolMode(@javax.annotation.Nonnull Map<String, Object> aiSettingsSetToolModeRequest) throws ApiException {
+  public AiToolPermissionModeWrapper aiSettingsSetToolMode(@javax.annotation.Nonnull Map<String, Object> aiSettingsSetToolModeRequest) throws ApiException {
     return this.aiSettingsSetToolMode(aiSettingsSetToolModeRequest, Collections.emptyMap());
   }
 
 
   /**
    * Set the tool permission mode
-   * Stores the calling user's tool permission mode and returns the stored result. The body (`{ mode }`) is proxied unchanged to the DocSpace AI service, which rejects a value outside its `ToolPermissionMode` enum. The mode applies to every chat of the user in the portal.
+   * Stores the calling user's tool permission mode and returns the stored result. The body (`{ mode }`) is proxied unchanged to the DocSpace AI service, which rejects a value outside its `ToolPermissionMode` enum with 400; the answer is the stored mode inside the service's `response` envelope. The mode applies to every chat of the user in the portal.
    *
    * REST API Reference for aiSettingsSetToolMode Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-settings-set-tool-mode/
    *
    * @param aiSettingsSetToolModeRequest `{ mode }` with the AI service's `ToolPermissionMode` enum, proxied unchanged; the service rejects anything outside the enum. (required)
    * @param additionalHeaders additionalHeaders for this call
-   * @return AiSuccessResponse
+   * @return AiToolPermissionModeWrapper
    * @throws ApiException if fails to make API call
    */
-  public AiSuccessResponse aiSettingsSetToolMode(@javax.annotation.Nonnull Map<String, Object> aiSettingsSetToolModeRequest, Map<String, String> additionalHeaders) throws ApiException {
+  public AiToolPermissionModeWrapper aiSettingsSetToolMode(@javax.annotation.Nonnull Map<String, Object> aiSettingsSetToolModeRequest, Map<String, String> additionalHeaders) throws ApiException {
     Object localVarPostBody = aiSettingsSetToolModeRequest;
     
     // verify the required parameter 'aiSettingsSetToolModeRequest' is set
@@ -418,7 +418,7 @@ public class SettingsApi extends BaseApi {
 
     String[] localVarAuthNames = new String[] { "cookieAuth", "bearerAuth" };
 
-    TypeReference<AiSuccessResponse> localVarReturnType = new TypeReference<AiSuccessResponse>() {};
+    TypeReference<AiToolPermissionModeWrapper> localVarReturnType = new TypeReference<AiToolPermissionModeWrapper>() {};
     return apiClient.invokeAPI(
         localVarPath,
         "PUT",

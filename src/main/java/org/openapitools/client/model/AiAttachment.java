@@ -98,7 +98,7 @@ public class AiAttachment {
   @javax.annotation.Nonnull  private KindEnum kind;
 
   /**
-   * Origin of the attachment. &#x60;user&#x60; — uploaded by the user in the composer (the default when unset, for backward compatibility). &#x60;tool&#x60; — produced by a tool call (e.g. &#x60;generate_image&#x60;). Lets the integrator&#39;s adapter route or apply policies (separate bucket, quotas, TTL, CDN) per source.
+   * Where the attachment came from: &#x60;user&#x60; - attached by the user (also when unset); &#x60;tool&#x60; - produced by a tool call (for example &#x60;generate_image&#x60;).
    */
   public enum SourceEnum {
     USER(String.valueOf("user")),
@@ -226,7 +226,7 @@ public class AiAttachment {
   }
 
   /**
-   * Origin of the attachment. `user` — uploaded by the user in the composer (the default when unset, for backward compatibility). `tool` — produced by a tool call (e.g. `generate_image`). Lets the integrator's adapter route or apply policies (separate bucket, quotas, TTL, CDN) per source.
+   * Where the attachment came from: `user` - attached by the user (also when unset); `tool` - produced by a tool call (for example `generate_image`).
    * @return source
    */
   @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_SOURCE, required = false)
@@ -418,7 +418,7 @@ public class AiAttachment {
   }
 
   /**
-   * Opaque scope token (entity / room) the attachment was created in. Drafts carry it so an entity switch keeps in-flight composer state isolated; once linked to a message the field is redundant with the thread's own entity binding.
+   * The room or folder the attachment was created in, as an opaque token; once the attachment is bound to a message it repeats the thread's own scope.
    * @return entityId
    */
   @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_ENTITY_ID, required = false)

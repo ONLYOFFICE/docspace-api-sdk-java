@@ -44,6 +44,7 @@ import java.util.StringJoiner;
   AiToolCallData.JSON_PROPERTY_MESSAGE,
   AiToolCallData.JSON_PROPERTY_ACTION_ARGS,
   AiToolCallData.JSON_PROPERTY_ENTITY_ID,
+  AiToolCallData.JSON_PROPERTY_CONTEXT_ENTITY_ID,
   AiToolCallData.JSON_PROPERTY_PROFILE_ID
 })
 
@@ -65,6 +66,9 @@ public class AiToolCallData {
 
   public static final String JSON_PROPERTY_ENTITY_ID = "entityId";
   @javax.annotation.Nullable  private String entityId;
+
+  public static final String JSON_PROPERTY_CONTEXT_ENTITY_ID = "contextEntityId";
+  @javax.annotation.Nullable  private String contextEntityId;
 
   public static final String JSON_PROPERTY_PROFILE_ID = "profileId";
   @javax.annotation.Nullable  private String profileId;
@@ -152,7 +156,7 @@ public class AiToolCallData {
   }
 
   /**
-   * Snapshot of the assistant message at the time the tool call surfaced. Optional and ignored: the engine resumes from the stored message, and the copy inflated the body past the parser limit (Bug 84608).
+   * A copy of the assistant message as it was when the tool call surfaced. Optional and ignored: the round resumes from the stored message. Leave it out - a long conversation's copy can push the body past the size limit.
    * @return message
    */
   @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_MESSAGE, required = false)
@@ -176,7 +180,7 @@ public class AiToolCallData {
   }
 
   /**
-   * Per-request engine options: extra tools, reasoning, prompt override.
+   * Per-request options of the round: extra tools, reasoning, a prompt override and the connected context.
    * @return actionArgs
    */
   @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_ACTION_ARGS, required = false)
@@ -215,6 +219,30 @@ public class AiToolCallData {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setEntityId(@javax.annotation.Nullable String entityId) {
     this.entityId = entityId;
+  }
+
+  public AiToolCallData contextEntityId(@javax.annotation.Nullable String contextEntityId) {
+    
+    this.contextEntityId = contextEntityId;
+    return this;
+  }
+
+  /**
+   * The folder or room the user is in. Tools run against it and the model is told it is the user's location; falls back to `entityId` when omitted.
+   * @return contextEntityId
+   */
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_CONTEXT_ENTITY_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public String getContextEntityId() {
+    return contextEntityId;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_CONTEXT_ENTITY_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setContextEntityId(@javax.annotation.Nullable String contextEntityId) {
+    this.contextEntityId = contextEntityId;
   }
 
   public AiToolCallData profileId(@javax.annotation.Nullable String profileId) {
@@ -256,12 +284,13 @@ public class AiToolCallData {
         Objects.equals(this.message, aiToolCallData.message) &&
         Objects.equals(this.actionArgs, aiToolCallData.actionArgs) &&
         Objects.equals(this.entityId, aiToolCallData.entityId) &&
+        Objects.equals(this.contextEntityId, aiToolCallData.contextEntityId) &&
         Objects.equals(this.profileId, aiToolCallData.profileId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(threadId, messageId, idx, message, actionArgs, entityId, profileId);
+    return Objects.hash(threadId, messageId, idx, message, actionArgs, entityId, contextEntityId, profileId);
   }
 
   @Override
@@ -274,6 +303,7 @@ public class AiToolCallData {
     sb.append("    message: ").append(toIndentedString(message)).append("\n");
     sb.append("    actionArgs: ").append(toIndentedString(actionArgs)).append("\n");
     sb.append("    entityId: ").append(toIndentedString(entityId)).append("\n");
+    sb.append("    contextEntityId: ").append(toIndentedString(contextEntityId)).append("\n");
     sb.append("    profileId: ").append(toIndentedString(profileId)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -366,6 +396,16 @@ public class AiToolCallData {
     if (getEntityId() != null) {
       try {
         joiner.add(String.format("%sentityId%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getEntityId()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
+    // add `contextEntityId` to the URL query string
+    if (getContextEntityId() != null) {
+      try {
+        joiner.add(String.format("%scontextEntityId%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getContextEntityId()), "UTF-8").replaceAll("\\+", "%20")));
       } catch (UnsupportedEncodingException e) {
         // Should never happen, UTF-8 is always supported
         throw new RuntimeException(e);

@@ -33,7 +33,7 @@ import java.net.URLEncoder;
 import java.util.StringJoiner;
 
 /**
- * Per-entry error reported by `PromptsEngine.importBundle`.
+ * One refused entry of a prompt bundle import.
  */
 @JsonPropertyOrder({
   AiImportError.JSON_PROPERTY_KIND,
