@@ -36,7 +36,9 @@ public enum ExternalDatabaseType {
   
   MySql(0),
   
-  Sqlite(1);
+  Sqlite(1),
+  
+  PostgreSql(2);
 
   private Integer value;
 

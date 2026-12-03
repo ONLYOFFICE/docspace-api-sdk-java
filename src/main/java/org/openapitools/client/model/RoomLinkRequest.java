@@ -24,9 +24,13 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.UUID;
 import org.openapitools.client.model.ApiDateTime;
 import org.openapitools.client.model.FileShare;
+import org.openapitools.client.model.LinkSecretWrapRequest;
 import org.openapitools.client.model.LinkType;
 import org.openapitools.jackson.nullable.JsonNullable;
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -50,6 +54,11 @@ import java.util.StringJoiner;
   RoomLinkRequest.JSON_PROPERTY_TITLE,
   RoomLinkRequest.JSON_PROPERTY_LINK_TYPE,
   RoomLinkRequest.JSON_PROPERTY_PASSWORD,
+  RoomLinkRequest.JSON_PROPERTY_LINK_PUBLIC_KEY,
+  RoomLinkRequest.JSON_PROPERTY_LINK_PRIVATE_KEY_ENC,
+  RoomLinkRequest.JSON_PROPERTY_LINK_PROOF_HASH,
+  RoomLinkRequest.JSON_PROPERTY_PASSWORD_REQUIRED,
+  RoomLinkRequest.JSON_PROPERTY_LINK_SECRET_WRAPS,
   RoomLinkRequest.JSON_PROPERTY_DENY_DOWNLOAD,
   RoomLinkRequest.JSON_PROPERTY_MAX_USE_COUNT,
   RoomLinkRequest.JSON_PROPERTY_CURRENT_USE_COUNT
@@ -76,6 +85,21 @@ public class RoomLinkRequest {
 
   public static final String JSON_PROPERTY_PASSWORD = "password";
   @javax.annotation.Nullable  private JsonNullable<String> password = JsonNullable.<String>undefined();
+
+  public static final String JSON_PROPERTY_LINK_PUBLIC_KEY = "linkPublicKey";
+  @javax.annotation.Nullable  private JsonNullable<String> linkPublicKey = JsonNullable.<String>undefined();
+
+  public static final String JSON_PROPERTY_LINK_PRIVATE_KEY_ENC = "linkPrivateKeyEnc";
+  @javax.annotation.Nullable  private JsonNullable<String> linkPrivateKeyEnc = JsonNullable.<String>undefined();
+
+  public static final String JSON_PROPERTY_LINK_PROOF_HASH = "linkProofHash";
+  @javax.annotation.Nullable  private JsonNullable<String> linkProofHash = JsonNullable.<String>undefined();
+
+  public static final String JSON_PROPERTY_PASSWORD_REQUIRED = "passwordRequired";
+  @javax.annotation.Nullable  private JsonNullable<Boolean> passwordRequired = JsonNullable.<Boolean>undefined();
+
+  public static final String JSON_PROPERTY_LINK_SECRET_WRAPS = "linkSecretWraps";
+  @javax.annotation.Nullable  private JsonNullable<List<LinkSecretWrapRequest>> linkSecretWraps = JsonNullable.<List<LinkSecretWrapRequest>>undefined();
 
   public static final String JSON_PROPERTY_DENY_DOWNLOAD = "denyDownload";
   @javax.annotation.Nullable  private Boolean denyDownload;
@@ -145,7 +169,7 @@ public class RoomLinkRequest {
   }
 
   /**
-   * When the link stops working, written with the offset of the portal time zone. A date already past is dropped  silently for an external link and refused for an invitation link, and a date further ahead than the portal  allows is refused as well; leaving it out means the link does not expire.
+   * When the link stops working, written with the offset of the portal time zone. A date already past is ignored  for an external link and refused for an invitation link, and a date further ahead than the portal  allows is refused as well; leaving it out means the link does not expire.
    * @return expirationDate
    */
   @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_EXPIRATION_DATE, required = false)
@@ -272,6 +296,173 @@ public class RoomLinkRequest {
     this.password = JsonNullable.<String>of(password);
   }
 
+  public RoomLinkRequest linkPublicKey(@javax.annotation.Nullable String linkPublicKey) {
+    this.linkPublicKey = JsonNullable.<String>of(linkPublicKey);
+    
+    return this;
+  }
+
+  /**
+   * For an item of a private room: the public X25519 key of the link, made by the creator's browser, as base64 of  32 bytes.
+   * @return linkPublicKey
+   */
+  @javax.annotation.Nullable  @JsonIgnore
+
+  public String getLinkPublicKey() {
+        return linkPublicKey.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_LINK_PUBLIC_KEY, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public JsonNullable<String> getLinkPublicKey_JsonNullable() {
+    return linkPublicKey;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_LINK_PUBLIC_KEY)
+  public void setLinkPublicKey_JsonNullable(JsonNullable<String> linkPublicKey) {
+    this.linkPublicKey = linkPublicKey;
+  }
+
+  public void setLinkPublicKey(@javax.annotation.Nullable String linkPublicKey) {
+    this.linkPublicKey = JsonNullable.<String>of(linkPublicKey);
+  }
+
+  public RoomLinkRequest linkPrivateKeyEnc(@javax.annotation.Nullable String linkPrivateKeyEnc) {
+    this.linkPrivateKeyEnc = JsonNullable.<String>of(linkPrivateKeyEnc);
+    
+    return this;
+  }
+
+  /**
+   * For an item of a private room: the private key of the link, sealed by the creator's browser under the secret that  stays after `#` in the link's address, and with the password when the link has one.
+   * @return linkPrivateKeyEnc
+   */
+  @javax.annotation.Nullable  @JsonIgnore
+
+  public String getLinkPrivateKeyEnc() {
+        return linkPrivateKeyEnc.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_LINK_PRIVATE_KEY_ENC, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public JsonNullable<String> getLinkPrivateKeyEnc_JsonNullable() {
+    return linkPrivateKeyEnc;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_LINK_PRIVATE_KEY_ENC)
+  public void setLinkPrivateKeyEnc_JsonNullable(JsonNullable<String> linkPrivateKeyEnc) {
+    this.linkPrivateKeyEnc = linkPrivateKeyEnc;
+  }
+
+  public void setLinkPrivateKeyEnc(@javax.annotation.Nullable String linkPrivateKeyEnc) {
+    this.linkPrivateKeyEnc = JsonNullable.<String>of(linkPrivateKeyEnc);
+  }
+
+  public RoomLinkRequest linkProofHash(@javax.annotation.Nullable String linkProofHash) {
+    this.linkProofHash = JsonNullable.<String>of(linkProofHash);
+    
+    return this;
+  }
+
+  /**
+   * For an item of a private room: SHA-256 of the proof value derived from the link's secret, as base64 of 32 bytes.
+   * @return linkProofHash
+   */
+  @javax.annotation.Nullable  @JsonIgnore
+
+  public String getLinkProofHash() {
+        return linkProofHash.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_LINK_PROOF_HASH, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public JsonNullable<String> getLinkProofHash_JsonNullable() {
+    return linkProofHash;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_LINK_PROOF_HASH)
+  public void setLinkProofHash_JsonNullable(JsonNullable<String> linkProofHash) {
+    this.linkProofHash = linkProofHash;
+  }
+
+  public void setLinkProofHash(@javax.annotation.Nullable String linkProofHash) {
+    this.linkProofHash = JsonNullable.<String>of(linkProofHash);
+  }
+
+  public RoomLinkRequest passwordRequired(@javax.annotation.Nullable Boolean passwordRequired) {
+    this.passwordRequired = JsonNullable.<Boolean>of(passwordRequired);
+    
+    return this;
+  }
+
+  /**
+   * For an item of a private room: whether a visitor has to type a password, which never reaches the server.
+   * @return passwordRequired
+   */
+  @javax.annotation.Nullable  @JsonIgnore
+
+  public Boolean getPasswordRequired() {
+        return passwordRequired.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_PASSWORD_REQUIRED, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public JsonNullable<Boolean> getPasswordRequired_JsonNullable() {
+    return passwordRequired;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_PASSWORD_REQUIRED)
+  public void setPasswordRequired_JsonNullable(JsonNullable<Boolean> passwordRequired) {
+    this.passwordRequired = passwordRequired;
+  }
+
+  public void setPasswordRequired(@javax.annotation.Nullable Boolean passwordRequired) {
+    this.passwordRequired = JsonNullable.<Boolean>of(passwordRequired);
+  }
+
+  public RoomLinkRequest linkSecretWraps(@javax.annotation.Nullable List<LinkSecretWrapRequest> linkSecretWraps) {
+    this.linkSecretWraps = JsonNullable.<List<LinkSecretWrapRequest>>of(linkSecretWraps);
+    
+    return this;
+  }
+
+  public RoomLinkRequest addLinkSecretWrapsItem(LinkSecretWrapRequest linkSecretWrapsItem) {
+    if (this.linkSecretWraps == null || !this.linkSecretWraps.isPresent()) {
+      this.linkSecretWraps = JsonNullable.<List<LinkSecretWrapRequest>>of(new ArrayList<>());
+    }
+    try {
+      this.linkSecretWraps.get().add(linkSecretWrapsItem);
+    } catch (java.util.NoSuchElementException e) {
+      // this can never happen, as we make sure above that the value is present
+    }
+    return this;
+  }
+
+  /**
+   * For an item of a private room: the link's secret wrapped by the browser for the room owner and room managers,  one wrap per user, so that each of them can copy the full address later.
+   * @return linkSecretWraps
+   */
+  @javax.annotation.Nullable  @JsonIgnore
+
+  public List<LinkSecretWrapRequest> getLinkSecretWraps() {
+        return linkSecretWraps.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_LINK_SECRET_WRAPS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public JsonNullable<List<LinkSecretWrapRequest>> getLinkSecretWraps_JsonNullable() {
+    return linkSecretWraps;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_LINK_SECRET_WRAPS)
+  public void setLinkSecretWraps_JsonNullable(JsonNullable<List<LinkSecretWrapRequest>> linkSecretWraps) {
+    this.linkSecretWraps = linkSecretWraps;
+  }
+
+  public void setLinkSecretWraps(@javax.annotation.Nullable List<LinkSecretWrapRequest> linkSecretWraps) {
+    this.linkSecretWraps = JsonNullable.<List<LinkSecretWrapRequest>>of(linkSecretWraps);
+  }
+
   public RoomLinkRequest denyDownload(@javax.annotation.Nullable Boolean denyDownload) {
     
     this.denyDownload = denyDownload;
@@ -369,6 +560,11 @@ public class RoomLinkRequest {
         equalsNullable(this.title, roomLinkRequest.title) &&
         Objects.equals(this.linkType, roomLinkRequest.linkType) &&
         equalsNullable(this.password, roomLinkRequest.password) &&
+        equalsNullable(this.linkPublicKey, roomLinkRequest.linkPublicKey) &&
+        equalsNullable(this.linkPrivateKeyEnc, roomLinkRequest.linkPrivateKeyEnc) &&
+        equalsNullable(this.linkProofHash, roomLinkRequest.linkProofHash) &&
+        equalsNullable(this.passwordRequired, roomLinkRequest.passwordRequired) &&
+        equalsNullable(this.linkSecretWraps, roomLinkRequest.linkSecretWraps) &&
         Objects.equals(this.denyDownload, roomLinkRequest.denyDownload) &&
         equalsNullable(this.maxUseCount, roomLinkRequest.maxUseCount) &&
         Objects.equals(this.currentUseCount, roomLinkRequest.currentUseCount);
@@ -380,7 +576,7 @@ public class RoomLinkRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(linkId, access, expirationDate, internal, hashCodeNullable(title), linkType, hashCodeNullable(password), denyDownload, hashCodeNullable(maxUseCount), currentUseCount);
+    return Objects.hash(linkId, access, expirationDate, internal, hashCodeNullable(title), linkType, hashCodeNullable(password), hashCodeNullable(linkPublicKey), hashCodeNullable(linkPrivateKeyEnc), hashCodeNullable(linkProofHash), hashCodeNullable(passwordRequired), hashCodeNullable(linkSecretWraps), denyDownload, hashCodeNullable(maxUseCount), currentUseCount);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -401,6 +597,11 @@ public class RoomLinkRequest {
     sb.append("    title: ").append(toIndentedString(title)).append("\n");
     sb.append("    linkType: ").append(toIndentedString(linkType)).append("\n");
     sb.append("    password: ").append(toIndentedString(password)).append("\n");
+    sb.append("    linkPublicKey: ").append(toIndentedString(linkPublicKey)).append("\n");
+    sb.append("    linkPrivateKeyEnc: ").append(toIndentedString(linkPrivateKeyEnc)).append("\n");
+    sb.append("    linkProofHash: ").append(toIndentedString(linkProofHash)).append("\n");
+    sb.append("    passwordRequired: ").append(toIndentedString(passwordRequired)).append("\n");
+    sb.append("    linkSecretWraps: ").append(toIndentedString(linkSecretWraps)).append("\n");
     sb.append("    denyDownload: ").append(toIndentedString(denyDownload)).append("\n");
     sb.append("    maxUseCount: ").append(toIndentedString(maxUseCount)).append("\n");
     sb.append("    currentUseCount: ").append(toIndentedString(currentUseCount)).append("\n");
@@ -513,6 +714,56 @@ public class RoomLinkRequest {
       } catch (UnsupportedEncodingException e) {
         // Should never happen, UTF-8 is always supported
         throw new RuntimeException(e);
+      }
+    }
+
+    // add `linkPublicKey` to the URL query string
+    if (getLinkPublicKey() != null) {
+      try {
+        joiner.add(String.format("%slinkPublicKey%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getLinkPublicKey()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
+    // add `linkPrivateKeyEnc` to the URL query string
+    if (getLinkPrivateKeyEnc() != null) {
+      try {
+        joiner.add(String.format("%slinkPrivateKeyEnc%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getLinkPrivateKeyEnc()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
+    // add `linkProofHash` to the URL query string
+    if (getLinkProofHash() != null) {
+      try {
+        joiner.add(String.format("%slinkProofHash%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getLinkProofHash()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
+    // add `passwordRequired` to the URL query string
+    if (getPasswordRequired() != null) {
+      try {
+        joiner.add(String.format("%spasswordRequired%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getPasswordRequired()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
+    // add `linkSecretWraps` to the URL query string
+    if (getLinkSecretWraps() != null) {
+      for (int i = 0; i < getLinkSecretWraps().size(); i++) {
+        if (getLinkSecretWraps().get(i) != null) {
+          joiner.add(getLinkSecretWraps().get(i).toUrlQueryString(String.format("%slinkSecretWraps%s%s", prefix, suffix,
+              "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+        }
       }
     }
 

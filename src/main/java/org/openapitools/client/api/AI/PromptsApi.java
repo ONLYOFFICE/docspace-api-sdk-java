@@ -32,6 +32,9 @@ import org.openapitools.client.model.AiPrompt;
 import org.openapitools.client.model.AiPromptBundle;
 import org.openapitools.client.model.AiPromptFolder;
 import org.openapitools.client.model.AiPromptMutationResult;
+import org.openapitools.client.model.AiPromptsCreate400Response;
+import org.openapitools.client.model.AiPromptsCreateFolder400Response;
+import org.openapitools.client.model.AiPromptsImportBundle400Response;
 import org.openapitools.client.model.AiPromptsImportBundleRequest;
 import org.openapitools.client.model.AiPromptsMoveRequest;
 import org.openapitools.client.model.AiPromptsRenameFolderRequest;
@@ -111,7 +114,7 @@ public class PromptsApi extends BaseApi {
     
     
     final String[] localVarAccepts = {
-      "application/json"
+      "application/json", "text/plain"
     };
     final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
 
@@ -194,7 +197,7 @@ public class PromptsApi extends BaseApi {
     
     
     final String[] localVarAccepts = {
-      "application/json"
+      "application/json", "text/plain"
     };
     final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
 
@@ -277,7 +280,7 @@ public class PromptsApi extends BaseApi {
     
     
     final String[] localVarAccepts = {
-      "application/json"
+      "application/json", "text/plain"
     };
     final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
 
@@ -360,7 +363,7 @@ public class PromptsApi extends BaseApi {
     
     
     final String[] localVarAccepts = {
-      "application/json"
+      "application/json", "text/plain"
     };
     final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
 
@@ -687,7 +690,7 @@ public class PromptsApi extends BaseApi {
     
     
     final String[] localVarAccepts = {
-      "application/json"
+      "application/json", "text/plain"
     };
     final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
 
@@ -925,7 +928,7 @@ public class PromptsApi extends BaseApi {
     
     
     final String[] localVarAccepts = {
-      "application/json"
+      "application/json", "text/plain"
     };
     final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
 
@@ -1008,7 +1011,7 @@ public class PromptsApi extends BaseApi {
     
     
     final String[] localVarAccepts = {
-      "application/json"
+      "application/json", "text/plain"
     };
     final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
 
@@ -1091,7 +1094,7 @@ public class PromptsApi extends BaseApi {
     
     
     final String[] localVarAccepts = {
-      "application/json"
+      "application/json", "text/plain"
     };
     final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
 
@@ -1133,7 +1136,7 @@ public class PromptsApi extends BaseApi {
     localVarHeaderParams.putAll(additionalHeaders);
 
     final String[] localVarAccepts = {
-      "application/json"
+      "application/json", "text/plain"
     };
     final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
 

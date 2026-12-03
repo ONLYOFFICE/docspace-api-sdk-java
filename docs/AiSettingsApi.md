@@ -5,9 +5,12 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
 | [**aiSettingsGet**](AiSettingsApi.md#aiSettingsGet) | **GET** /api/2.0/ai/config | Get AI settings |
+| [**aiSettingsGetDocumentAgent**](AiSettingsApi.md#aiSettingsGetDocumentAgent) | **GET** /api/2.0/ai/document-agent/settings | Get the document agent settings |
+| [**aiSettingsGetPluginAgent**](AiSettingsApi.md#aiSettingsGetPluginAgent) | **GET** /api/2.0/ai/plugin-agent | Get the availability of the plugin agent |
 | [**aiSettingsGetToolMode**](AiSettingsApi.md#aiSettingsGetToolMode) | **GET** /api/2.0/ai/config/tool-mode | Get the tool permission mode |
 | [**aiSettingsGetUser**](AiSettingsApi.md#aiSettingsGetUser) | **GET** /api/2.0/ai/config/user | Get user AI settings |
 | [**aiSettingsGetVectorization**](AiSettingsApi.md#aiSettingsGetVectorization) | **GET** /api/2.0/ai/config/vectorization | Get vectorization settings |
+| [**aiSettingsSetDocumentAgent**](AiSettingsApi.md#aiSettingsSetDocumentAgent) | **PUT** /api/2.0/ai/document-agent/settings | Set the document agent settings |
 | [**aiSettingsSetToolMode**](AiSettingsApi.md#aiSettingsSetToolMode) | **PUT** /api/2.0/ai/config/tool-mode | Set the tool permission mode |
 | [**aiSettingsSetUser**](AiSettingsApi.md#aiSettingsSetUser) | **PUT** /api/2.0/ai/config/user | Update user AI settings |
 | [**aiSettingsSetVectorization**](AiSettingsApi.md#aiSettingsSetVectorization) | **PUT** /api/2.0/ai/config/vectorization | Update vectorization settings |
@@ -88,6 +91,164 @@ public class Example {
 | **401** | Missing `asc_auth_key` cookie or `Authorization` header. |  -  |
 | **403** | AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API. |  -  |
 | **500** | Unhandled failure. The reason is logged server-side and never echoed back. |  -  |
+| **502** | The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read. |  -  |
+| **503** | The DocSpace AI service or the Files API is unavailable; its status is relayed as it came. |  -  |
+
+
+## aiSettingsGetDocumentAgent
+
+> AiSettingsGetDocumentAgent200Response aiSettingsGetDocumentAgent()
+
+Get the document agent settingsReturns the portal's document agent settings, as the Document Agent tab of the portal settings shows them: `enabled` (whether the `document_agent` tool is offered to the chat), `profileId` (the model profile its tasks run on, null for the chat's own model), `reasoning` (`default` for the model's own default, else `off`, `low`, `medium`, `high`, `max`), `maxToolCalls` and `maxFileBytes` (the limits of one task, at most the agent's own ceilings of 150 and 32 MiB), `taskLog` (whether every task leaves its full log as a file) and `taskLogFolderId` (where the logs go, null for next to the task's results). The settings are kept by the DocSpace AI service and proxied from it; a portal that never saved any gets the defaults, and a profile or a log folder that no longer exists comes back as null. Any member of the portal may read them, a guest may not.
+
+For more information, see [api.onlyoffice.com](https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-settings-get-document-agent/).
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**AiSettingsGetDocumentAgent200Response**](AiSettingsGetDocumentAgent200Response.md)
+
+### Authorization
+
+[cookieAuth](../README.md#cookieAuth), [bearerAuth](../README.md#bearerAuth)
+
+### Example
+
+```java
+// Import classes:
+import org.openapitools.client.ApiClient;
+import org.openapitools.client.ApiException;
+import org.openapitools.client.Configuration;
+import org.openapitools.client.auth.*;
+import org.openapitools.client.models.*;
+import org.openapitools.client.api.SettingsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://localhost:8092");
+        
+        // Configure API key authorization: cookieAuth
+        ApiKeyAuth cookieAuth = (ApiKeyAuth) defaultClient.getAuthentication("cookieAuth");
+        cookieAuth.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //cookieAuth.setApiKeyPrefix("Token");
+
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        SettingsApi apiInstance = new SettingsApi(defaultClient);
+        try {
+            AiSettingsGetDocumentAgent200Response result = apiInstance.aiSettingsGetDocumentAgent();
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling SettingsApi#aiSettingsGetDocumentAgent");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Success. |  -  |
+| **401** | Missing `asc_auth_key` cookie or `Authorization` header. |  -  |
+| **403** | AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API. |  -  |
+| **500** | Unhandled failure. The reason is logged server-side and never echoed back. |  -  |
+| **502** | The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read. |  -  |
+| **503** | The DocSpace AI service or the Files API is unavailable; its status is relayed as it came. |  -  |
+
+
+## aiSettingsGetPluginAgent
+
+> AiSettingsGetPluginAgent200Response aiSettingsGetPluginAgent()
+
+Get the availability of the plugin agentReports whether the calling user can have a plugin of the portal built in the chat: `available` is true when the installation configures a plugin agent with its plugin skill and the caller is the portal owner or a DocSpace admin, the same condition under which the chat offers the model its `plugin_agent` and `install_plugin` tools. No reason is given for a false: an installation without a plugin agent and a caller who may not use one answer alike. A client reads it before it offers to build a plugin.
+
+For more information, see [api.onlyoffice.com](https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-settings-get-plugin-agent/).
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**AiSettingsGetPluginAgent200Response**](AiSettingsGetPluginAgent200Response.md)
+
+### Authorization
+
+[cookieAuth](../README.md#cookieAuth), [bearerAuth](../README.md#bearerAuth)
+
+### Example
+
+```java
+// Import classes:
+import org.openapitools.client.ApiClient;
+import org.openapitools.client.ApiException;
+import org.openapitools.client.Configuration;
+import org.openapitools.client.auth.*;
+import org.openapitools.client.models.*;
+import org.openapitools.client.api.SettingsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://localhost:8092");
+        
+        // Configure API key authorization: cookieAuth
+        ApiKeyAuth cookieAuth = (ApiKeyAuth) defaultClient.getAuthentication("cookieAuth");
+        cookieAuth.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //cookieAuth.setApiKeyPrefix("Token");
+
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        SettingsApi apiInstance = new SettingsApi(defaultClient);
+        try {
+            AiSettingsGetPluginAgent200Response result = apiInstance.aiSettingsGetPluginAgent();
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling SettingsApi#aiSettingsGetPluginAgent");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Whether the caller is offered the plugin agent, as `{ available }`. |  -  |
+| **401** | Missing `asc_auth_key` cookie or `Authorization` header. |  -  |
+| **403** | AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API. |  -  |
+| **500** | Unhandled failure. The reason is logged server-side and never echoed back. |  -  |
+| **502** | The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read. |  -  |
+| **503** | The DocSpace AI service or the Files API is unavailable; its status is relayed as it came. |  -  |
 
 
 ## aiSettingsGetToolMode
@@ -164,6 +325,8 @@ public class Example {
 | **401** | Missing `asc_auth_key` cookie or `Authorization` header. |  -  |
 | **403** | AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API. |  -  |
 | **500** | Unhandled failure. The reason is logged server-side and never echoed back. |  -  |
+| **502** | The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read. |  -  |
+| **503** | The DocSpace AI service or the Files API is unavailable; its status is relayed as it came. |  -  |
 
 
 ## aiSettingsGetUser
@@ -240,6 +403,8 @@ public class Example {
 | **401** | Missing `asc_auth_key` cookie or `Authorization` header. |  -  |
 | **403** | AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API. |  -  |
 | **500** | Unhandled failure. The reason is logged server-side and never echoed back. |  -  |
+| **502** | The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read. |  -  |
+| **503** | The DocSpace AI service or the Files API is unavailable; its status is relayed as it came. |  -  |
 
 
 ## aiSettingsGetVectorization
@@ -316,6 +481,93 @@ public class Example {
 | **401** | Missing `asc_auth_key` cookie or `Authorization` header. |  -  |
 | **403** | AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API. |  -  |
 | **500** | Unhandled failure. The reason is logged server-side and never echoed back. |  -  |
+| **502** | The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read. |  -  |
+| **503** | The DocSpace AI service or the Files API is unavailable; its status is relayed as it came. |  -  |
+
+
+## aiSettingsSetDocumentAgent
+
+> AiSettingsSetDocumentAgent200Response aiSettingsSetDocumentAgent(aiSettingsSetDocumentAgentRequest)
+
+Set the document agent settingsReplaces the portal's document agent settings and returns the stored result. The whole object is required, every field as `GET api/2.0/ai/document-agent/settings` returns it; a limit above the agent's ceiling, an unknown reasoning level or a missing field is rejected rather than coerced. The DocSpace AI service stores them and checks the rest: the profile has to exist, and the log folder has to be a portal folder (not a third-party one, not in the trash) the caller may create files in. Only a portal administrator may write.
+
+For more information, see [api.onlyoffice.com](https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-settings-set-document-agent/).
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **aiSettingsSetDocumentAgentRequest** | [**Map&lt;String, Object&gt;**](Object.md)| The portal's document agent settings, every field required. Read the current one with `GET api/2.0/ai/document-agent/settings` and send it back changed. | |
+
+### Return type
+
+[**AiSettingsSetDocumentAgent200Response**](AiSettingsSetDocumentAgent200Response.md)
+
+### Authorization
+
+[cookieAuth](../README.md#cookieAuth), [bearerAuth](../README.md#bearerAuth)
+
+### Example
+
+```java
+// Import classes:
+import org.openapitools.client.ApiClient;
+import org.openapitools.client.ApiException;
+import org.openapitools.client.Configuration;
+import org.openapitools.client.auth.*;
+import org.openapitools.client.models.*;
+import org.openapitools.client.api.SettingsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://localhost:8092");
+        
+        // Configure API key authorization: cookieAuth
+        ApiKeyAuth cookieAuth = (ApiKeyAuth) defaultClient.getAuthentication("cookieAuth");
+        cookieAuth.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //cookieAuth.setApiKeyPrefix("Token");
+
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        SettingsApi apiInstance = new SettingsApi(defaultClient);
+        Map<String, Object> aiSettingsSetDocumentAgentRequest = null; // Map<String, Object> | The portal's document agent settings, every field required. Read the current one with `GET api/2.0/ai/document-agent/settings` and send it back changed.
+        try {
+            AiSettingsSetDocumentAgent200Response result = apiInstance.aiSettingsSetDocumentAgent(aiSettingsSetDocumentAgentRequest);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling SettingsApi#aiSettingsSetDocumentAgent");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json, text/plain
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Success. |  -  |
+| **400** | A field is missing, has the wrong type, or a limit is above the agent's ceiling. A body that is not valid JSON is refused with 400 as well. |  -  |
+| **401** | Missing `asc_auth_key` cookie or `Authorization` header. |  -  |
+| **403** | The caller is not a portal administrator, or may not create files in the log folder. |  -  |
+| **404** | The log folder does not exist or is in the trash. |  -  |
+| **413** | The request body is larger than 100 KB, the JSON parser's limit on this route. |  -  |
+| **500** | Unhandled failure. The reason is logged server-side and never echoed back. |  -  |
+| **502** | The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read. |  -  |
+| **503** | The DocSpace AI service or the Files API is unavailable; its status is relayed as it came. |  -  |
 
 
 ## aiSettingsSetToolMode
@@ -386,18 +638,20 @@ public class Example {
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, text/plain
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The calling user's stored tool permission mode, `{ mode }` under `response`. |  -  |
-| **400** | `mode` is not one of the `ToolPermissionMode` members. |  -  |
+| **400** | `mode` is not one of the `ToolPermissionMode` members. A body that is not valid JSON is refused with 400 as well. |  -  |
 | **401** | Missing `asc_auth_key` cookie or `Authorization` header. |  -  |
 | **403** | AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API. |  -  |
 | **413** | The request body is larger than 100 KB, the JSON parser's limit on this route. |  -  |
 | **500** | Unhandled failure. The reason is logged server-side and never echoed back. |  -  |
+| **502** | The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read. |  -  |
+| **503** | The DocSpace AI service or the Files API is unavailable; its status is relayed as it came. |  -  |
 
 
 ## aiSettingsSetUser
@@ -468,18 +722,20 @@ public class Example {
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, text/plain
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The calling user's stored AI settings. |  -  |
-| **400** | `chatRecommendedModelVisible` is missing or not a boolean. |  -  |
+| **400** | `chatRecommendedModelVisible` is missing or not a boolean. A body that is not valid JSON is refused with 400 as well. |  -  |
 | **401** | Missing `asc_auth_key` cookie or `Authorization` header. |  -  |
 | **403** | AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API. |  -  |
 | **413** | The request body is larger than 100 KB, the JSON parser's limit on this route. |  -  |
 | **500** | Unhandled failure. The reason is logged server-side and never echoed back. |  -  |
+| **502** | The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read. |  -  |
+| **503** | The DocSpace AI service or the Files API is unavailable; its status is relayed as it came. |  -  |
 
 
 ## aiSettingsSetVectorization
@@ -550,15 +806,18 @@ public class Example {
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, text/plain
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The stored vectorization settings. |  -  |
+| **400** | The AI service refused the settings. A body that is not valid JSON is refused with 400 as well. |  -  |
 | **401** | Missing `asc_auth_key` cookie or `Authorization` header. |  -  |
 | **403** | AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API. |  -  |
 | **413** | The request body is larger than 100 KB, the JSON parser's limit on this route. |  -  |
 | **500** | Unhandled failure. The reason is logged server-side and never echoed back. |  -  |
+| **502** | The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read. |  -  |
+| **503** | The DocSpace AI service or the Files API is unavailable; its status is relayed as it came. |  -  |
 

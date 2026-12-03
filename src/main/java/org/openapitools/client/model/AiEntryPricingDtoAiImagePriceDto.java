@@ -41,6 +41,7 @@ import java.util.StringJoiner;
   AiEntryPricingDtoAiImagePriceDto.JSON_PROPERTY_PROVIDER,
   AiEntryPricingDtoAiImagePriceDto.JSON_PROPERTY_IMAGE,
   AiEntryPricingDtoAiImagePriceDto.JSON_PROPERTY_PRICE,
+  AiEntryPricingDtoAiImagePriceDto.JSON_PROPERTY_BYOK,
   AiEntryPricingDtoAiImagePriceDto.JSON_PROPERTY_LINK
 })
 
@@ -59,6 +60,9 @@ public class AiEntryPricingDtoAiImagePriceDto {
 
   public static final String JSON_PROPERTY_PRICE = "price";
   @javax.annotation.Nonnull  private AiImagePriceDto price;
+
+  public static final String JSON_PROPERTY_BYOK = "byok";
+  @javax.annotation.Nullable  private Boolean byok;
 
   public static final String JSON_PROPERTY_LINK = "link";
   @javax.annotation.Nullable  private String link;
@@ -122,7 +126,7 @@ public class AiEntryPricingDtoAiImagePriceDto {
   }
 
   /**
-   * Who runs the model. Two entries can share a provider, and one provider's models can be priced quite  differently, so the price always belongs to the entry and never to the provider.
+   * Who runs the model: the built-in provider, or the vendor the portal's own key belongs to when `byok` is  true. Two entries can share a provider, and one provider's models can be priced quite differently, so  the price always belongs to the entry and never to the provider.
    * @return provider
    */
   @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_PROVIDER, required = false)
@@ -170,7 +174,7 @@ public class AiEntryPricingDtoAiImagePriceDto {
   }
 
   /**
-   * What the entry costs, in the currency the answer names. Amounts per token are normalised per million  tokens, so they are not the price of a single call.
+   * What the entry costs, in the currency the answer names. Amounts per token are normalised per million  tokens, so they are not the price of a single call. When `byok` is true it is the vendor's own price, which  the portal pays to the vendor directly.
    * @return price
    */
   @javax.annotation.Nonnull  @JsonProperty(value = JSON_PROPERTY_PRICE, required = true)
@@ -187,6 +191,30 @@ public class AiEntryPricingDtoAiImagePriceDto {
     this.price = price;
   }
 
+  public AiEntryPricingDtoAiImagePriceDto byok(@javax.annotation.Nullable Boolean byok) {
+    
+    this.byok = byok;
+    return this;
+  }
+
+  /**
+   * Whether this portal calls the model with its own provider key (BYOK) instead of the built-in one; when  true, `provider`, `price` and `link` describe the vendor of that key.
+   * @return byok
+   */
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_BYOK, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public Boolean getByok() {
+    return byok;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_BYOK, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setByok(@javax.annotation.Nullable Boolean byok) {
+    this.byok = byok;
+  }
+
   public AiEntryPricingDtoAiImagePriceDto link(@javax.annotation.Nullable String link) {
     
     this.link = link;
@@ -194,7 +222,7 @@ public class AiEntryPricingDtoAiImagePriceDto {
   }
 
   /**
-   * The provider's own page for the model, for a person to read the model's terms. It is empty when the  provider publishes none.
+   * The provider's own page for the model, for a person to read the model's terms; for a BYOK entry, the  vendor's pricing page. It is empty when the provider publishes none.
    * @return link
    */
   @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_LINK, required = false)
@@ -225,12 +253,13 @@ public class AiEntryPricingDtoAiImagePriceDto {
         Objects.equals(this.provider, aiEntryPricingDtoAiImagePriceDto.provider) &&
         Objects.equals(this.image, aiEntryPricingDtoAiImagePriceDto.image) &&
         Objects.equals(this.price, aiEntryPricingDtoAiImagePriceDto.price) &&
+        Objects.equals(this.byok, aiEntryPricingDtoAiImagePriceDto.byok) &&
         Objects.equals(this.link, aiEntryPricingDtoAiImagePriceDto.link);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, alias, provider, image, price, link);
+    return Objects.hash(id, alias, provider, image, price, byok, link);
   }
 
   @Override
@@ -242,6 +271,7 @@ public class AiEntryPricingDtoAiImagePriceDto {
     sb.append("    provider: ").append(toIndentedString(provider)).append("\n");
     sb.append("    image: ").append(toIndentedString(image)).append("\n");
     sb.append("    price: ").append(toIndentedString(price)).append("\n");
+    sb.append("    byok: ").append(toIndentedString(byok)).append("\n");
     sb.append("    link: ").append(toIndentedString(link)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -333,6 +363,16 @@ public class AiEntryPricingDtoAiImagePriceDto {
     // add `price` to the URL query string
     if (getPrice() != null) {
       joiner.add(getPrice().toUrlQueryString(prefix + "price" + suffix));
+    }
+
+    // add `byok` to the URL query string
+    if (getByok() != null) {
+      try {
+        joiner.add(String.format("%sbyok%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getByok()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
     }
 
     // add `link` to the URL query string

@@ -1295,7 +1295,7 @@ public class SettingsDto {
   }
 
   /**
-   * What the installation allows to be done with web plugins. Filled in for a signed-in caller only, with all  three flags `false` unless the installation switched plugins on.
+   * What the installation allows to be done with web plugins. Filled in for a signed-in caller only, with  `enabled`, `upload` and `delete` `false` unless the installation switched them on.
    * @return plugins
    */
   @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_PLUGINS, required = false)

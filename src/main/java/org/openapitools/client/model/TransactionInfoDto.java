@@ -24,7 +24,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import java.time.OffsetDateTime;
+import org.openapitools.client.model.ApiDateTime;
 import org.openapitools.jackson.nullable.JsonNullable;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -47,7 +47,7 @@ import java.util.StringJoiner;
 
 public class TransactionInfoDto {
   public static final String JSON_PROPERTY_DATE = "date";
-  @javax.annotation.Nullable  private OffsetDateTime date;
+  @javax.annotation.Nullable  private ApiDateTime date;
 
   public static final String JSON_PROPERTY_CURRENCY = "currency";
   @javax.annotation.Nullable  private JsonNullable<String> currency = JsonNullable.<String>undefined();
@@ -59,27 +59,27 @@ public class TransactionInfoDto {
   }
 
 
-  public TransactionInfoDto date(@javax.annotation.Nullable OffsetDateTime date) {
+  public TransactionInfoDto date(@javax.annotation.Nullable ApiDateTime date) {
     
     this.date = date;
     return this;
   }
 
   /**
-   * The date and time when the credit transaction occurred.
+   * The date and time when the credit transaction occurred. It carries its own offset.
    * @return date
    */
   @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_DATE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
-  public OffsetDateTime getDate() {
+  public ApiDateTime getDate() {
     return date;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_DATE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setDate(@javax.annotation.Nullable OffsetDateTime date) {
+  public void setDate(@javax.annotation.Nullable ApiDateTime date) {
     this.date = date;
   }
 
@@ -224,12 +224,7 @@ public class TransactionInfoDto {
 
     // add `date` to the URL query string
     if (getDate() != null) {
-      try {
-        joiner.add(String.format("%sdate%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getDate()), "UTF-8").replaceAll("\\+", "%20")));
-      } catch (UnsupportedEncodingException e) {
-        // Should never happen, UTF-8 is always supported
-        throw new RuntimeException(e);
-      }
+      joiner.add(getDate().toUrlQueryString(prefix + "date" + suffix));
     }
 
     // add `currency` to the URL query string

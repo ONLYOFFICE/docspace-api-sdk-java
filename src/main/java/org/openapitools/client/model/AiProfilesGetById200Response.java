@@ -47,12 +47,15 @@ import java.util.StringJoiner;
   AiProfilesGetById200Response.JSON_PROPERTY_MODEL_ID,
   AiProfilesGetById200Response.JSON_PROPERTY_REASONING,
   AiProfilesGetById200Response.JSON_PROPERTY_REASONING_SUPPORT,
+  AiProfilesGetById200Response.JSON_PROPERTY_CONTEXT_WINDOW,
   AiProfilesGetById200Response.JSON_PROPERTY_CAPABILITIES,
   AiProfilesGetById200Response.JSON_PROPERTY_CAN_USE_TOOL,
   AiProfilesGetById200Response.JSON_PROPERTY_USE_RESPONSES_API,
+  AiProfilesGetById200Response.JSON_PROPERTY_STRICT_TOOLS,
   AiProfilesGetById200Response.JSON_PROPERTY_IS_CLOUD_PROVIDER,
   AiProfilesGetById200Response.JSON_PROPERTY_USE_PROXY,
-  AiProfilesGetById200Response.JSON_PROPERTY_CREATED_AT
+  AiProfilesGetById200Response.JSON_PROPERTY_CREATED_AT,
+  AiProfilesGetById200Response.JSON_PROPERTY_BYOK_PROVIDER
 })
 @JsonTypeName("aiProfilesGetById_200_response")
 
@@ -81,6 +84,9 @@ public class AiProfilesGetById200Response {
   public static final String JSON_PROPERTY_REASONING_SUPPORT = "reasoningSupport";
   @javax.annotation.Nullable  private AiReasoningSupport reasoningSupport;
 
+  public static final String JSON_PROPERTY_CONTEXT_WINDOW = "contextWindow";
+  @javax.annotation.Nullable  private BigDecimal contextWindow;
+
   public static final String JSON_PROPERTY_CAPABILITIES = "capabilities";
   @javax.annotation.Nullable  private BigDecimal capabilities;
 
@@ -90,6 +96,9 @@ public class AiProfilesGetById200Response {
   public static final String JSON_PROPERTY_USE_RESPONSES_API = "useResponsesApi";
   @javax.annotation.Nullable  private Boolean useResponsesApi;
 
+  public static final String JSON_PROPERTY_STRICT_TOOLS = "strictTools";
+  @javax.annotation.Nullable  private Boolean strictTools;
+
   public static final String JSON_PROPERTY_IS_CLOUD_PROVIDER = "isCloudProvider";
   @javax.annotation.Nullable  private Boolean isCloudProvider;
 
@@ -98,6 +107,9 @@ public class AiProfilesGetById200Response {
 
   public static final String JSON_PROPERTY_CREATED_AT = "createdAt";
   @javax.annotation.Nullable  private BigDecimal createdAt;
+
+  public static final String JSON_PROPERTY_BYOK_PROVIDER = "byokProvider";
+  @javax.annotation.Nullable  private String byokProvider;
 
   public AiProfilesGetById200Response() {
   }
@@ -295,6 +307,30 @@ public class AiProfilesGetById200Response {
     this.reasoningSupport = reasoningSupport;
   }
 
+  public AiProfilesGetById200Response contextWindow(@javax.annotation.Nullable BigDecimal contextWindow) {
+    
+    this.contextWindow = contextWindow;
+    return this;
+  }
+
+  /**
+   * Size of the selected model's context window in tokens, as the provider's catalogue reported it at save time (see `Model.contextWindow`). The engine's history compaction measures the thread against it; when absent the id-based table answers, and when that has no row either, `CompactionOptions.defaultContextWindow`. Hosts persist it with the rest of the profile.
+   * @return contextWindow
+   */
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_CONTEXT_WINDOW, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public BigDecimal getContextWindow() {
+    return contextWindow;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_CONTEXT_WINDOW, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setContextWindow(@javax.annotation.Nullable BigDecimal contextWindow) {
+    this.contextWindow = contextWindow;
+  }
+
   public AiProfilesGetById200Response capabilities(@javax.annotation.Nullable BigDecimal capabilities) {
     
     this.capabilities = capabilities;
@@ -365,6 +401,30 @@ public class AiProfilesGetById200Response {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setUseResponsesApi(@javax.annotation.Nullable Boolean useResponsesApi) {
     this.useResponsesApi = useResponsesApi;
+  }
+
+  public AiProfilesGetById200Response strictTools(@javax.annotation.Nullable Boolean strictTools) {
+    
+    this.strictTools = strictTools;
+    return this;
+  }
+
+  /**
+   * Whether the provider took a tool sent with `strict: true` in the profile probe. Then tools with a closed schema go out strict. `undefined` (never probed) means no strict.
+   * @return strictTools
+   */
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_STRICT_TOOLS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public Boolean getStrictTools() {
+    return strictTools;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_STRICT_TOOLS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setStrictTools(@javax.annotation.Nullable Boolean strictTools) {
+    this.strictTools = strictTools;
   }
 
   public AiProfilesGetById200Response isCloudProvider(@javax.annotation.Nullable Boolean isCloudProvider) {
@@ -439,6 +499,30 @@ public class AiProfilesGetById200Response {
     this.createdAt = createdAt;
   }
 
+  public AiProfilesGetById200Response byokProvider(@javax.annotation.Nullable String byokProvider) {
+    
+    this.byokProvider = byokProvider;
+    return this;
+  }
+
+  /**
+   * BYOK provider id when the profile runs on the portal's own provider key.
+   * @return byokProvider
+   */
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_BYOK_PROVIDER, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public String getByokProvider() {
+    return byokProvider;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_BYOK_PROVIDER, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setByokProvider(@javax.annotation.Nullable String byokProvider) {
+    this.byokProvider = byokProvider;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -456,17 +540,20 @@ public class AiProfilesGetById200Response {
         Objects.equals(this.modelId, aiProfilesGetById200Response.modelId) &&
         Objects.equals(this.reasoning, aiProfilesGetById200Response.reasoning) &&
         Objects.equals(this.reasoningSupport, aiProfilesGetById200Response.reasoningSupport) &&
+        Objects.equals(this.contextWindow, aiProfilesGetById200Response.contextWindow) &&
         Objects.equals(this.capabilities, aiProfilesGetById200Response.capabilities) &&
         Objects.equals(this.canUseTool, aiProfilesGetById200Response.canUseTool) &&
         Objects.equals(this.useResponsesApi, aiProfilesGetById200Response.useResponsesApi) &&
+        Objects.equals(this.strictTools, aiProfilesGetById200Response.strictTools) &&
         Objects.equals(this.isCloudProvider, aiProfilesGetById200Response.isCloudProvider) &&
         Objects.equals(this.useProxy, aiProfilesGetById200Response.useProxy) &&
-        Objects.equals(this.createdAt, aiProfilesGetById200Response.createdAt);
+        Objects.equals(this.createdAt, aiProfilesGetById200Response.createdAt) &&
+        Objects.equals(this.byokProvider, aiProfilesGetById200Response.byokProvider);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, providerType, basedOn, baseUrl, modelId, reasoning, reasoningSupport, capabilities, canUseTool, useResponsesApi, isCloudProvider, useProxy, createdAt);
+    return Objects.hash(id, name, providerType, basedOn, baseUrl, modelId, reasoning, reasoningSupport, contextWindow, capabilities, canUseTool, useResponsesApi, strictTools, isCloudProvider, useProxy, createdAt, byokProvider);
   }
 
   @Override
@@ -481,12 +568,15 @@ public class AiProfilesGetById200Response {
     sb.append("    modelId: ").append(toIndentedString(modelId)).append("\n");
     sb.append("    reasoning: ").append(toIndentedString(reasoning)).append("\n");
     sb.append("    reasoningSupport: ").append(toIndentedString(reasoningSupport)).append("\n");
+    sb.append("    contextWindow: ").append(toIndentedString(contextWindow)).append("\n");
     sb.append("    capabilities: ").append(toIndentedString(capabilities)).append("\n");
     sb.append("    canUseTool: ").append(toIndentedString(canUseTool)).append("\n");
     sb.append("    useResponsesApi: ").append(toIndentedString(useResponsesApi)).append("\n");
+    sb.append("    strictTools: ").append(toIndentedString(strictTools)).append("\n");
     sb.append("    isCloudProvider: ").append(toIndentedString(isCloudProvider)).append("\n");
     sb.append("    useProxy: ").append(toIndentedString(useProxy)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
+    sb.append("    byokProvider: ").append(toIndentedString(byokProvider)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -604,6 +694,16 @@ public class AiProfilesGetById200Response {
       joiner.add(getReasoningSupport().toUrlQueryString(prefix + "reasoningSupport" + suffix));
     }
 
+    // add `contextWindow` to the URL query string
+    if (getContextWindow() != null) {
+      try {
+        joiner.add(String.format("%scontextWindow%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getContextWindow()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
     // add `capabilities` to the URL query string
     if (getCapabilities() != null) {
       try {
@@ -634,6 +734,16 @@ public class AiProfilesGetById200Response {
       }
     }
 
+    // add `strictTools` to the URL query string
+    if (getStrictTools() != null) {
+      try {
+        joiner.add(String.format("%sstrictTools%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getStrictTools()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
     // add `isCloudProvider` to the URL query string
     if (getIsCloudProvider() != null) {
       try {
@@ -658,6 +768,16 @@ public class AiProfilesGetById200Response {
     if (getCreatedAt() != null) {
       try {
         joiner.add(String.format("%screatedAt%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getCreatedAt()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
+    // add `byokProvider` to the URL query string
+    if (getByokProvider() != null) {
+      try {
+        joiner.add(String.format("%sbyokProvider%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getByokProvider()), "UTF-8").replaceAll("\\+", "%20")));
       } catch (UnsupportedEncodingException e) {
         // Should never happen, UTF-8 is always supported
         throw new RuntimeException(e);

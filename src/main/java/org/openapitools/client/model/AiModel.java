@@ -44,6 +44,7 @@ import java.util.StringJoiner;
   AiModel.JSON_PROPERTY_REASONING,
   AiModel.JSON_PROPERTY_REASONING_SUPPORT,
   AiModel.JSON_PROPERTY_CAPABILITIES,
+  AiModel.JSON_PROPERTY_CONTEXT_WINDOW,
   AiModel.JSON_PROPERTY_CREATED
 })
 
@@ -65,6 +66,9 @@ public class AiModel {
 
   public static final String JSON_PROPERTY_CAPABILITIES = "capabilities";
   @javax.annotation.Nullable  private BigDecimal capabilities;
+
+  public static final String JSON_PROPERTY_CONTEXT_WINDOW = "contextWindow";
+  @javax.annotation.Nullable  private BigDecimal contextWindow;
 
   public static final String JSON_PROPERTY_CREATED = "created";
   @javax.annotation.Nullable  private BigDecimal created;
@@ -217,6 +221,30 @@ public class AiModel {
     this.capabilities = capabilities;
   }
 
+  public AiModel contextWindow(@javax.annotation.Nullable BigDecimal contextWindow) {
+    
+    this.contextWindow = contextWindow;
+    return this;
+  }
+
+  /**
+   * Size of the model's context window in tokens, when the provider's catalogue reports one (OpenRouter and the ONLYOFFICE route carry `context_length`). Copied onto the profile at save time; absent, the widget falls back to the id-based table in `core/providers/context-window`.
+   * @return contextWindow
+   */
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_CONTEXT_WINDOW, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public BigDecimal getContextWindow() {
+    return contextWindow;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_CONTEXT_WINDOW, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setContextWindow(@javax.annotation.Nullable BigDecimal contextWindow) {
+    this.contextWindow = contextWindow;
+  }
+
   public AiModel created(@javax.annotation.Nullable BigDecimal created) {
     
     this.created = created;
@@ -256,12 +284,13 @@ public class AiModel {
         Objects.equals(this.reasoning, aiModel.reasoning) &&
         Objects.equals(this.reasoningSupport, aiModel.reasoningSupport) &&
         Objects.equals(this.capabilities, aiModel.capabilities) &&
+        Objects.equals(this.contextWindow, aiModel.contextWindow) &&
         Objects.equals(this.created, aiModel.created);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, provider, reasoning, reasoningSupport, capabilities, created);
+    return Objects.hash(id, name, provider, reasoning, reasoningSupport, capabilities, contextWindow, created);
   }
 
   @Override
@@ -274,6 +303,7 @@ public class AiModel {
     sb.append("    reasoning: ").append(toIndentedString(reasoning)).append("\n");
     sb.append("    reasoningSupport: ").append(toIndentedString(reasoningSupport)).append("\n");
     sb.append("    capabilities: ").append(toIndentedString(capabilities)).append("\n");
+    sb.append("    contextWindow: ").append(toIndentedString(contextWindow)).append("\n");
     sb.append("    created: ").append(toIndentedString(created)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -366,6 +396,16 @@ public class AiModel {
     if (getCapabilities() != null) {
       try {
         joiner.add(String.format("%scapabilities%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getCapabilities()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
+    // add `contextWindow` to the URL query string
+    if (getContextWindow() != null) {
+      try {
+        joiner.add(String.format("%scontextWindow%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getContextWindow()), "UTF-8").replaceAll("\\+", "%20")));
       } catch (UnsupportedEncodingException e) {
         // Should never happen, UTF-8 is always supported
         throw new RuntimeException(e);

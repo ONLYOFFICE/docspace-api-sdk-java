@@ -37,7 +37,8 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({
   PluginsDto.JSON_PROPERTY_ENABLED,
   PluginsDto.JSON_PROPERTY_UPLOAD,
-  PluginsDto.JSON_PROPERTY_DELETE
+  PluginsDto.JSON_PROPERTY_DELETE,
+  PluginsDto.JSON_PROPERTY_PERSONAL
 })
 
 public class PluginsDto {
@@ -50,6 +51,9 @@ public class PluginsDto {
   public static final String JSON_PROPERTY_DELETE = "delete";
   @javax.annotation.Nullable  private Boolean delete;
 
+  public static final String JSON_PROPERTY_PERSONAL = "personal";
+  @javax.annotation.Nullable  private Boolean personal;
+
   public PluginsDto() {
   }
 
@@ -61,7 +65,7 @@ public class PluginsDto {
   }
 
   /**
-   * Whether web plugins run on this portal at all. While it is `false` the operations under  `api/2.0/settings/webplugins` are of no use, whatever the other two flags say. All three are `false`  unless the installation switched plugins on in its configuration.
+   * Whether web plugins run on this portal at all. While it is `false` the operations under  `api/2.0/settings/webplugins` and `api/2.0/settings/personalwebplugins` are of no use, whatever the other  flags say. It is `false`, and so are  `upload` and `delete`, unless the installation switched them on in its configuration.
    * @return enabled
    */
   @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_ENABLED, required = false)
@@ -85,7 +89,7 @@ public class PluginsDto {
   }
 
   /**
-   * Whether an administrator may add a plugin of their own through  `POST api/2.0/settings/webplugins`. While it is `false` only the plugins that ship with the installation  are available.
+   * Whether a plugin may be added through `POST api/2.0/settings/webplugins`: for the portal by an  administrator, or for themselves by a member while `personal` is `true` and, if the portal limits developer  tools to DocSpace admins, only by them. While it is `false` nothing new can be added, and the plugins  installed before stay available.
    * @return upload
    */
   @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_UPLOAD, required = false)
@@ -109,7 +113,7 @@ public class PluginsDto {
   }
 
   /**
-   * Whether an added plugin may be removed again through `DELETE api/2.0/settings/webplugins/{name}`. The  plugins that ship with the installation cannot be removed regardless of this flag.
+   * Whether a portal plugin may be removed again through `DELETE api/2.0/settings/webplugins/{name}`. A member  removes their own personal plugins whatever this flag says.
    * @return delete
    */
   @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_DELETE, required = false)
@@ -126,6 +130,30 @@ public class PluginsDto {
     this.delete = delete;
   }
 
+  public PluginsDto personal(@javax.annotation.Nullable Boolean personal) {
+    
+    this.personal = personal;
+    return this;
+  }
+
+  /**
+   * Whether a portal member other than a guest may install plugins for themselves alone through  `POST api/2.0/settings/webplugins?personal=true`. It is `true` unless the installation switched personal  plugins off in its configuration or keeps no storage for them. It is of no use while `enabled` is `false`, and  uploading one still needs `upload`; while the portal limits developer tools to DocSpace admins, only they can.  While it is `false`, the personal plugins installed before are neither  listed for nor loaded by their members, and the calls with `personal=true` are refused.
+   * @return personal
+   */
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_PERSONAL, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public Boolean getPersonal() {
+    return personal;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_PERSONAL, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setPersonal(@javax.annotation.Nullable Boolean personal) {
+    this.personal = personal;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -137,12 +165,13 @@ public class PluginsDto {
     PluginsDto pluginsDto = (PluginsDto) o;
     return Objects.equals(this.enabled, pluginsDto.enabled) &&
         Objects.equals(this.upload, pluginsDto.upload) &&
-        Objects.equals(this.delete, pluginsDto.delete);
+        Objects.equals(this.delete, pluginsDto.delete) &&
+        Objects.equals(this.personal, pluginsDto.personal);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(enabled, upload, delete);
+    return Objects.hash(enabled, upload, delete, personal);
   }
 
   @Override
@@ -152,6 +181,7 @@ public class PluginsDto {
     sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
     sb.append("    upload: ").append(toIndentedString(upload)).append("\n");
     sb.append("    delete: ").append(toIndentedString(delete)).append("\n");
+    sb.append("    personal: ").append(toIndentedString(personal)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -223,6 +253,16 @@ public class PluginsDto {
     if (getDelete() != null) {
       try {
         joiner.add(String.format("%sdelete%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getDelete()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
+    // add `personal` to the URL query string
+    if (getPersonal() != null) {
+      try {
+        joiner.add(String.format("%spersonal%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getPersonal()), "UTF-8").replaceAll("\\+", "%20")));
       } catch (UnsupportedEncodingException e) {
         // Should never happen, UTF-8 is always supported
         throw new RuntimeException(e);

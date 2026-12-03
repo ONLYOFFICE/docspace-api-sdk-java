@@ -88,20 +88,22 @@ public class Example {
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, text/plain
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Whether the prompt was saved, with it in `prompt`. |  -  |
-| **400** | `name` or `text` is missing, empty or not a string, or `folderId` is neither a string nor null. |  -  |
+| **400** | `name` or `text` is missing, empty or not a string, or `folderId` is neither a string nor null. A body that is not valid JSON is refused with 400 as well. |  -  |
 | **401** | Missing `asc_auth_key` cookie or `Authorization` header. |  -  |
 | **403** | AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API. |  -  |
 | **404** | `folderId` names no folder of the caller's. |  -  |
 | **409** | A prompt of that name already sits in the folder. |  -  |
 | **413** | The request body is larger than 100 KB, the JSON parser's limit on this route. |  -  |
 | **500** | Unhandled failure. The reason is logged server-side and never echoed back. |  -  |
+| **502** | The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read. |  -  |
+| **503** | The DocSpace AI service or the Files API is unavailable; its status is relayed as it came. |  -  |
 
 
 ## aiPromptsCreateFolder
@@ -172,19 +174,22 @@ public class Example {
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, text/plain
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Whether the folder was created, with it in `folder`. |  -  |
-| **400** | `name` is missing, empty or not a string. |  -  |
+| **400** | `name` is missing, empty or not a string. A body that is not valid JSON is refused with 400 as well. |  -  |
 | **401** | Missing `asc_auth_key` cookie or `Authorization` header. |  -  |
 | **403** | AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API. |  -  |
+| **404** | The engine refused the folder with the code `not_found`. |  -  |
 | **409** | A folder of that name already exists. |  -  |
 | **413** | The request body is larger than 100 KB, the JSON parser's limit on this route. |  -  |
 | **500** | Unhandled failure. The reason is logged server-side and never echoed back. |  -  |
+| **502** | The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read. |  -  |
+| **503** | The DocSpace AI service or the Files API is unavailable; its status is relayed as it came. |  -  |
 
 
 ## aiPromptsDelete
@@ -255,18 +260,20 @@ public class Example {
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, text/plain
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Confirms the request was accepted, whether or not a prompt was deleted. |  -  |
-| **400** | The prompt ID is missing. |  -  |
+| **400** | The prompt ID is missing. A body that is not valid JSON is refused with 400 as well. |  -  |
 | **401** | Missing `asc_auth_key` cookie or `Authorization` header. |  -  |
 | **403** | AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API. |  -  |
 | **413** | The request body is larger than 100 KB, the JSON parser's limit on this route. |  -  |
 | **500** | Unhandled failure. The reason is logged server-side and never echoed back. |  -  |
+| **502** | The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read. |  -  |
+| **503** | The DocSpace AI service or the Files API is unavailable; its status is relayed as it came. |  -  |
 
 
 ## aiPromptsDeleteFolder
@@ -337,19 +344,21 @@ public class Example {
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, text/plain
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Confirms the folder and the prompts inside it are gone. |  -  |
-| **400** | The folder ID is missing. |  -  |
+| **400** | The folder ID is missing. A body that is not valid JSON is refused with 400 as well. |  -  |
 | **401** | Missing `asc_auth_key` cookie or `Authorization` header. |  -  |
 | **403** | AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API. |  -  |
 | **404** | No prompt folder has this ID. |  -  |
 | **413** | The request body is larger than 100 KB, the JSON parser's limit on this route. |  -  |
 | **500** | Unhandled failure. The reason is logged server-side and never echoed back. |  -  |
+| **502** | The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read. |  -  |
+| **503** | The DocSpace AI service or the Files API is unavailable; its status is relayed as it came. |  -  |
 
 
 ## aiPromptsExport
@@ -426,6 +435,8 @@ public class Example {
 | **401** | Missing `asc_auth_key` cookie or `Authorization` header. |  -  |
 | **403** | AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API. |  -  |
 | **500** | Unhandled failure. The reason is logged server-side and never echoed back. |  -  |
+| **502** | The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read. |  -  |
+| **503** | The DocSpace AI service or the Files API is unavailable; its status is relayed as it came. |  -  |
 
 
 ## aiPromptsGetById
@@ -507,6 +518,8 @@ public class Example {
 | **401** | Missing `asc_auth_key` cookie or `Authorization` header. |  -  |
 | **403** | AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API. |  -  |
 | **500** | Unhandled failure. The reason is logged server-side and never echoed back. |  -  |
+| **502** | The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read. |  -  |
+| **503** | The DocSpace AI service or the Files API is unavailable; its status is relayed as it came. |  -  |
 
 
 ## aiPromptsGetFolderById
@@ -588,6 +601,8 @@ public class Example {
 | **401** | Missing `asc_auth_key` cookie or `Authorization` header. |  -  |
 | **403** | AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API. |  -  |
 | **500** | Unhandled failure. The reason is logged server-side and never echoed back. |  -  |
+| **502** | The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read. |  -  |
+| **503** | The DocSpace AI service or the Files API is unavailable; its status is relayed as it came. |  -  |
 
 
 ## aiPromptsImportBundle
@@ -658,19 +673,21 @@ public class Example {
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, text/plain
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Whether the bundle was written, how many prompts it imported, and what was refused. |  -  |
-| **400** | The bundle is malformed, references a folder it does not carry, holds an empty entry or two entries of the same name, or `mode` is unknown. |  -  |
+| **400** | The bundle is malformed, references a folder it does not carry, holds an empty entry or two entries of the same name, or `mode` is unknown. A body that is not valid JSON is refused with 400 as well. |  -  |
 | **401** | Missing `asc_auth_key` cookie or `Authorization` header. |  -  |
 | **403** | AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API. |  -  |
 | **409** | Every refused entry is a name that already exists in the library (`merge` only). |  -  |
 | **413** | The request body is larger than 100 KB, the JSON parser's limit on this route. |  -  |
 | **500** | Unhandled failure. The reason is logged server-side and never echoed back. |  -  |
+| **502** | The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read. |  -  |
+| **503** | The DocSpace AI service or the Files API is unavailable; its status is relayed as it came. |  -  |
 
 
 ## aiPromptsList
@@ -748,9 +765,12 @@ public class Example {
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The prompts of the scope, newest first. |  -  |
+| **400** | `folderId` is given more than once. |  -  |
 | **401** | Missing `asc_auth_key` cookie or `Authorization` header. |  -  |
 | **403** | AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API. |  -  |
 | **500** | Unhandled failure. The reason is logged server-side and never echoed back. |  -  |
+| **502** | The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read. |  -  |
+| **503** | The DocSpace AI service or the Files API is unavailable; its status is relayed as it came. |  -  |
 
 
 ## aiPromptsListFolders
@@ -827,6 +847,8 @@ public class Example {
 | **401** | Missing `asc_auth_key` cookie or `Authorization` header. |  -  |
 | **403** | AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API. |  -  |
 | **500** | Unhandled failure. The reason is logged server-side and never echoed back. |  -  |
+| **502** | The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read. |  -  |
+| **503** | The DocSpace AI service or the Files API is unavailable; its status is relayed as it came. |  -  |
 
 
 ## aiPromptsMove
@@ -897,20 +919,22 @@ public class Example {
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, text/plain
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Whether the prompt was moved, with the moved prompt in `prompt`. |  -  |
-| **400** | `id` is missing or `folderId` is neither a string nor null. |  -  |
+| **400** | `id` is missing or `folderId` is neither a string nor null. A body that is not valid JSON is refused with 400 as well. |  -  |
 | **401** | Missing `asc_auth_key` cookie or `Authorization` header. |  -  |
 | **403** | AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API. |  -  |
 | **404** | No prompt has this ID, or `folderId` names no folder of the caller's. |  -  |
 | **409** | A prompt of that name already sits in the target folder. |  -  |
 | **413** | The request body is larger than 100 KB, the JSON parser's limit on this route. |  -  |
 | **500** | Unhandled failure. The reason is logged server-side and never echoed back. |  -  |
+| **502** | The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read. |  -  |
+| **503** | The DocSpace AI service or the Files API is unavailable; its status is relayed as it came. |  -  |
 
 
 ## aiPromptsRenameFolder
@@ -981,20 +1005,22 @@ public class Example {
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, text/plain
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Whether the folder was renamed, with the stored folder in `folder`. |  -  |
-| **400** | `id` or `name` is missing, or `name` is empty or not a string. |  -  |
+| **400** | `id` or `name` is missing, or `name` is empty or not a string. A body that is not valid JSON is refused with 400 as well. |  -  |
 | **401** | Missing `asc_auth_key` cookie or `Authorization` header. |  -  |
 | **403** | AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API. |  -  |
 | **404** | No folder has this ID. |  -  |
 | **409** | A folder of that name already exists. |  -  |
 | **413** | The request body is larger than 100 KB, the JSON parser's limit on this route. |  -  |
 | **500** | Unhandled failure. The reason is logged server-side and never echoed back. |  -  |
+| **502** | The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read. |  -  |
+| **503** | The DocSpace AI service or the Files API is unavailable; its status is relayed as it came. |  -  |
 
 
 ## aiPromptsUpdate
@@ -1065,18 +1091,20 @@ public class Example {
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, text/plain
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Whether the prompt was updated, with the stored prompt in `prompt`. |  -  |
-| **400** | `id` is missing, `updates` is not an object, or a field in it has the wrong type or is empty. |  -  |
+| **400** | `id` is missing, `updates` is not an object, or a field in it has the wrong type or is empty. A body that is not valid JSON is refused with 400 as well. |  -  |
 | **401** | Missing `asc_auth_key` cookie or `Authorization` header. |  -  |
 | **403** | AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API. |  -  |
 | **404** | No prompt has this ID, or `folderId` names no folder of the caller's. |  -  |
 | **409** | A prompt of that name already sits in the target folder. |  -  |
 | **413** | The request body is larger than 100 KB, the JSON parser's limit on this route. |  -  |
 | **500** | Unhandled failure. The reason is logged server-side and never echoed back. |  -  |
+| **502** | The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read. |  -  |
+| **503** | The DocSpace AI service or the Files API is unavailable; its status is relayed as it came. |  -  |
 

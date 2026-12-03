@@ -24,6 +24,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
+import org.openapitools.client.model.AiContextRoomKind;
 
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonTypeName;
@@ -36,7 +37,9 @@ import java.util.StringJoiner;
  */
 @JsonPropertyOrder({
   AiContextRoom.JSON_PROPERTY_ID,
-  AiContextRoom.JSON_PROPERTY_NAME
+  AiContextRoom.JSON_PROPERTY_NAME,
+  AiContextRoom.JSON_PROPERTY_PATH,
+  AiContextRoom.JSON_PROPERTY_KIND
 })
 
 public class AiContextRoom {
@@ -45,6 +48,12 @@ public class AiContextRoom {
 
   public static final String JSON_PROPERTY_NAME = "name";
   @javax.annotation.Nonnull  private String name;
+
+  public static final String JSON_PROPERTY_PATH = "path";
+  @javax.annotation.Nullable  private String path;
+
+  public static final String JSON_PROPERTY_KIND = "kind";
+  @javax.annotation.Nullable  private AiContextRoomKind kind;
 
   public AiContextRoom() {
   }
@@ -98,6 +107,54 @@ public class AiContextRoom {
     this.name = name;
   }
 
+  public AiContextRoom path(@javax.annotation.Nullable String path) {
+    
+    this.path = path;
+    return this;
+  }
+
+  /**
+   * Where the folder sits, as the host shows it (My documents / Reports): a folder's pill names it in full.
+   * @return path
+   */
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_PATH, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public String getPath() {
+    return path;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_PATH, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setPath(@javax.annotation.Nullable String path) {
+    this.path = path;
+  }
+
+  public AiContextRoom kind(@javax.annotation.Nullable AiContextRoomKind kind) {
+    
+    this.kind = kind;
+    return this;
+  }
+
+  /**
+   * Whether a connected data source is a room or a folder, for a host that tells them apart: the composer draws its icon and words its remove control by it. Optional - an entry without one (saved before the field existed, or from a host that does not say) is drawn as a folder.
+   * @return kind
+   */
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_KIND, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public AiContextRoomKind getKind() {
+    return kind;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_KIND, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setKind(@javax.annotation.Nullable AiContextRoomKind kind) {
+    this.kind = kind;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -108,12 +165,14 @@ public class AiContextRoom {
     }
     AiContextRoom aiContextRoom = (AiContextRoom) o;
     return Objects.equals(this.id, aiContextRoom.id) &&
-        Objects.equals(this.name, aiContextRoom.name);
+        Objects.equals(this.name, aiContextRoom.name) &&
+        Objects.equals(this.path, aiContextRoom.path) &&
+        Objects.equals(this.kind, aiContextRoom.kind);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name);
+    return Objects.hash(id, name, path, kind);
   }
 
   @Override
@@ -122,6 +181,8 @@ public class AiContextRoom {
     sb.append("class AiContextRoom {\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    path: ").append(toIndentedString(path)).append("\n");
+    sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -183,6 +244,26 @@ public class AiContextRoom {
     if (getName() != null) {
       try {
         joiner.add(String.format("%sname%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getName()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
+    // add `path` to the URL query string
+    if (getPath() != null) {
+      try {
+        joiner.add(String.format("%spath%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getPath()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
+    // add `kind` to the URL query string
+    if (getKind() != null) {
+      try {
+        joiner.add(String.format("%skind%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getKind()), "UTF-8").replaceAll("\\+", "%20")));
       } catch (UnsupportedEncodingException e) {
         // Should never happen, UTF-8 is always supported
         throw new RuntimeException(e);

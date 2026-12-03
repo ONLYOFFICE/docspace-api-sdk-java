@@ -149,7 +149,7 @@ public class AiReasoningSupport {
   }
 
   /**
-   * The depth the model runs at when nothing asks for one — what a stored `off` means on a model that cannot be switched off. Known only where a catalogue reports it (OpenRouter's `default_effort`); otherwise `DEFAULT_REASONING_LEVEL` clamped to `depths` is assumed.
+   * The depth the model runs at when nothing asks for one — where a newly chosen model starts. Known only where a catalogue reports it (OpenRouter's `default_effort`); otherwise `DEFAULT_REASONING_LEVEL` clamped to `depths` is assumed.
    * @return defaultDepth
    */
   @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_DEFAULT_DEPTH, required = false)

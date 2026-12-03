@@ -41,7 +41,7 @@ public class AiAiApiExample {
         AiAiApi apiInstance = new AiAiApi(defaultClient);
         AiApproveToolCallRequest aiApproveToolCallRequest = new AiApproveToolCallRequest(); // AiApproveToolCallRequest | 
         try {
-            AiChatEvent result = apiInstance.aiApproveToolCall(aiApproveToolCallRequest);
+            AiSendWithStream200Response result = apiInstance.aiApproveToolCall(aiApproveToolCallRequest);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling AiAiApi#aiApproveToolCall");
@@ -269,6 +269,29 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
         <td><a href="docs/AiAttachmentsApi.md#aiattachmentssavefilesmany"><strong>aiAttachmentsSaveFilesMany</strong></a></td>
         <td><strong>POST</strong> /api/2.0/ai/attachments/save-files-many</td>
         <td>Save files many</td>
+      </tr>
+    <tr>
+        <td colspan="3" style="text-align: center;"><strong>BYOKApi</strong></td>
+      </tr>
+      <tr>
+        <td><a href="docs/AiByokApi.md#aibyokkeysdelete"><strong>aiByokKeysDelete</strong></a></td>
+        <td><strong>DELETE</strong> /api/2.0/ai/byok/{id}</td>
+        <td>Delete a BYOK key</td>
+      </tr>
+      <tr>
+        <td><a href="docs/AiByokApi.md#aibyokkeyslist"><strong>aiByokKeysList</strong></a></td>
+        <td><strong>GET</strong> /api/2.0/ai/byok</td>
+        <td>List BYOK keys</td>
+      </tr>
+      <tr>
+        <td><a href="docs/AiByokApi.md#aibyokkeysset"><strong>aiByokKeysSet</strong></a></td>
+        <td><strong>PUT</strong> /api/2.0/ai/byok/{id}</td>
+        <td>Set a BYOK key</td>
+      </tr>
+      <tr>
+        <td><a href="docs/AiByokApi.md#aibyokproviders"><strong>aiByokProviders</strong></a></td>
+        <td><strong>GET</strong> /api/2.0/ai/byok/providers</td>
+        <td>List BYOK providers</td>
       </tr>
     <tr>
         <td colspan="3" style="text-align: center;"><strong>ContextApi</strong></td>
@@ -503,6 +526,16 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
         <td>Get AI settings</td>
       </tr>
       <tr>
+        <td><a href="docs/AiSettingsApi.md#aisettingsgetdocumentagent"><strong>aiSettingsGetDocumentAgent</strong></a></td>
+        <td><strong>GET</strong> /api/2.0/ai/document-agent/settings</td>
+        <td>Get the document agent settings</td>
+      </tr>
+      <tr>
+        <td><a href="docs/AiSettingsApi.md#aisettingsgetpluginagent"><strong>aiSettingsGetPluginAgent</strong></a></td>
+        <td><strong>GET</strong> /api/2.0/ai/plugin-agent</td>
+        <td>Get the availability of the plugin agent</td>
+      </tr>
+      <tr>
         <td><a href="docs/AiSettingsApi.md#aisettingsgettoolmode"><strong>aiSettingsGetToolMode</strong></a></td>
         <td><strong>GET</strong> /api/2.0/ai/config/tool-mode</td>
         <td>Get the tool permission mode</td>
@@ -518,6 +551,11 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
         <td>Get vectorization settings</td>
       </tr>
       <tr>
+        <td><a href="docs/AiSettingsApi.md#aisettingssetdocumentagent"><strong>aiSettingsSetDocumentAgent</strong></a></td>
+        <td><strong>PUT</strong> /api/2.0/ai/document-agent/settings</td>
+        <td>Set the document agent settings</td>
+      </tr>
+      <tr>
         <td><a href="docs/AiSettingsApi.md#aisettingssettoolmode"><strong>aiSettingsSetToolMode</strong></a></td>
         <td><strong>PUT</strong> /api/2.0/ai/config/tool-mode</td>
         <td>Set the tool permission mode</td>
@@ -531,6 +569,32 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
         <td><a href="docs/AiSettingsApi.md#aisettingssetvectorization"><strong>aiSettingsSetVectorization</strong></a></td>
         <td><strong>PUT</strong> /api/2.0/ai/config/vectorization</td>
         <td>Update vectorization settings</td>
+      </tr>
+    <tr>
+        <td colspan="3" style="text-align: center;"><strong>SkillsApi</strong></td>
+      </tr>
+      <tr>
+        <td><a href="docs/AiSkillsApi.md#aiskillscreate"><strong>aiSkillsCreate</strong></a></td>
+        <td><strong>POST</strong> /api/2.0/ai/skills/create</td>
+        <td>Create a skill from the template</td>
+      </tr>
+      <tr>
+        <td><a href="docs/AiSkillsApi.md#aiskillsgenerate"><strong>aiSkillsGenerate</strong></a></td>
+        <td><strong>POST</strong> /api/2.0/ai/skills/generate</td>
+        <td>Generate a skill</td>
+      </tr>
+    <tr>
+        <td colspan="3" style="text-align: center;"><strong>TemplatesApi</strong></td>
+      </tr>
+      <tr>
+        <td><a href="docs/AiTemplatesApi.md#aitemplatesinstall"><strong>aiTemplatesInstall</strong></a></td>
+        <td><strong>POST</strong> /api/2.0/ai/templates/install</td>
+        <td>Install a template</td>
+      </tr>
+      <tr>
+        <td><a href="docs/AiTemplatesApi.md#aitemplateslist"><strong>aiTemplatesList</strong></a></td>
+        <td><strong>GET</strong> /api/2.0/ai/templates</td>
+        <td>Get the templates</td>
       </tr>
     <tr>
         <td colspan="3" style="text-align: center;"><strong>ThreadsApi</strong></td>
@@ -1184,6 +1248,11 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
         <td>Resolve a spreadsheet reference</td>
       </tr>
       <tr>
+        <td><a href="docs/FilesFilesApi.md#gettemplategalleryavailable"><strong>getTemplateGalleryAvailable</strong></a></td>
+        <td><strong>GET</strong> /api/2.0/files/templategallery/available</td>
+        <td>Check the template gallery</td>
+      </tr>
+      <tr>
         <td><a href="docs/FilesFilesApi.md#getxlsx"><strong>getXlsx</strong></a></td>
         <td><strong>GET</strong> /api/2.0/files/file/{fileId}/xlsx</td>
         <td>Get form report generation status</td>
@@ -1252,6 +1321,11 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
         <td><a href="docs/FilesFilesApi.md#setfilesorder"><strong>setFilesOrder</strong></a></td>
         <td><strong>PUT</strong> /api/2.0/files/order</td>
         <td>Set order of files</td>
+      </tr>
+      <tr>
+        <td><a href="docs/FilesFilesApi.md#setformfieldchanges"><strong>setFormFieldChanges</strong></a></td>
+        <td><strong>PUT</strong> /api/2.0/files/file/{fileId}/fieldchanges</td>
+        <td>Report renamed form fields</td>
       </tr>
       <tr>
         <td><a href="docs/FilesFilesApi.md#starteditfile"><strong>startEditFile</strong></a></td>
@@ -1375,6 +1449,11 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
         <td><a href="docs/FilesFoldersApi.md#getnewfolderitems"><strong>getNewFolderItems</strong></a></td>
         <td><strong>GET</strong> /api/2.0/files/{folderId}/news</td>
         <td>Get new folder items</td>
+      </tr>
+      <tr>
+        <td><a href="docs/FilesFoldersApi.md#getprivateroomsfolder"><strong>getPrivateRoomsFolder</strong></a></td>
+        <td><strong>GET</strong> /api/2.0/files/@private</td>
+        <td>Get the private rooms section</td>
       </tr>
       <tr>
         <td><a href="docs/FilesFoldersApi.md#getrecentfolder"><strong>getRecentFolder</strong></a></td>
@@ -1789,9 +1868,19 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
         <td>Keep the default file name</td>
       </tr>
       <tr>
+        <td><a href="docs/FilesSettingsApi.md#privateroomlinks"><strong>privateRoomLinks</strong></a></td>
+        <td><strong>PUT</strong> /api/2.0/files/settings/external/private</td>
+        <td>Change the private room links setting</td>
+      </tr>
+      <tr>
         <td><a href="docs/FilesSettingsApi.md#resetdefaulttemplate"><strong>resetDefaultTemplate</strong></a></td>
         <td><strong>DELETE</strong> /api/2.0/files/settings/defaulttemplate</td>
         <td>Reset the default template setting</td>
+      </tr>
+      <tr>
+        <td><a href="docs/FilesSettingsApi.md#setdeeplinkhandlingmode"><strong>setDeepLinkHandlingMode</strong></a></td>
+        <td><strong>PUT</strong> /api/2.0/files/deeplinkhandlingmode</td>
+        <td>Set the deep link handling mode</td>
       </tr>
       <tr>
         <td><a href="docs/FilesSettingsApi.md#setdefaulttemplate"><strong>setDefaultTemplate</strong></a></td>
@@ -2614,6 +2703,11 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
         <td colspan="3" style="text-align: center;"><strong>PaymentApi</strong></td>
       </tr>
       <tr>
+        <td><a href="docs/PortalPaymentApi.md#applypromocode"><strong>applyPromoCode</strong></a></td>
+        <td><strong>POST</strong> /api/2.0/portal/payment/promocode</td>
+        <td>Redeem a promo code</td>
+      </tr>
+      <tr>
         <td><a href="docs/PortalPaymentApi.md#calculatewalletpayment"><strong>calculateWalletPayment</strong></a></td>
         <td><strong>PUT</strong> /api/2.0/portal/payment/calculatewallet</td>
         <td>Calculate the wallet payment amount</td>
@@ -2682,6 +2776,11 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
         <td><a href="docs/PortalPaymentApi.md#getcustomerdeposits"><strong>getCustomerDeposits</strong></a></td>
         <td><strong>GET</strong> /api/2.0/portal/payment/customer/deposits</td>
         <td>Get the wallet top-ups</td>
+      </tr>
+      <tr>
+        <td><a href="docs/PortalPaymentApi.md#getcustomergoodwill"><strong>getCustomerGoodwill</strong></a></td>
+        <td><strong>GET</strong> /api/2.0/portal/payment/customer/goodwill</td>
+        <td>Get the bonus balance</td>
       </tr>
       <tr>
         <td><a href="docs/PortalPaymentApi.md#getcustomerinfo"><strong>getCustomerInfo</strong></a></td>
@@ -3233,6 +3332,11 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
         <td>Get the AI project sources</td>
       </tr>
       <tr>
+        <td><a href="docs/RoomsAiApi.md#getroomprojects"><strong>getRoomProjects</strong></a></td>
+        <td><strong>GET</strong> /api/2.0/files/rooms/{id}/projects</td>
+        <td>Get the AI projects of a room</td>
+      </tr>
+      <tr>
         <td><a href="docs/RoomsAiApi.md#getroomskills"><strong>getRoomSkills</strong></a></td>
         <td><strong>GET</strong> /api/2.0/files/rooms/{id}/skills</td>
         <td>Get the skills of an AI room</td>
@@ -3241,6 +3345,16 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
         <td><a href="docs/RoomsAiApi.md#getroomsskills"><strong>getRoomsSkills</strong></a></td>
         <td><strong>GET</strong> /api/2.0/files/rooms/skills</td>
         <td>Get the skills of Instructions rooms</td>
+      </tr>
+      <tr>
+        <td><a href="docs/RoomsAiApi.md#getthreadartifacts"><strong>getThreadArtifacts</strong></a></td>
+        <td><strong>GET</strong> /api/2.0/files/rooms/{id}/threads/{threadId}/artifacts</td>
+        <td>Get the AI thread artifacts</td>
+      </tr>
+      <tr>
+        <td><a href="docs/RoomsAiApi.md#getthreadattachments"><strong>getThreadAttachments</strong></a></td>
+        <td><strong>GET</strong> /api/2.0/files/rooms/{id}/threads/{threadId}/attachments</td>
+        <td>Get the AI thread attachments</td>
       </tr>
       <tr>
         <td><a href="docs/RoomsAiApi.md#linkprojectsources"><strong>linkProjectSources</strong></a></td>
@@ -3297,6 +3411,16 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
         <td><a href="docs/RoomsPrivacyRoomApi.md#deletekeys"><strong>deleteKeys</strong></a></td>
         <td><strong>DELETE</strong> /api/2.0/privacyroom/keys/{id}</td>
         <td>Delete an encryption key</td>
+      </tr>
+      <tr>
+        <td><a href="docs/RoomsPrivacyRoomApi.md#getroomcandidatekeys"><strong>getRoomCandidateKeys</strong></a></td>
+        <td><strong>GET</strong> /api/2.0/privacyroom/{roomId}/access/candidates</td>
+        <td>Get public keys of room invitees</td>
+      </tr>
+      <tr>
+        <td><a href="docs/RoomsPrivacyRoomApi.md#getroommissingfilekeys"><strong>getRoomMissingFileKeys</strong></a></td>
+        <td><strong>GET</strong> /api/2.0/privacyroom/{roomId}/access/missing</td>
+        <td>Get missing file keys of a room</td>
       </tr>
       <tr>
         <td><a href="docs/RoomsPrivacyRoomApi.md#getuserkeys"><strong>getUserKeys</strong></a></td>
@@ -4286,9 +4410,19 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
         <td>Add a web plugin</td>
       </tr>
       <tr>
+        <td><a href="docs/SettingsWebpluginsApi.md#deletememberwebplugin"><strong>deleteMemberWebPlugin</strong></a></td>
+        <td><strong>DELETE</strong> /api/2.0/settings/personalwebplugins/plugins/{userId}/{name}</td>
+        <td>Delete a member's web plugin</td>
+      </tr>
+      <tr>
         <td><a href="docs/SettingsWebpluginsApi.md#deletewebplugin"><strong>deleteWebPlugin</strong></a></td>
         <td><strong>DELETE</strong> /api/2.0/settings/webplugins/{name}</td>
         <td>Delete a web plugin</td>
+      </tr>
+      <tr>
+        <td><a href="docs/SettingsWebpluginsApi.md#getmemberswebplugins"><strong>getMembersWebPlugins</strong></a></td>
+        <td><strong>GET</strong> /api/2.0/settings/personalwebplugins/plugins</td>
+        <td>List members' web plugins</td>
       </tr>
       <tr>
         <td><a href="docs/SettingsWebpluginsApi.md#getwebplugin"><strong>getWebPlugin</strong></a></td>
@@ -4304,6 +4438,11 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
         <td><a href="docs/SettingsWebpluginsApi.md#refreshwebplugin"><strong>refreshWebPlugin</strong></a></td>
         <td><strong>PUT</strong> /api/2.0/settings/webplugins/{name}/refresh</td>
         <td>Refresh a web plugin</td>
+      </tr>
+      <tr>
+        <td><a href="docs/SettingsWebpluginsApi.md#setmemberwebplugin"><strong>setMemberWebPlugin</strong></a></td>
+        <td><strong>PUT</strong> /api/2.0/settings/personalwebplugins/plugins/{userId}/{name}</td>
+        <td>Switch a member's web plugin</td>
       </tr>
       <tr>
         <td><a href="docs/SettingsWebpluginsApi.md#updatewebplugin"><strong>updateWebPlugin</strong></a></td>
@@ -4383,6 +4522,10 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
  - [org.openapitools.client.model.AiBuiltinProviderType](docs/AiBuiltinProviderType.md)
  - [org.openapitools.client.model.AiBulkAssignmentResult](docs/AiBulkAssignmentResult.md)
  - [org.openapitools.client.model.AiBulkAssignmentResultErrorsInner](docs/AiBulkAssignmentResultErrorsInner.md)
+ - [org.openapitools.client.model.AiByokKey](docs/AiByokKey.md)
+ - [org.openapitools.client.model.AiByokKeyInput](docs/AiByokKeyInput.md)
+ - [org.openapitools.client.model.AiByokModel](docs/AiByokModel.md)
+ - [org.openapitools.client.model.AiByokProvider](docs/AiByokProvider.md)
  - [org.openapitools.client.model.AiChatErrorPayload](docs/AiChatErrorPayload.md)
  - [org.openapitools.client.model.AiChatEvent](docs/AiChatEvent.md)
  - [org.openapitools.client.model.AiChatPriceDto](docs/AiChatPriceDto.md)
@@ -4391,11 +4534,14 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
  - [org.openapitools.client.model.AiConfigDto](docs/AiConfigDto.md)
  - [org.openapitools.client.model.AiContextFolder](docs/AiContextFolder.md)
  - [org.openapitools.client.model.AiContextRoom](docs/AiContextRoom.md)
+ - [org.openapitools.client.model.AiContextRoomKind](docs/AiContextRoomKind.md)
  - [org.openapitools.client.model.AiContextRoomRef](docs/AiContextRoomRef.md)
  - [org.openapitools.client.model.AiCreateProfileInput](docs/AiCreateProfileInput.md)
  - [org.openapitools.client.model.AiCreatePromptInput](docs/AiCreatePromptInput.md)
+ - [org.openapitools.client.model.AiDocspaceProfile](docs/AiDocspaceProfile.md)
  - [org.openapitools.client.model.AiEditorToolsCall200Response](docs/AiEditorToolsCall200Response.md)
  - [org.openapitools.client.model.AiEditorToolsCallRequest](docs/AiEditorToolsCallRequest.md)
+ - [org.openapitools.client.model.AiEditorToolsCallRequestKnowledgeRoomIdsInner](docs/AiEditorToolsCallRequestKnowledgeRoomIdsInner.md)
  - [org.openapitools.client.model.AiEditorToolsList200Response](docs/AiEditorToolsList200Response.md)
  - [org.openapitools.client.model.AiEditorToolsList200ResponseToolsInner](docs/AiEditorToolsList200ResponseToolsInner.md)
  - [org.openapitools.client.model.AiEmbeddingPriceDto](docs/AiEmbeddingPriceDto.md)
@@ -4435,6 +4581,10 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
  - [org.openapitools.client.model.AiMetaGenerate200ResponseSkippedInner](docs/AiMetaGenerate200ResponseSkippedInner.md)
  - [org.openapitools.client.model.AiMetaGenerate200ResponseSourcesInner](docs/AiMetaGenerate200ResponseSourcesInner.md)
  - [org.openapitools.client.model.AiMetaGenerate402Response](docs/AiMetaGenerate402Response.md)
+ - [org.openapitools.client.model.AiMetaGenerate422Response](docs/AiMetaGenerate422Response.md)
+ - [org.openapitools.client.model.AiMetaGenerate422ResponseAnyOf](docs/AiMetaGenerate422ResponseAnyOf.md)
+ - [org.openapitools.client.model.AiMetaGenerate422ResponseAnyOfSkippedInner](docs/AiMetaGenerate422ResponseAnyOfSkippedInner.md)
+ - [org.openapitools.client.model.AiMetaGenerate502Response](docs/AiMetaGenerate502Response.md)
  - [org.openapitools.client.model.AiMetaGenerateRequest](docs/AiMetaGenerateRequest.md)
  - [org.openapitools.client.model.AiMetaGenerateRequestId](docs/AiMetaGenerateRequestId.md)
  - [org.openapitools.client.model.AiMetadataValue](docs/AiMetadataValue.md)
@@ -4449,8 +4599,8 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
  - [org.openapitools.client.model.AiOpenAIToolCallDelta](docs/AiOpenAIToolCallDelta.md)
  - [org.openapitools.client.model.AiOpenAIToolCallDeltaFunction](docs/AiOpenAIToolCallDeltaFunction.md)
  - [org.openapitools.client.model.AiOpenOrCreateResult](docs/AiOpenOrCreateResult.md)
- - [org.openapitools.client.model.AiOpenaiChatCompletions403Response](docs/AiOpenaiChatCompletions403Response.md)
- - [org.openapitools.client.model.AiOpenaiChatCompletions403ResponseError](docs/AiOpenaiChatCompletions403ResponseError.md)
+ - [org.openapitools.client.model.AiOpenaiChatCompletions400Response](docs/AiOpenaiChatCompletions400Response.md)
+ - [org.openapitools.client.model.AiOpenaiChatCompletions400ResponseError](docs/AiOpenaiChatCompletions400ResponseError.md)
  - [org.openapitools.client.model.AiOpenaiImagesGenerations403Response](docs/AiOpenaiImagesGenerations403Response.md)
  - [org.openapitools.client.model.AiOpenaiImagesGenerations403ResponseError](docs/AiOpenaiImagesGenerations403ResponseError.md)
  - [org.openapitools.client.model.AiPreferencesSetDeepModeRequest](docs/AiPreferencesSetDeepModeRequest.md)
@@ -4468,9 +4618,7 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
  - [org.openapitools.client.model.AiProfilesListProviderModelsRequest](docs/AiProfilesListProviderModelsRequest.md)
  - [org.openapitools.client.model.AiProfilesTestConnection200Response](docs/AiProfilesTestConnection200Response.md)
  - [org.openapitools.client.model.AiProfilesTestConnection200ResponseAnyOf](docs/AiProfilesTestConnection200ResponseAnyOf.md)
- - [org.openapitools.client.model.AiProjectModel](docs/AiProjectModel.md)
  - [org.openapitools.client.model.AiProjectModelDto](docs/AiProjectModelDto.md)
- - [org.openapitools.client.model.AiProjectModelProfile](docs/AiProjectModelProfile.md)
  - [org.openapitools.client.model.AiProjectModelWrapper](docs/AiProjectModelWrapper.md)
  - [org.openapitools.client.model.AiProjectSourceDto](docs/AiProjectSourceDto.md)
  - [org.openapitools.client.model.AiProjectSourcesDto](docs/AiProjectSourcesDto.md)
@@ -4479,6 +4627,9 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
  - [org.openapitools.client.model.AiPromptBundle](docs/AiPromptBundle.md)
  - [org.openapitools.client.model.AiPromptFolder](docs/AiPromptFolder.md)
  - [org.openapitools.client.model.AiPromptMutationResult](docs/AiPromptMutationResult.md)
+ - [org.openapitools.client.model.AiPromptsCreate400Response](docs/AiPromptsCreate400Response.md)
+ - [org.openapitools.client.model.AiPromptsCreateFolder400Response](docs/AiPromptsCreateFolder400Response.md)
+ - [org.openapitools.client.model.AiPromptsImportBundle400Response](docs/AiPromptsImportBundle400Response.md)
  - [org.openapitools.client.model.AiPromptsImportBundleRequest](docs/AiPromptsImportBundleRequest.md)
  - [org.openapitools.client.model.AiPromptsImportBundleRequestOptions](docs/AiPromptsImportBundleRequestOptions.md)
  - [org.openapitools.client.model.AiPromptsMoveRequest](docs/AiPromptsMoveRequest.md)
@@ -4492,19 +4643,44 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
  - [org.openapitools.client.model.AiReasoningSupport](docs/AiReasoningSupport.md)
  - [org.openapitools.client.model.AiRegenerateStreamRequest](docs/AiRegenerateStreamRequest.md)
  - [org.openapitools.client.model.AiResolvedAssignment](docs/AiResolvedAssignment.md)
+ - [org.openapitools.client.model.AiRoomProjectArrayWrapper](docs/AiRoomProjectArrayWrapper.md)
+ - [org.openapitools.client.model.AiRoomProjectDto](docs/AiRoomProjectDto.md)
  - [org.openapitools.client.model.AiRoomSkill](docs/AiRoomSkill.md)
+ - [org.openapitools.client.model.AiSend409Response](docs/AiSend409Response.md)
  - [org.openapitools.client.model.AiSendCustomRequest](docs/AiSendCustomRequest.md)
  - [org.openapitools.client.model.AiSendRequest](docs/AiSendRequest.md)
  - [org.openapitools.client.model.AiSendStreamBody](docs/AiSendStreamBody.md)
+ - [org.openapitools.client.model.AiSendWithStream200Response](docs/AiSendWithStream200Response.md)
  - [org.openapitools.client.model.AiSettingsDto](docs/AiSettingsDto.md)
+ - [org.openapitools.client.model.AiSettingsGetDocumentAgent200Response](docs/AiSettingsGetDocumentAgent200Response.md)
+ - [org.openapitools.client.model.AiSettingsGetPluginAgent200Response](docs/AiSettingsGetPluginAgent200Response.md)
+ - [org.openapitools.client.model.AiSettingsSetDocumentAgent200Response](docs/AiSettingsSetDocumentAgent200Response.md)
  - [org.openapitools.client.model.AiSettingsWrapper](docs/AiSettingsWrapper.md)
  - [org.openapitools.client.model.AiSkillDto](docs/AiSkillDto.md)
+ - [org.openapitools.client.model.AiSkillsCreate200Response](docs/AiSkillsCreate200Response.md)
+ - [org.openapitools.client.model.AiSkillsCreateRequest](docs/AiSkillsCreateRequest.md)
+ - [org.openapitools.client.model.AiSkillsCreateRequestDestId](docs/AiSkillsCreateRequestDestId.md)
  - [org.openapitools.client.model.AiSkillsDto](docs/AiSkillsDto.md)
+ - [org.openapitools.client.model.AiSkillsGenerate200Response](docs/AiSkillsGenerate200Response.md)
+ - [org.openapitools.client.model.AiSkillsGenerateRequest](docs/AiSkillsGenerateRequest.md)
+ - [org.openapitools.client.model.AiSkillsGenerateRequestDestId](docs/AiSkillsGenerateRequestDestId.md)
  - [org.openapitools.client.model.AiSkillsRoomDto](docs/AiSkillsRoomDto.md)
  - [org.openapitools.client.model.AiSkillsWrapper](docs/AiSkillsWrapper.md)
+ - [org.openapitools.client.model.AiStreamErrorEvent](docs/AiStreamErrorEvent.md)
  - [org.openapitools.client.model.AiSuccessResponse](docs/AiSuccessResponse.md)
  - [org.openapitools.client.model.AiSuggestedQuestion](docs/AiSuggestedQuestion.md)
  - [org.openapitools.client.model.AiSuggestedQuestionsResult](docs/AiSuggestedQuestionsResult.md)
+ - [org.openapitools.client.model.AiTemplatesInstall200Response](docs/AiTemplatesInstall200Response.md)
+ - [org.openapitools.client.model.AiTemplatesInstall200ResponseSkillSetsInner](docs/AiTemplatesInstall200ResponseSkillSetsInner.md)
+ - [org.openapitools.client.model.AiTemplatesInstall400Response](docs/AiTemplatesInstall400Response.md)
+ - [org.openapitools.client.model.AiTemplatesInstall400ResponseAnyOf](docs/AiTemplatesInstall400ResponseAnyOf.md)
+ - [org.openapitools.client.model.AiTemplatesInstall400ResponseAnyOfAgent](docs/AiTemplatesInstall400ResponseAnyOfAgent.md)
+ - [org.openapitools.client.model.AiTemplatesInstall400ResponseAnyOfSkillSetsInner](docs/AiTemplatesInstall400ResponseAnyOfSkillSetsInner.md)
+ - [org.openapitools.client.model.AiTemplatesInstall400ResponseAnyOfUnconfirmed](docs/AiTemplatesInstall400ResponseAnyOfUnconfirmed.md)
+ - [org.openapitools.client.model.AiTemplatesInstallRequest](docs/AiTemplatesInstallRequest.md)
+ - [org.openapitools.client.model.AiTemplatesList200Response](docs/AiTemplatesList200Response.md)
+ - [org.openapitools.client.model.AiTemplatesList200ResponseAgentsInner](docs/AiTemplatesList200ResponseAgentsInner.md)
+ - [org.openapitools.client.model.AiTemplatesList200ResponseSkillSetsInner](docs/AiTemplatesList200ResponseSkillSetsInner.md)
  - [org.openapitools.client.model.AiThread](docs/AiThread.md)
  - [org.openapitools.client.model.AiThreadMessageLike](docs/AiThreadMessageLike.md)
  - [org.openapitools.client.model.AiThreadMessageLikeContent](docs/AiThreadMessageLikeContent.md)
@@ -4548,6 +4724,8 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
  - [org.openapitools.client.model.AiWebSearchConfigureRequest](docs/AiWebSearchConfigureRequest.md)
  - [org.openapitools.client.model.AiWebSearchMutationResult](docs/AiWebSearchMutationResult.md)
  - [org.openapitools.client.model.AiWebSearchSetActiveConfigRequest](docs/AiWebSearchSetActiveConfigRequest.md)
+ - [org.openapitools.client.model.AiWebSearchTestConnection200Response](docs/AiWebSearchTestConnection200Response.md)
+ - [org.openapitools.client.model.AiWebSearchTestConnection200ResponseAnyOf](docs/AiWebSearchTestConnection200ResponseAnyOf.md)
  - [org.openapitools.client.model.AmazonS3RegionArrayWrapper](docs/AmazonS3RegionArrayWrapper.md)
  - [org.openapitools.client.model.AmazonS3RegionDto](docs/AmazonS3RegionDto.md)
  - [org.openapitools.client.model.AnonymousConfigDto](docs/AnonymousConfigDto.md)
@@ -4559,6 +4737,7 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
  - [org.openapitools.client.model.AppDto](docs/AppDto.md)
  - [org.openapitools.client.model.AppWrapper](docs/AppWrapper.md)
  - [org.openapitools.client.model.ApplyFilterOption](docs/ApplyFilterOption.md)
+ - [org.openapitools.client.model.ApplyPromoCodeRequestDto](docs/ApplyPromoCodeRequestDto.md)
  - [org.openapitools.client.model.ArchiveRoomRequest](docs/ArchiveRoomRequest.md)
  - [org.openapitools.client.model.ArrayArrayWrapper](docs/ArrayArrayWrapper.md)
  - [org.openapitools.client.model.AssignMetadataTemplates](docs/AssignMetadataTemplates.md)
@@ -4714,6 +4893,7 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
  - [org.openapitools.client.model.DeepLinkConfigurationRequestDto](docs/DeepLinkConfigurationRequestDto.md)
  - [org.openapitools.client.model.DeepLinkDto](docs/DeepLinkDto.md)
  - [org.openapitools.client.model.DeepLinkHandlingMode](docs/DeepLinkHandlingMode.md)
+ - [org.openapitools.client.model.DeepLinkHandlingModeWrapper](docs/DeepLinkHandlingModeWrapper.md)
  - [org.openapitools.client.model.DeepLinkSettingsRequestDto](docs/DeepLinkSettingsRequestDto.md)
  - [org.openapitools.client.model.DefaultProductRequestDto](docs/DefaultProductRequestDto.md)
  - [org.openapitools.client.model.DefaultTemplateItemDto](docs/DefaultTemplateItemDto.md)
@@ -4730,6 +4910,7 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
  - [org.openapitools.client.model.DeleteRoomRequest](docs/DeleteRoomRequest.md)
  - [org.openapitools.client.model.DeleteVersionBatchRequestDto](docs/DeleteVersionBatchRequestDto.md)
  - [org.openapitools.client.model.DepositDto](docs/DepositDto.md)
+ - [org.openapitools.client.model.DepositInitiator](docs/DepositInitiator.md)
  - [org.openapitools.client.model.DepositReportDto](docs/DepositReportDto.md)
  - [org.openapitools.client.model.DepositReportWrapper](docs/DepositReportWrapper.md)
  - [org.openapitools.client.model.DiscountCategoryDto](docs/DiscountCategoryDto.md)
@@ -4861,6 +5042,8 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
  - [org.openapitools.client.model.FileEntryDtoAllOfShareSettings](docs/FileEntryDtoAllOfShareSettings.md)
  - [org.openapitools.client.model.FileEntryType](docs/FileEntryType.md)
  - [org.openapitools.client.model.FileKeysDto](docs/FileKeysDto.md)
+ - [org.openapitools.client.model.FileKeysWrittenDto](docs/FileKeysWrittenDto.md)
+ - [org.openapitools.client.model.FileKeysWrittenWrapper](docs/FileKeysWrittenWrapper.md)
  - [org.openapitools.client.model.FileLinkDto](docs/FileLinkDto.md)
  - [org.openapitools.client.model.FileLinkRequest](docs/FileLinkRequest.md)
  - [org.openapitools.client.model.FileLinkWrapper](docs/FileLinkWrapper.md)
@@ -4907,6 +5090,7 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
  - [org.openapitools.client.model.FolderMetadataSearch](docs/FolderMetadataSearch.md)
  - [org.openapitools.client.model.FolderType](docs/FolderType.md)
  - [org.openapitools.client.model.FolderWrapper](docs/FolderWrapper.md)
+ - [org.openapitools.client.model.FormFieldKeyChangeRequest](docs/FormFieldKeyChangeRequest.md)
  - [org.openapitools.client.model.FormFillingManageAction](docs/FormFillingManageAction.md)
  - [org.openapitools.client.model.FormFillingStatus](docs/FormFillingStatus.md)
  - [org.openapitools.client.model.FormGalleryDto](docs/FormGalleryDto.md)
@@ -4927,6 +5111,9 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
  - [org.openapitools.client.model.GetPortalPrices200ResponseLinksInner](docs/GetPortalPrices200ResponseLinksInner.md)
  - [org.openapitools.client.model.GetReferenceDataDto](docs/GetReferenceDataDto.md)
  - [org.openapitools.client.model.GobackConfigDto](docs/GobackConfigDto.md)
+ - [org.openapitools.client.model.GoodwillBalanceDto](docs/GoodwillBalanceDto.md)
+ - [org.openapitools.client.model.GoodwillBalanceWrapper](docs/GoodwillBalanceWrapper.md)
+ - [org.openapitools.client.model.GoodwillLotDto](docs/GoodwillLotDto.md)
  - [org.openapitools.client.model.GreetingSettingsRequestDto](docs/GreetingSettingsRequestDto.md)
  - [org.openapitools.client.model.GroupArrayWrapper](docs/GroupArrayWrapper.md)
  - [org.openapitools.client.model.GroupDto](docs/GroupDto.md)
@@ -4976,6 +5163,8 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
  - [org.openapitools.client.model.LicensorDetailsWrapper](docs/LicensorDetailsWrapper.md)
  - [org.openapitools.client.model.LinkAccountRequestDto](docs/LinkAccountRequestDto.md)
  - [org.openapitools.client.model.LinkAiProjectSourcesRequest](docs/LinkAiProjectSourcesRequest.md)
+ - [org.openapitools.client.model.LinkSecretWrapDto](docs/LinkSecretWrapDto.md)
+ - [org.openapitools.client.model.LinkSecretWrapRequest](docs/LinkSecretWrapRequest.md)
  - [org.openapitools.client.model.LinkType](docs/LinkType.md)
  - [org.openapitools.client.model.LocationType](docs/LocationType.md)
  - [org.openapitools.client.model.LockFileRequest](docs/LockFileRequest.md)
@@ -4993,6 +5182,9 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
  - [org.openapitools.client.model.MailDomainSettingsRequestDto](docs/MailDomainSettingsRequestDto.md)
  - [org.openapitools.client.model.ManageFormFillingDto](docs/ManageFormFillingDto.md)
  - [org.openapitools.client.model.MemberRequestDto](docs/MemberRequestDto.md)
+ - [org.openapitools.client.model.MemberWebPluginArrayWrapper](docs/MemberWebPluginArrayWrapper.md)
+ - [org.openapitools.client.model.MemberWebPluginDto](docs/MemberWebPluginDto.md)
+ - [org.openapitools.client.model.MemberWebPluginWrapper](docs/MemberWebPluginWrapper.md)
  - [org.openapitools.client.model.MembersRequest](docs/MembersRequest.md)
  - [org.openapitools.client.model.MentionArrayWrapper](docs/MentionArrayWrapper.md)
  - [org.openapitools.client.model.MentionDto](docs/MentionDto.md)
@@ -5039,6 +5231,7 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
  - [org.openapitools.client.model.ObjectArrayWrapper](docs/ObjectArrayWrapper.md)
  - [org.openapitools.client.model.OperationDto](docs/OperationDto.md)
  - [org.openapitools.client.model.OperationOrderType](docs/OperationOrderType.md)
+ - [org.openapitools.client.model.OperationSourceDto](docs/OperationSourceDto.md)
  - [org.openapitools.client.model.OperationStatus](docs/OperationStatus.md)
  - [org.openapitools.client.model.OperationTokenUsageDto](docs/OperationTokenUsageDto.md)
  - [org.openapitools.client.model.OperationType](docs/OperationType.md)
@@ -5077,6 +5270,9 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
  - [org.openapitools.client.model.ProductAdministratorWrapper](docs/ProductAdministratorWrapper.md)
  - [org.openapitools.client.model.ProductQuantityType](docs/ProductQuantityType.md)
  - [org.openapitools.client.model.ProductType](docs/ProductType.md)
+ - [org.openapitools.client.model.PromoCodeDto](docs/PromoCodeDto.md)
+ - [org.openapitools.client.model.PromoCodeStatus](docs/PromoCodeStatus.md)
+ - [org.openapitools.client.model.PromoCodeWrapper](docs/PromoCodeWrapper.md)
  - [org.openapitools.client.model.ProviderArrayWrapper](docs/ProviderArrayWrapper.md)
  - [org.openapitools.client.model.ProviderDto](docs/ProviderDto.md)
  - [org.openapitools.client.model.ProviderFilter](docs/ProviderFilter.md)
@@ -5109,6 +5305,8 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
  - [org.openapitools.client.model.RoomInvitation](docs/RoomInvitation.md)
  - [org.openapitools.client.model.RoomInvitationRequest](docs/RoomInvitationRequest.md)
  - [org.openapitools.client.model.RoomLinkRequest](docs/RoomLinkRequest.md)
+ - [org.openapitools.client.model.RoomMissingFileKeysArrayWrapper](docs/RoomMissingFileKeysArrayWrapper.md)
+ - [org.openapitools.client.model.RoomMissingFileKeysDto](docs/RoomMissingFileKeysDto.md)
  - [org.openapitools.client.model.RoomNewItemsDto](docs/RoomNewItemsDto.md)
  - [org.openapitools.client.model.RoomPrivacyFilter](docs/RoomPrivacyFilter.md)
  - [org.openapitools.client.model.RoomSecurityDto](docs/RoomSecurityDto.md)
@@ -5156,7 +5354,10 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
  - [org.openapitools.client.model.SetAppSettingsRequest](docs/SetAppSettingsRequest.md)
  - [org.openapitools.client.model.SetAuditLifetimeSettingsRequest](docs/SetAuditLifetimeSettingsRequest.md)
  - [org.openapitools.client.model.SetCustomFields](docs/SetCustomFields.md)
+ - [org.openapitools.client.model.SetDeepLinkHandlingModeRequestDto](docs/SetDeepLinkHandlingModeRequestDto.md)
+ - [org.openapitools.client.model.SetFormFieldChangesRequest](docs/SetFormFieldChangesRequest.md)
  - [org.openapitools.client.model.SetManagerRequest](docs/SetManagerRequest.md)
+ - [org.openapitools.client.model.SetMemberWebPluginRequest](docs/SetMemberWebPluginRequest.md)
  - [org.openapitools.client.model.SetMetadataValues](docs/SetMetadataValues.md)
  - [org.openapitools.client.model.SetParticipantServiceLimitsRequestDto](docs/SetParticipantServiceLimitsRequestDto.md)
  - [org.openapitools.client.model.SetPublicDto](docs/SetPublicDto.md)
@@ -5359,6 +5560,7 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
  - [org.openapitools.client.model.WebItemSecurityRequestDto](docs/WebItemSecurityRequestDto.md)
  - [org.openapitools.client.model.WebItemsSecurityRequestDto](docs/WebItemsSecurityRequestDto.md)
  - [org.openapitools.client.model.WebPluginArrayWrapper](docs/WebPluginArrayWrapper.md)
+ - [org.openapitools.client.model.WebPluginBaseDto](docs/WebPluginBaseDto.md)
  - [org.openapitools.client.model.WebPluginDto](docs/WebPluginDto.md)
  - [org.openapitools.client.model.WebPluginRequest](docs/WebPluginRequest.md)
  - [org.openapitools.client.model.WebPluginWrapper](docs/WebPluginWrapper.md)

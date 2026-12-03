@@ -25,6 +25,7 @@ import org.openapitools.client.Configuration;
 import org.openapitools.client.Pair;
 
 import org.openapitools.client.model.AiCreateProfileInput;
+import org.openapitools.client.model.AiDocspaceProfile;
 import org.openapitools.client.model.AiErrorResponse;
 import org.openapitools.client.model.AiModel;
 import org.openapitools.client.model.AiProfile;
@@ -109,7 +110,7 @@ public class ProfilesApi extends BaseApi {
     
     
     final String[] localVarAccepts = {
-      "application/json"
+      "application/json", "text/plain"
     };
     final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
 
@@ -192,7 +193,7 @@ public class ProfilesApi extends BaseApi {
     
     
     final String[] localVarAccepts = {
-      "application/json"
+      "application/json", "text/plain"
     };
     final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
 
@@ -307,31 +308,31 @@ public class ProfilesApi extends BaseApi {
 
   /**
    * List provider profiles
-   * Lists the portal's AI provider profiles. A portal administrator receives each profile in full, `key` and `headers` included, because the settings page edits them; every other caller gets them with those secrets stripped, as the single-profile read always does. It takes no parameters and is not paginated, because a portal holds few profiles. On a portal running the AI gateway the answer is synthesised from the gateway's own catalogue rather than from stored records. The IDs in the answer are what the assignment operations and every round's `profileId` accept.
+   * Lists the portal's AI provider profiles. A portal administrator receives each profile with its `key`, because the settings page edits it; every other caller gets the profiles without it, as the single-profile read always does. `headers` are never part of the answer. It takes no parameters and is not paginated, because a portal holds few profiles. On a portal running the AI gateway the answer is synthesised from the gateway's own catalogue rather than from stored records. The IDs in the answer are what the assignment operations and every round's `profileId` accept.
    *
    * REST API Reference for aiProfilesList Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-profiles-list/
    *
-   * @return List&lt;AiProfile&gt;
+   * @return List&lt;AiDocspaceProfile&gt;
    * @throws ApiException if fails to make API call
    */
-  public List<AiProfile> aiProfilesList() throws ApiException {
+  public List<AiDocspaceProfile> aiProfilesList() throws ApiException {
     return this.aiProfilesList(Collections.emptyMap());
   }
 
 
   /**
    * List provider profiles
-   * Lists the portal's AI provider profiles. A portal administrator receives each profile in full, `key` and `headers` included, because the settings page edits them; every other caller gets them with those secrets stripped, as the single-profile read always does. It takes no parameters and is not paginated, because a portal holds few profiles. On a portal running the AI gateway the answer is synthesised from the gateway's own catalogue rather than from stored records. The IDs in the answer are what the assignment operations and every round's `profileId` accept.
+   * Lists the portal's AI provider profiles. A portal administrator receives each profile with its `key`, because the settings page edits it; every other caller gets the profiles without it, as the single-profile read always does. `headers` are never part of the answer. It takes no parameters and is not paginated, because a portal holds few profiles. On a portal running the AI gateway the answer is synthesised from the gateway's own catalogue rather than from stored records. The IDs in the answer are what the assignment operations and every round's `profileId` accept.
    *
    * REST API Reference for aiProfilesList Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-profiles-list/
    *
    * @param additionalHeaders additionalHeaders for this call
-   * @return List&lt;AiProfile&gt;
+   * @return List&lt;AiDocspaceProfile&gt;
    * @throws ApiException if fails to make API call
    */
-  public List<AiProfile> aiProfilesList(Map<String, String> additionalHeaders) throws ApiException {
+  public List<AiDocspaceProfile> aiProfilesList(Map<String, String> additionalHeaders) throws ApiException {
     Object localVarPostBody = null;
     
     // create path and map variables
@@ -363,7 +364,7 @@ public class ProfilesApi extends BaseApi {
 
     String[] localVarAuthNames = new String[] { "cookieAuth", "bearerAuth" };
 
-    TypeReference<List<AiProfile>> localVarReturnType = new TypeReference<List<AiProfile>>() {};
+    TypeReference<List<AiDocspaceProfile>> localVarReturnType = new TypeReference<List<AiDocspaceProfile>>() {};
     return apiClient.invokeAPI(
         localVarPath,
         "GET",
@@ -383,7 +384,7 @@ public class ProfilesApi extends BaseApi {
 
   /**
    * List models
-   * Lists the models a stored profile's provider currently offers, asking the provider itself rather than reading a cached list. `profileId` is required and is read from the query. A failure is reported with the provider's own verdict: an unusable key comes back as 400 and a provider that is unreachable or broken as 502, while a profile the caller cannot see answers 404 before the provider is asked and a caller without access keeps the 403 the portal gave it. Use `POST api/2.0/ai/profiles/list-provider-models` to probe an endpoint that has no profile yet.
+   * Lists the models a stored profile's provider currently offers, asking the provider itself rather than reading a cached list. `profileId` is required and is read from the query. A profile whose stored provider type names no provider the service has answers 400 before the provider is asked. A failure is reported with the provider's own verdict: an unusable key comes back as 400 and a provider that is unreachable or broken as 502, while a profile the caller cannot see answers 404 before the provider is asked and a caller without access keeps the 403 the portal gave it. Use `POST api/2.0/ai/profiles/list-provider-models` to probe an endpoint that has no profile yet.
    *
    * REST API Reference for aiProfilesListModels Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-profiles-list-models/
@@ -399,7 +400,7 @@ public class ProfilesApi extends BaseApi {
 
   /**
    * List models
-   * Lists the models a stored profile's provider currently offers, asking the provider itself rather than reading a cached list. `profileId` is required and is read from the query. A failure is reported with the provider's own verdict: an unusable key comes back as 400 and a provider that is unreachable or broken as 502, while a profile the caller cannot see answers 404 before the provider is asked and a caller without access keeps the 403 the portal gave it. Use `POST api/2.0/ai/profiles/list-provider-models` to probe an endpoint that has no profile yet.
+   * Lists the models a stored profile's provider currently offers, asking the provider itself rather than reading a cached list. `profileId` is required and is read from the query. A profile whose stored provider type names no provider the service has answers 400 before the provider is asked. A failure is reported with the provider's own verdict: an unusable key comes back as 400 and a provider that is unreachable or broken as 502, while a profile the caller cannot see answers 404 before the provider is asked and a caller without access keeps the 403 the portal gave it. Use `POST api/2.0/ai/profiles/list-provider-models` to probe an endpoint that has no profile yet.
    *
    * REST API Reference for aiProfilesListModels Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-profiles-list-models/
@@ -467,7 +468,7 @@ public class ProfilesApi extends BaseApi {
 
   /**
    * List provider models
-   * Lists the models an endpoint offers for credentials supplied in the request, before any profile exists - this is what a provider-setup form calls to fill its model picker. `providerType` and `baseUrl` are both required, and a 400 for either names the offending input in a `field` member so the form can highlight it; a `baseUrl` pointing at a private network address is refused as well, and so is an `apiKey` with characters that cannot travel in an HTTP header (anything outside printable ASCII), since no provider could ever accept it. For `providerType: onlyoffice` the answer comes from the portal gateway's catalogue, which carries richer capability data than the provider's own listing and matches what `GET api/2.0/ai/profiles/list` reports; a portal without that gateway falls back to asking the provider. A provider that is unreachable or broken is reported as 502, and one that rejects the key as 400.
+   * Lists the models an endpoint offers for credentials supplied in the request, before any profile exists - this is what a provider-setup form calls to fill its model picker. `providerType` and `baseUrl` are both required, and a 400 for either names the offending input in a `field` member so the form can highlight it; a `providerType` the service has no provider for is refused with 400 as well, and so are a `baseUrl` pointing at a private network address and an `apiKey` with characters that cannot travel in an HTTP header (anything outside printable ASCII), since no provider could ever accept it. For `providerType: onlyoffice` the answer comes from the portal gateway's catalogue, which carries richer capability data than the provider's own listing and matches what `GET api/2.0/ai/profiles/list` reports; a portal without that gateway falls back to asking the provider. A provider that is unreachable or broken is reported as 502, and one that rejects the key as 400.
    *
    * REST API Reference for aiProfilesListProviderModels Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-profiles-list-provider-models/
@@ -483,7 +484,7 @@ public class ProfilesApi extends BaseApi {
 
   /**
    * List provider models
-   * Lists the models an endpoint offers for credentials supplied in the request, before any profile exists - this is what a provider-setup form calls to fill its model picker. `providerType` and `baseUrl` are both required, and a 400 for either names the offending input in a `field` member so the form can highlight it; a `baseUrl` pointing at a private network address is refused as well, and so is an `apiKey` with characters that cannot travel in an HTTP header (anything outside printable ASCII), since no provider could ever accept it. For `providerType: onlyoffice` the answer comes from the portal gateway's catalogue, which carries richer capability data than the provider's own listing and matches what `GET api/2.0/ai/profiles/list` reports; a portal without that gateway falls back to asking the provider. A provider that is unreachable or broken is reported as 502, and one that rejects the key as 400.
+   * Lists the models an endpoint offers for credentials supplied in the request, before any profile exists - this is what a provider-setup form calls to fill its model picker. `providerType` and `baseUrl` are both required, and a 400 for either names the offending input in a `field` member so the form can highlight it; a `providerType` the service has no provider for is refused with 400 as well, and so are a `baseUrl` pointing at a private network address and an `apiKey` with characters that cannot travel in an HTTP header (anything outside printable ASCII), since no provider could ever accept it. For `providerType: onlyoffice` the answer comes from the portal gateway's catalogue, which carries richer capability data than the provider's own listing and matches what `GET api/2.0/ai/profiles/list` reports; a portal without that gateway falls back to asking the provider. A provider that is unreachable or broken is reported as 502, and one that rejects the key as 400.
    *
    * REST API Reference for aiProfilesListProviderModels Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-profiles-list-provider-models/
@@ -519,7 +520,7 @@ public class ProfilesApi extends BaseApi {
     
     
     final String[] localVarAccepts = {
-      "application/json"
+      "application/json", "text/plain"
     };
     final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
 
@@ -602,7 +603,7 @@ public class ProfilesApi extends BaseApi {
     
     
     final String[] localVarAccepts = {
-      "application/json"
+      "application/json", "text/plain"
     };
     final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
 
@@ -685,7 +686,7 @@ public class ProfilesApi extends BaseApi {
     
     
     final String[] localVarAccepts = {
-      "application/json"
+      "application/json", "text/plain"
     };
     final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
 
@@ -727,7 +728,7 @@ public class ProfilesApi extends BaseApi {
     localVarHeaderParams.putAll(additionalHeaders);
 
     final String[] localVarAccepts = {
-      "application/json"
+      "application/json", "text/plain"
     };
     final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
 

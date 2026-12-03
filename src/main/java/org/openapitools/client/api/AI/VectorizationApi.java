@@ -101,7 +101,7 @@ public class VectorizationApi extends BaseApi {
     
     
     final String[] localVarAccepts = {
-      "application/json"
+      "application/json", "text/plain"
     };
     final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
 
@@ -143,7 +143,7 @@ public class VectorizationApi extends BaseApi {
     localVarHeaderParams.putAll(additionalHeaders);
 
     final String[] localVarAccepts = {
-      "application/json"
+      "application/json", "text/plain"
     };
     final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
 

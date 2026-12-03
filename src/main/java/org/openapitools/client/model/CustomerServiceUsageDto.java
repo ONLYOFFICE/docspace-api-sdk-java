@@ -24,6 +24,10 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import org.openapitools.client.model.OperationSourceDto;
 import org.openapitools.jackson.nullable.JsonNullable;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -47,7 +51,9 @@ import java.util.StringJoiner;
   CustomerServiceUsageDto.JSON_PROPERTY_TOTAL_AMOUNT,
   CustomerServiceUsageDto.JSON_PROPERTY_OPERATION_COUNT,
   CustomerServiceUsageDto.JSON_PROPERTY_PRICE,
-  CustomerServiceUsageDto.JSON_PROPERTY_SUBSCRIPTION
+  CustomerServiceUsageDto.JSON_PROPERTY_SUBSCRIPTION,
+  CustomerServiceUsageDto.JSON_PROPERTY_BYOK,
+  CustomerServiceUsageDto.JSON_PROPERTY_SOURCES
 })
 
 public class CustomerServiceUsageDto {
@@ -77,6 +83,12 @@ public class CustomerServiceUsageDto {
 
   public static final String JSON_PROPERTY_SUBSCRIPTION = "subscription";
   @javax.annotation.Nullable  private Boolean subscription;
+
+  public static final String JSON_PROPERTY_BYOK = "byok";
+  @javax.annotation.Nullable  private Boolean byok;
+
+  public static final String JSON_PROPERTY_SOURCES = "sources";
+  @javax.annotation.Nullable  private JsonNullable<List<OperationSourceDto>> sources = JsonNullable.<List<OperationSourceDto>>undefined();
 
   public CustomerServiceUsageDto() {
   }
@@ -326,6 +338,73 @@ public class CustomerServiceUsageDto {
     this.subscription = subscription;
   }
 
+  public CustomerServiceUsageDto byok(@javax.annotation.Nullable Boolean byok) {
+    
+    this.byok = byok;
+    return this;
+  }
+
+  /**
+   * Whether the total is AI consumption paid with the portal's own provider keys rather than from the wallet. It  is `false` on a total into which that consumption was merged, which mixes the two.
+   * @return byok
+   */
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_BYOK, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public Boolean getByok() {
+    return byok;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_BYOK, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setByok(@javax.annotation.Nullable Boolean byok) {
+    this.byok = byok;
+  }
+
+  public CustomerServiceUsageDto sources(@javax.annotation.Nullable List<OperationSourceDto> sources) {
+    this.sources = JsonNullable.<List<OperationSourceDto>>of(sources);
+    
+    return this;
+  }
+
+  public CustomerServiceUsageDto addSourcesItem(OperationSourceDto sourcesItem) {
+    if (this.sources == null || !this.sources.isPresent()) {
+      this.sources = JsonNullable.<List<OperationSourceDto>>of(new ArrayList<>());
+    }
+    try {
+      this.sources.get().add(sourcesItem);
+    } catch (java.util.NoSuchElementException e) {
+      // this can never happen, as we make sure above that the value is present
+    }
+    return this;
+  }
+
+  /**
+   * Which sub-accounts of the portal `totalAmount` was taken from, and how much fell on each - the consumption may  be paid partly from the bonuses and partly from the money paid into the wallet. It is `null` on a total the  accounting service reported without the split, or on a total merged from several when one of them had none.
+   * @return sources
+   */
+  @javax.annotation.Nullable  @JsonIgnore
+
+  public List<OperationSourceDto> getSources() {
+        return sources.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_SOURCES, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public JsonNullable<List<OperationSourceDto>> getSources_JsonNullable() {
+    return sources;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_SOURCES)
+  public void setSources_JsonNullable(JsonNullable<List<OperationSourceDto>> sources) {
+    this.sources = sources;
+  }
+
+  public void setSources(@javax.annotation.Nullable List<OperationSourceDto> sources) {
+    this.sources = JsonNullable.<List<OperationSourceDto>>of(sources);
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -343,7 +422,9 @@ public class CustomerServiceUsageDto {
         Objects.equals(this.totalAmount, customerServiceUsageDto.totalAmount) &&
         Objects.equals(this.operationCount, customerServiceUsageDto.operationCount) &&
         Objects.equals(this.price, customerServiceUsageDto.price) &&
-        Objects.equals(this.subscription, customerServiceUsageDto.subscription);
+        Objects.equals(this.subscription, customerServiceUsageDto.subscription) &&
+        Objects.equals(this.byok, customerServiceUsageDto.byok) &&
+        equalsNullable(this.sources, customerServiceUsageDto.sources);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -352,7 +433,7 @@ public class CustomerServiceUsageDto {
 
   @Override
   public int hashCode() {
-    return Objects.hash(hashCodeNullable(service), hashCodeNullable(title), hashCodeNullable(serviceUnit), hashCodeNullable(currency), totalQuantity, totalAmount, operationCount, price, subscription);
+    return Objects.hash(hashCodeNullable(service), hashCodeNullable(title), hashCodeNullable(serviceUnit), hashCodeNullable(currency), totalQuantity, totalAmount, operationCount, price, subscription, byok, hashCodeNullable(sources));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -375,6 +456,8 @@ public class CustomerServiceUsageDto {
     sb.append("    operationCount: ").append(toIndentedString(operationCount)).append("\n");
     sb.append("    price: ").append(toIndentedString(price)).append("\n");
     sb.append("    subscription: ").append(toIndentedString(subscription)).append("\n");
+    sb.append("    byok: ").append(toIndentedString(byok)).append("\n");
+    sb.append("    sources: ").append(toIndentedString(sources)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -509,6 +592,26 @@ public class CustomerServiceUsageDto {
       } catch (UnsupportedEncodingException e) {
         // Should never happen, UTF-8 is always supported
         throw new RuntimeException(e);
+      }
+    }
+
+    // add `byok` to the URL query string
+    if (getByok() != null) {
+      try {
+        joiner.add(String.format("%sbyok%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getByok()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
+    // add `sources` to the URL query string
+    if (getSources() != null) {
+      for (int i = 0; i < getSources().size(); i++) {
+        if (getSources().get(i) != null) {
+          joiner.add(getSources().get(i).toUrlQueryString(String.format("%ssources%s%s", prefix, suffix,
+              "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+        }
       }
     }
 

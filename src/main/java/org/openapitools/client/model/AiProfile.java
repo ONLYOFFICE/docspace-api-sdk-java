@@ -51,9 +51,11 @@ import java.util.StringJoiner;
   AiProfile.JSON_PROPERTY_MODEL_ID,
   AiProfile.JSON_PROPERTY_REASONING,
   AiProfile.JSON_PROPERTY_REASONING_SUPPORT,
+  AiProfile.JSON_PROPERTY_CONTEXT_WINDOW,
   AiProfile.JSON_PROPERTY_CAPABILITIES,
   AiProfile.JSON_PROPERTY_CAN_USE_TOOL,
   AiProfile.JSON_PROPERTY_USE_RESPONSES_API,
+  AiProfile.JSON_PROPERTY_STRICT_TOOLS,
   AiProfile.JSON_PROPERTY_IS_CLOUD_PROVIDER,
   AiProfile.JSON_PROPERTY_USE_PROXY,
   AiProfile.JSON_PROPERTY_CREATED_AT
@@ -90,6 +92,9 @@ public class AiProfile {
   public static final String JSON_PROPERTY_REASONING_SUPPORT = "reasoningSupport";
   @javax.annotation.Nullable  private AiReasoningSupport reasoningSupport;
 
+  public static final String JSON_PROPERTY_CONTEXT_WINDOW = "contextWindow";
+  @javax.annotation.Nullable  private BigDecimal contextWindow;
+
   public static final String JSON_PROPERTY_CAPABILITIES = "capabilities";
   @javax.annotation.Nullable  private BigDecimal capabilities;
 
@@ -98,6 +103,9 @@ public class AiProfile {
 
   public static final String JSON_PROPERTY_USE_RESPONSES_API = "useResponsesApi";
   @javax.annotation.Nullable  private Boolean useResponsesApi;
+
+  public static final String JSON_PROPERTY_STRICT_TOOLS = "strictTools";
+  @javax.annotation.Nullable  private Boolean strictTools;
 
   public static final String JSON_PROPERTY_IS_CLOUD_PROVIDER = "isCloudProvider";
   @javax.annotation.Nullable  private Boolean isCloudProvider;
@@ -360,6 +368,30 @@ public class AiProfile {
     this.reasoningSupport = reasoningSupport;
   }
 
+  public AiProfile contextWindow(@javax.annotation.Nullable BigDecimal contextWindow) {
+    
+    this.contextWindow = contextWindow;
+    return this;
+  }
+
+  /**
+   * Size of the selected model's context window in tokens, as the provider's catalogue reported it at save time (see `Model.contextWindow`). The engine's history compaction measures the thread against it; when absent the id-based table answers, and when that has no row either, `CompactionOptions.defaultContextWindow`. Hosts persist it with the rest of the profile.
+   * @return contextWindow
+   */
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_CONTEXT_WINDOW, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public BigDecimal getContextWindow() {
+    return contextWindow;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_CONTEXT_WINDOW, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setContextWindow(@javax.annotation.Nullable BigDecimal contextWindow) {
+    this.contextWindow = contextWindow;
+  }
+
   public AiProfile capabilities(@javax.annotation.Nullable BigDecimal capabilities) {
     
     this.capabilities = capabilities;
@@ -430,6 +462,30 @@ public class AiProfile {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setUseResponsesApi(@javax.annotation.Nullable Boolean useResponsesApi) {
     this.useResponsesApi = useResponsesApi;
+  }
+
+  public AiProfile strictTools(@javax.annotation.Nullable Boolean strictTools) {
+    
+    this.strictTools = strictTools;
+    return this;
+  }
+
+  /**
+   * Whether the provider took a tool sent with `strict: true` in the profile probe. Then tools with a closed schema go out strict. `undefined` (never probed) means no strict.
+   * @return strictTools
+   */
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_STRICT_TOOLS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public Boolean getStrictTools() {
+    return strictTools;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_STRICT_TOOLS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setStrictTools(@javax.annotation.Nullable Boolean strictTools) {
+    this.strictTools = strictTools;
   }
 
   public AiProfile isCloudProvider(@javax.annotation.Nullable Boolean isCloudProvider) {
@@ -523,9 +579,11 @@ public class AiProfile {
         Objects.equals(this.modelId, aiProfile.modelId) &&
         Objects.equals(this.reasoning, aiProfile.reasoning) &&
         Objects.equals(this.reasoningSupport, aiProfile.reasoningSupport) &&
+        Objects.equals(this.contextWindow, aiProfile.contextWindow) &&
         Objects.equals(this.capabilities, aiProfile.capabilities) &&
         Objects.equals(this.canUseTool, aiProfile.canUseTool) &&
         Objects.equals(this.useResponsesApi, aiProfile.useResponsesApi) &&
+        Objects.equals(this.strictTools, aiProfile.strictTools) &&
         Objects.equals(this.isCloudProvider, aiProfile.isCloudProvider) &&
         Objects.equals(this.useProxy, aiProfile.useProxy) &&
         Objects.equals(this.createdAt, aiProfile.createdAt);
@@ -533,7 +591,7 @@ public class AiProfile {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, providerType, basedOn, baseUrl, key, headers, modelId, reasoning, reasoningSupport, capabilities, canUseTool, useResponsesApi, isCloudProvider, useProxy, createdAt);
+    return Objects.hash(id, name, providerType, basedOn, baseUrl, key, headers, modelId, reasoning, reasoningSupport, contextWindow, capabilities, canUseTool, useResponsesApi, strictTools, isCloudProvider, useProxy, createdAt);
   }
 
   @Override
@@ -550,9 +608,11 @@ public class AiProfile {
     sb.append("    modelId: ").append(toIndentedString(modelId)).append("\n");
     sb.append("    reasoning: ").append(toIndentedString(reasoning)).append("\n");
     sb.append("    reasoningSupport: ").append(toIndentedString(reasoningSupport)).append("\n");
+    sb.append("    contextWindow: ").append(toIndentedString(contextWindow)).append("\n");
     sb.append("    capabilities: ").append(toIndentedString(capabilities)).append("\n");
     sb.append("    canUseTool: ").append(toIndentedString(canUseTool)).append("\n");
     sb.append("    useResponsesApi: ").append(toIndentedString(useResponsesApi)).append("\n");
+    sb.append("    strictTools: ").append(toIndentedString(strictTools)).append("\n");
     sb.append("    isCloudProvider: ").append(toIndentedString(isCloudProvider)).append("\n");
     sb.append("    useProxy: ").append(toIndentedString(useProxy)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
@@ -697,6 +757,16 @@ public class AiProfile {
       joiner.add(getReasoningSupport().toUrlQueryString(prefix + "reasoningSupport" + suffix));
     }
 
+    // add `contextWindow` to the URL query string
+    if (getContextWindow() != null) {
+      try {
+        joiner.add(String.format("%scontextWindow%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getContextWindow()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
     // add `capabilities` to the URL query string
     if (getCapabilities() != null) {
       try {
@@ -721,6 +791,16 @@ public class AiProfile {
     if (getUseResponsesApi() != null) {
       try {
         joiner.add(String.format("%suseResponsesApi%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getUseResponsesApi()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
+    // add `strictTools` to the URL query string
+    if (getStrictTools() != null) {
+      try {
+        joiner.add(String.format("%sstrictTools%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getStrictTools()), "UTF-8").replaceAll("\\+", "%20")));
       } catch (UnsupportedEncodingException e) {
         // Should never happen, UTF-8 is always supported
         throw new RuntimeException(e);

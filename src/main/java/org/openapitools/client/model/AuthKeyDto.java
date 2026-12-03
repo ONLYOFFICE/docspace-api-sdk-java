@@ -48,7 +48,8 @@ import java.util.StringJoiner;
   AuthKeyDto.JSON_PROPERTY_TYPE,
   AuthKeyDto.JSON_PROPERTY_OPTIONS,
   AuthKeyDto.JSON_PROPERTY_DEPENDS_ON,
-  AuthKeyDto.JSON_PROPERTY_DEPENDS_ON_VALUE
+  AuthKeyDto.JSON_PROPERTY_DEPENDS_ON_VALUE,
+  AuthKeyDto.JSON_PROPERTY_DEPENDS_ON_VALUES
 })
 
 public class AuthKeyDto {
@@ -72,6 +73,9 @@ public class AuthKeyDto {
 
   public static final String JSON_PROPERTY_DEPENDS_ON_VALUE = "dependsOnValue";
   @javax.annotation.Nullable  private JsonNullable<String> dependsOnValue = JsonNullable.<String>undefined();
+
+  public static final String JSON_PROPERTY_DEPENDS_ON_VALUES = "dependsOnValues";
+  @javax.annotation.Nullable  private JsonNullable<List<String>> dependsOnValues = JsonNullable.<List<String>>undefined();
 
   public AuthKeyDto() {
   }
@@ -237,7 +241,7 @@ public class AuthKeyDto {
   }
 
   /**
-   * The name of another key this field depends on for visibility.
+   * The name of another key of the same form this field depends on for visibility; null when the field is always shown.
    * @return dependsOn
    */
   @javax.annotation.Nullable  @JsonIgnore
@@ -268,7 +272,7 @@ public class AuthKeyDto {
   }
 
   /**
-   * The value of the `dependsOn` key that makes this field visible.
+   * The first of `dependsOnValues`, kept for clients that read a single value; null when the field is always shown.
    * @return dependsOnValue
    */
   @javax.annotation.Nullable  @JsonIgnore
@@ -292,6 +296,49 @@ public class AuthKeyDto {
     this.dependsOnValue = JsonNullable.<String>of(dependsOnValue);
   }
 
+  public AuthKeyDto dependsOnValues(@javax.annotation.Nullable List<String> dependsOnValues) {
+    this.dependsOnValues = JsonNullable.<List<String>>of(dependsOnValues);
+    
+    return this;
+  }
+
+  public AuthKeyDto addDependsOnValuesItem(String dependsOnValuesItem) {
+    if (this.dependsOnValues == null || !this.dependsOnValues.isPresent()) {
+      this.dependsOnValues = JsonNullable.<List<String>>of(new ArrayList<>());
+    }
+    try {
+      this.dependsOnValues.get().add(dependsOnValuesItem);
+    } catch (java.util.NoSuchElementException e) {
+      // this can never happen, as we make sure above that the value is present
+    }
+    return this;
+  }
+
+  /**
+   * Every value of the `dependsOn` key that makes this field visible; null when the field is always shown. Read this  list rather than `dependsOnValue`, which holds only its first value.
+   * @return dependsOnValues
+   */
+  @javax.annotation.Nullable  @JsonIgnore
+
+  public List<String> getDependsOnValues() {
+        return dependsOnValues.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_DEPENDS_ON_VALUES, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public JsonNullable<List<String>> getDependsOnValues_JsonNullable() {
+    return dependsOnValues;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_DEPENDS_ON_VALUES)
+  public void setDependsOnValues_JsonNullable(JsonNullable<List<String>> dependsOnValues) {
+    this.dependsOnValues = dependsOnValues;
+  }
+
+  public void setDependsOnValues(@javax.annotation.Nullable List<String> dependsOnValues) {
+    this.dependsOnValues = JsonNullable.<List<String>>of(dependsOnValues);
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -307,7 +354,8 @@ public class AuthKeyDto {
         equalsNullable(this.type, authKeyDto.type) &&
         equalsNullable(this.options, authKeyDto.options) &&
         equalsNullable(this.dependsOn, authKeyDto.dependsOn) &&
-        equalsNullable(this.dependsOnValue, authKeyDto.dependsOnValue);
+        equalsNullable(this.dependsOnValue, authKeyDto.dependsOnValue) &&
+        equalsNullable(this.dependsOnValues, authKeyDto.dependsOnValues);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -316,7 +364,7 @@ public class AuthKeyDto {
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, value, hashCodeNullable(title), hashCodeNullable(type), hashCodeNullable(options), hashCodeNullable(dependsOn), hashCodeNullable(dependsOnValue));
+    return Objects.hash(name, value, hashCodeNullable(title), hashCodeNullable(type), hashCodeNullable(options), hashCodeNullable(dependsOn), hashCodeNullable(dependsOnValue), hashCodeNullable(dependsOnValues));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -337,6 +385,7 @@ public class AuthKeyDto {
     sb.append("    options: ").append(toIndentedString(options)).append("\n");
     sb.append("    dependsOn: ").append(toIndentedString(dependsOn)).append("\n");
     sb.append("    dependsOnValue: ").append(toIndentedString(dependsOnValue)).append("\n");
+    sb.append("    dependsOnValues: ").append(toIndentedString(dependsOnValues)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -455,6 +504,20 @@ public class AuthKeyDto {
       } catch (UnsupportedEncodingException e) {
         // Should never happen, UTF-8 is always supported
         throw new RuntimeException(e);
+      }
+    }
+
+    // add `dependsOnValues` to the URL query string
+    if (getDependsOnValues() != null) {
+      for (int i = 0; i < getDependsOnValues().size(); i++) {
+        try {
+          joiner.add(String.format("%sdependsOnValues%s%s=%s", prefix, suffix,
+              "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix),
+              URLEncoder.encode(String.valueOf(getDependsOnValues().get(i)), "UTF-8").replaceAll("\\+", "%20")));
+        } catch (UnsupportedEncodingException e) {
+          // Should never happen, UTF-8 is always supported
+          throw new RuntimeException(e);
+        }
       }
     }
 

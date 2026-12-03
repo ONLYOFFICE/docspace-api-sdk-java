@@ -78,7 +78,7 @@ public class TfaRequestDto {
   }
 
   /**
-   * The second factor the portal demands. The two methods are mutually exclusive, so switching one on switches  the other off, and any value outside the defined set is read as switching TFA off rather than refused.
+   * The second factor the portal demands.
    * @return type
    */
   @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)

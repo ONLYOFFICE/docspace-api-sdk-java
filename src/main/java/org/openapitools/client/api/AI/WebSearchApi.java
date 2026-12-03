@@ -25,13 +25,14 @@ import org.openapitools.client.Configuration;
 import org.openapitools.client.Pair;
 
 import org.openapitools.client.model.AiErrorResponse;
-import org.openapitools.client.model.AiProfilesTestConnection200Response;
+import org.openapitools.client.model.AiProfilesListProviderModels400Response;
 import org.openapitools.client.model.AiSuccessResponse;
 import org.openapitools.client.model.AiWebSearchConfig;
 import org.openapitools.client.model.AiWebSearchConfigure400Response;
 import org.openapitools.client.model.AiWebSearchConfigureRequest;
 import org.openapitools.client.model.AiWebSearchMutationResult;
 import org.openapitools.client.model.AiWebSearchSetActiveConfigRequest;
+import org.openapitools.client.model.AiWebSearchTestConnection200Response;
 
 
 import java.util.ArrayList;
@@ -106,7 +107,7 @@ public class WebSearchApi extends BaseApi {
     
     
     final String[] localVarAccepts = {
-      "application/json"
+      "application/json", "text/plain"
     };
     final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
 
@@ -189,7 +190,7 @@ public class WebSearchApi extends BaseApi {
     
     
     final String[] localVarAccepts = {
-      "application/json"
+      "application/json", "text/plain"
     };
     final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
 
@@ -220,7 +221,7 @@ public class WebSearchApi extends BaseApi {
 
   /**
    * Get active config
-   * Returns the web-search configuration in force for a scope - the provider, its endpoint and its settings. `entityId` picks a room and has to name one the caller can open; omitting it reads the portal-wide configuration, and a room with none of its own falls back to that. An unconfigured scope answers an empty result rather than 404. The provider key is not part of the answer, so a client cannot read it back after storing it.
+   * Returns the web-search configuration in force for a scope - the provider, its endpoint and its settings. `entityId` picks a room and has to name one the caller can open; omitting it reads the portal-wide configuration, and a room with none of its own falls back to that. An unconfigured scope answers an empty result rather than 404. Only a DocSpace admin, whose settings edit it, gets the provider key in the answer; every other caller gets the configuration without it.
    *
    * REST API Reference for aiWebSearchGetActiveConfig Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-web-search-get-active-config/
@@ -236,7 +237,7 @@ public class WebSearchApi extends BaseApi {
 
   /**
    * Get active config
-   * Returns the web-search configuration in force for a scope - the provider, its endpoint and its settings. `entityId` picks a room and has to name one the caller can open; omitting it reads the portal-wide configuration, and a room with none of its own falls back to that. An unconfigured scope answers an empty result rather than 404. The provider key is not part of the answer, so a client cannot read it back after storing it.
+   * Returns the web-search configuration in force for a scope - the provider, its endpoint and its settings. `entityId` picks a room and has to name one the caller can open; omitting it reads the portal-wide configuration, and a room with none of its own falls back to that. An unconfigured scope answers an empty result rather than 404. Only a DocSpace admin, whose settings edit it, gets the provider key in the answer; every other caller gets the configuration without it.
    *
    * REST API Reference for aiWebSearchGetActiveConfig Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-web-search-get-active-config/
@@ -378,7 +379,7 @@ public class WebSearchApi extends BaseApi {
 
   /**
    * Web page contents passthrough
-   * Fetches the contents of web pages on behalf of the document editor's AI plugin, against the portal's active web-search provider, exactly as the search passthrough does — including the `entityId` / `entityKind` billing attribution. The portal-wide configuration is used and a portal without one answers 404. `urls` has to be a non-empty array of strings, or the call answers 400 naming the field. The provider's 4xx status, body and content type are relayed, so its 429 surfaces unchanged, while a 5xx is replaced by a fixed 502 with the detail kept in the server log. This is the follow-up to `POST api/2.0/ai/websearch/v1/search`, which returns the results whose contents this operation retrieves.
+   * Fetches the contents of web pages on behalf of the document editor's AI plugin, against the portal's active web-search provider, exactly as the search passthrough does — including the `entityId` / `entityKind` billing attribution. The portal-wide configuration is used and a portal without one answers 404. `urls` has to be a non-empty array of strings, or the call answers 400 naming the field. The provider's 4xx status, body and content type are relayed, so its 429 surfaces unchanged, while a 5xx is replaced by a fixed 502 with only its status named in the server log. This is the follow-up to `POST api/2.0/ai/websearch/v1/search`, which returns the results whose contents this operation retrieves.
    *
    * REST API Reference for aiWebSearchPassthroughContents Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-web-search-passthrough-contents/
@@ -394,7 +395,7 @@ public class WebSearchApi extends BaseApi {
 
   /**
    * Web page contents passthrough
-   * Fetches the contents of web pages on behalf of the document editor's AI plugin, against the portal's active web-search provider, exactly as the search passthrough does — including the `entityId` / `entityKind` billing attribution. The portal-wide configuration is used and a portal without one answers 404. `urls` has to be a non-empty array of strings, or the call answers 400 naming the field. The provider's 4xx status, body and content type are relayed, so its 429 surfaces unchanged, while a 5xx is replaced by a fixed 502 with the detail kept in the server log. This is the follow-up to `POST api/2.0/ai/websearch/v1/search`, which returns the results whose contents this operation retrieves.
+   * Fetches the contents of web pages on behalf of the document editor's AI plugin, against the portal's active web-search provider, exactly as the search passthrough does — including the `entityId` / `entityKind` billing attribution. The portal-wide configuration is used and a portal without one answers 404. `urls` has to be a non-empty array of strings, or the call answers 400 naming the field. The provider's 4xx status, body and content type are relayed, so its 429 surfaces unchanged, while a 5xx is replaced by a fixed 502 with only its status named in the server log. This is the follow-up to `POST api/2.0/ai/websearch/v1/search`, which returns the results whose contents this operation retrieves.
    *
    * REST API Reference for aiWebSearchPassthroughContents Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-web-search-passthrough-contents/
@@ -430,7 +431,7 @@ public class WebSearchApi extends BaseApi {
     
     
     final String[] localVarAccepts = {
-      "application/json"
+      "application/json", "text/plain"
     };
     final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
 
@@ -461,7 +462,7 @@ public class WebSearchApi extends BaseApi {
 
   /**
    * Web search passthrough
-   * Runs a web search on behalf of the document editor's AI plugin, which holds only a placeholder configuration - the portal's active provider and its key are resolved here, so neither ever reaches the browser. The portal-wide configuration is used, and a portal without one answers 404. The `entityId` and `entityKind` query parameters name the document the search is billed to; with the ONLYOFFICE provider the entry is resolved under the caller's credentials and sent to the gateway as the request `metadata` (`source_id` / `source_type` / `source_title`), and an entry the caller cannot open sends none. `query` has to be a non-empty string and `numResults`, when sent, a positive integer; a body failing that answers 400 naming the field, before anything is sent on. The provider's own 4xx status, body and content type are relayed as they stand, so a provider that rate-limits answers 429; a 5xx from the provider or from the hop in front of it is not relayed, its detail stays in the server log and the call answers a fixed 502, which is also what an unreachable provider answers. Closing the connection aborts the upstream request.
+   * Runs a web search on behalf of the document editor's AI plugin, which holds only a placeholder configuration - the portal's active provider and its key are resolved here, so neither ever reaches the browser. The portal-wide configuration is used, and a portal without one answers 404. The `entityId` and `entityKind` query parameters name the document the search is billed to; with the ONLYOFFICE provider the entry is resolved under the caller's credentials and sent to the gateway as the request `metadata` (`source_id` / `source_type` / `source_title`), and an entry the caller cannot open sends none. `query` has to be a non-empty string and `numResults`, when sent, a positive integer; a body failing that answers 400 naming the field, before anything is sent on. The provider's own 4xx status, body and content type are relayed as they stand, so a provider that rate-limits answers 429; a 5xx from the provider or from the hop in front of it is not relayed, the server log names its status, not its body, and the call answers a fixed 502, which is also what an unreachable provider answers. Closing the connection aborts the upstream request.
    *
    * REST API Reference for aiWebSearchPassthroughSearch Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-web-search-passthrough-search/
@@ -477,7 +478,7 @@ public class WebSearchApi extends BaseApi {
 
   /**
    * Web search passthrough
-   * Runs a web search on behalf of the document editor's AI plugin, which holds only a placeholder configuration - the portal's active provider and its key are resolved here, so neither ever reaches the browser. The portal-wide configuration is used, and a portal without one answers 404. The `entityId` and `entityKind` query parameters name the document the search is billed to; with the ONLYOFFICE provider the entry is resolved under the caller's credentials and sent to the gateway as the request `metadata` (`source_id` / `source_type` / `source_title`), and an entry the caller cannot open sends none. `query` has to be a non-empty string and `numResults`, when sent, a positive integer; a body failing that answers 400 naming the field, before anything is sent on. The provider's own 4xx status, body and content type are relayed as they stand, so a provider that rate-limits answers 429; a 5xx from the provider or from the hop in front of it is not relayed, its detail stays in the server log and the call answers a fixed 502, which is also what an unreachable provider answers. Closing the connection aborts the upstream request.
+   * Runs a web search on behalf of the document editor's AI plugin, which holds only a placeholder configuration - the portal's active provider and its key are resolved here, so neither ever reaches the browser. The portal-wide configuration is used, and a portal without one answers 404. The `entityId` and `entityKind` query parameters name the document the search is billed to; with the ONLYOFFICE provider the entry is resolved under the caller's credentials and sent to the gateway as the request `metadata` (`source_id` / `source_type` / `source_title`), and an entry the caller cannot open sends none. `query` has to be a non-empty string and `numResults`, when sent, a positive integer; a body failing that answers 400 naming the field, before anything is sent on. The provider's own 4xx status, body and content type are relayed as they stand, so a provider that rate-limits answers 429; a 5xx from the provider or from the hop in front of it is not relayed, the server log names its status, not its body, and the call answers a fixed 502, which is also what an unreachable provider answers. Closing the connection aborts the upstream request.
    *
    * REST API Reference for aiWebSearchPassthroughSearch Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-web-search-passthrough-search/
@@ -513,7 +514,7 @@ public class WebSearchApi extends BaseApi {
     
     
     final String[] localVarAccepts = {
-      "application/json"
+      "application/json", "text/plain"
     };
     final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
 
@@ -596,7 +597,7 @@ public class WebSearchApi extends BaseApi {
     
     
     final String[] localVarAccepts = {
-      "application/json"
+      "application/json", "text/plain"
     };
     final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
 
@@ -633,10 +634,10 @@ public class WebSearchApi extends BaseApi {
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-web-search-test-connection/
    *
    * @param aiWebSearchConfig  (required)
-   * @return AiProfilesTestConnection200Response
+   * @return AiWebSearchTestConnection200Response
    * @throws ApiException if fails to make API call
    */
-  public AiProfilesTestConnection200Response aiWebSearchTestConnection(@javax.annotation.Nonnull AiWebSearchConfig aiWebSearchConfig) throws ApiException {
+  public AiWebSearchTestConnection200Response aiWebSearchTestConnection(@javax.annotation.Nonnull AiWebSearchConfig aiWebSearchConfig) throws ApiException {
     return this.aiWebSearchTestConnection(aiWebSearchConfig, Collections.emptyMap());
   }
 
@@ -650,10 +651,10 @@ public class WebSearchApi extends BaseApi {
    *
    * @param aiWebSearchConfig  (required)
    * @param additionalHeaders additionalHeaders for this call
-   * @return AiProfilesTestConnection200Response
+   * @return AiWebSearchTestConnection200Response
    * @throws ApiException if fails to make API call
    */
-  public AiProfilesTestConnection200Response aiWebSearchTestConnection(@javax.annotation.Nonnull AiWebSearchConfig aiWebSearchConfig, Map<String, String> additionalHeaders) throws ApiException {
+  public AiWebSearchTestConnection200Response aiWebSearchTestConnection(@javax.annotation.Nonnull AiWebSearchConfig aiWebSearchConfig, Map<String, String> additionalHeaders) throws ApiException {
     Object localVarPostBody = aiWebSearchConfig;
     
     // verify the required parameter 'aiWebSearchConfig' is set
@@ -679,7 +680,7 @@ public class WebSearchApi extends BaseApi {
     
     
     final String[] localVarAccepts = {
-      "application/json"
+      "application/json", "text/plain"
     };
     final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
 
@@ -690,7 +691,7 @@ public class WebSearchApi extends BaseApi {
 
     String[] localVarAuthNames = new String[] { "cookieAuth", "bearerAuth" };
 
-    TypeReference<AiProfilesTestConnection200Response> localVarReturnType = new TypeReference<AiProfilesTestConnection200Response>() {};
+    TypeReference<AiWebSearchTestConnection200Response> localVarReturnType = new TypeReference<AiWebSearchTestConnection200Response>() {};
     return apiClient.invokeAPI(
         localVarPath,
         "POST",
@@ -721,7 +722,7 @@ public class WebSearchApi extends BaseApi {
     localVarHeaderParams.putAll(additionalHeaders);
 
     final String[] localVarAccepts = {
-      "application/json"
+      "application/json", "text/plain"
     };
     final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
 

@@ -42,7 +42,8 @@ import java.util.StringJoiner;
   AiMCPItem.JSON_PROPERTY_ENABLED,
   AiMCPItem.JSON_PROPERTY_SERVER_TYPE,
   AiMCPItem.JSON_PROPERTY_REQUIRE_APPROVAL,
-  AiMCPItem.JSON_PROPERTY_ANNOTATIONS
+  AiMCPItem.JSON_PROPERTY_ANNOTATIONS,
+  AiMCPItem.JSON_PROPERTY_STRICT
 })
 
 public class AiMCPItem {
@@ -66,6 +67,9 @@ public class AiMCPItem {
 
   public static final String JSON_PROPERTY_ANNOTATIONS = "annotations";
   @javax.annotation.Nullable  private AiToolAnnotations annotations;
+
+  public static final String JSON_PROPERTY_STRICT = "strict";
+  @javax.annotation.Nullable  private Boolean strict;
 
   public AiMCPItem() {
   }
@@ -239,6 +243,30 @@ public class AiMCPItem {
     this.annotations = annotations;
   }
 
+  public AiMCPItem strict(@javax.annotation.Nullable Boolean strict) {
+    
+    this.strict = strict;
+    return this;
+  }
+
+  /**
+   * Hold the model's arguments to `inputSchema` (`strict` of OpenAI and Anthropic tools). Set by the chat action for a closed schema on a profile whose provider takes it.
+   * @return strict
+   */
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_STRICT, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public Boolean getStrict() {
+    return strict;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_STRICT, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setStrict(@javax.annotation.Nullable Boolean strict) {
+    this.strict = strict;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -254,12 +282,13 @@ public class AiMCPItem {
         Objects.equals(this.enabled, aiMCPItem.enabled) &&
         Objects.equals(this.serverType, aiMCPItem.serverType) &&
         Objects.equals(this.requireApproval, aiMCPItem.requireApproval) &&
-        Objects.equals(this.annotations, aiMCPItem.annotations);
+        Objects.equals(this.annotations, aiMCPItem.annotations) &&
+        Objects.equals(this.strict, aiMCPItem.strict);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, description, inputSchema, enabled, serverType, requireApproval, annotations);
+    return Objects.hash(name, description, inputSchema, enabled, serverType, requireApproval, annotations, strict);
   }
 
   @Override
@@ -273,6 +302,7 @@ public class AiMCPItem {
     sb.append("    serverType: ").append(toIndentedString(serverType)).append("\n");
     sb.append("    requireApproval: ").append(toIndentedString(requireApproval)).append("\n");
     sb.append("    annotations: ").append(toIndentedString(annotations)).append("\n");
+    sb.append("    strict: ").append(toIndentedString(strict)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -383,6 +413,16 @@ public class AiMCPItem {
     // add `annotations` to the URL query string
     if (getAnnotations() != null) {
       joiner.add(getAnnotations().toUrlQueryString(prefix + "annotations" + suffix));
+    }
+
+    // add `strict` to the URL query string
+    if (getStrict() != null) {
+      try {
+        joiner.add(String.format("%sstrict%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getStrict()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
     }
 
     return joiner.toString();

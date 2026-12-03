@@ -50,6 +50,7 @@ import java.util.StringJoiner;
   TariffDto.JSON_PROPERTY_DEVELOPER,
   TariffDto.JSON_PROPERTY_ID,
   TariffDto.JSON_PROPERTY_STATE,
+  TariffDto.JSON_PROPERTY_RESTRICTED,
   TariffDto.JSON_PROPERTY_DUE_DATE,
   TariffDto.JSON_PROPERTY_DELAY_DUE_DATE,
   TariffDto.JSON_PROPERTY_LICENSE_DATE,
@@ -72,6 +73,9 @@ public class TariffDto {
 
   public static final String JSON_PROPERTY_STATE = "state";
   @javax.annotation.Nullable  private TariffState state;
+
+  public static final String JSON_PROPERTY_RESTRICTED = "restricted";
+  @javax.annotation.Nullable  private Boolean restricted;
 
   public static final String JSON_PROPERTY_DUE_DATE = "dueDate";
   @javax.annotation.Nullable  private ApiDateTime dueDate;
@@ -216,7 +220,7 @@ public class TariffDto {
   }
 
   /**
-   * How the subscription stands: on trial, paid, inside the grace period that follows the due date, or unpaid.  It is the one field every caller gets, whatever their role, so a client can warn about payment without  needing administrator rights.
+   * How the subscription stands: on trial, paid, inside the grace period that follows the due date, or unpaid.  Every caller gets it and `restricted`, whatever their role, so a client can warn about payment without  needing administrator rights.
    * @return state
    */
   @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_STATE, required = false)
@@ -231,6 +235,30 @@ public class TariffDto {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setState(@javax.annotation.Nullable TariffState state) {
     this.state = state;
+  }
+
+  public TariffDto restricted(@javax.annotation.Nullable Boolean restricted) {
+    
+    this.restricted = restricted;
+    return this;
+  }
+
+  /**
+   * Whether the subscription limits the portal now. While it is true, the portal cannot add accounts of any type  (DocSpace admins, room admins, users, guests), give an account a paid type, add rooms or AI agents, buy add-ons  to the plan, start the Docs Connect trial, price or make the move to Docs Connect Dev Pack, or read or move the  subscription balance to the wallet. Scheduled backups and add-on renewals stop. Paying for the plan itself stays  open. It is true when the subscription is unpaid. Inside the grace period it is false only for a customer whose  payment method settles days after the charge. That needs an answer from billing in the last grace days plus one.  A client shows the grace period by `state` and limits its controls by this flag.
+   * @return restricted
+   */
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_RESTRICTED, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public Boolean getRestricted() {
+    return restricted;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_RESTRICTED, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setRestricted(@javax.annotation.Nullable Boolean restricted) {
+    this.restricted = restricted;
   }
 
   public TariffDto dueDate(@javax.annotation.Nullable ApiDateTime dueDate) {
@@ -393,6 +421,7 @@ public class TariffDto {
         equalsNullable(this.developer, tariffDto.developer) &&
         Objects.equals(this.id, tariffDto.id) &&
         Objects.equals(this.state, tariffDto.state) &&
+        Objects.equals(this.restricted, tariffDto.restricted) &&
         Objects.equals(this.dueDate, tariffDto.dueDate) &&
         Objects.equals(this.delayDueDate, tariffDto.delayDueDate) &&
         Objects.equals(this.licenseDate, tariffDto.licenseDate) &&
@@ -406,7 +435,7 @@ public class TariffDto {
 
   @Override
   public int hashCode() {
-    return Objects.hash(hashCodeNullable(openSource), hashCodeNullable(enterprise), hashCodeNullable(developer), id, state, dueDate, delayDueDate, licenseDate, hashCodeNullable(customerId), hashCodeNullable(quotas));
+    return Objects.hash(hashCodeNullable(openSource), hashCodeNullable(enterprise), hashCodeNullable(developer), id, state, restricted, dueDate, delayDueDate, licenseDate, hashCodeNullable(customerId), hashCodeNullable(quotas));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -425,6 +454,7 @@ public class TariffDto {
     sb.append("    developer: ").append(toIndentedString(developer)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    state: ").append(toIndentedString(state)).append("\n");
+    sb.append("    restricted: ").append(toIndentedString(restricted)).append("\n");
     sb.append("    dueDate: ").append(toIndentedString(dueDate)).append("\n");
     sb.append("    delayDueDate: ").append(toIndentedString(delayDueDate)).append("\n");
     sb.append("    licenseDate: ").append(toIndentedString(licenseDate)).append("\n");
@@ -521,6 +551,16 @@ public class TariffDto {
     if (getState() != null) {
       try {
         joiner.add(String.format("%sstate%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getState()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
+    // add `restricted` to the URL query string
+    if (getRestricted() != null) {
+      try {
+        joiner.add(String.format("%srestricted%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getRestricted()), "UTF-8").replaceAll("\\+", "%20")));
       } catch (UnsupportedEncodingException e) {
         // Should never happen, UTF-8 is always supported
         throw new RuntimeException(e);

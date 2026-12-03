@@ -1425,6 +1425,16 @@ public class FileDto extends FileEntryDto {
       }
     }
 
+    // add `externalLinksCount` to the URL query string
+    if (getExternalLinksCount() != null) {
+      try {
+        joiner.add(String.format("%sexternalLinksCount%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getExternalLinksCount()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
     // add `parentShared` to the URL query string
     if (getParentShared() != null) {
       try {

@@ -55,6 +55,7 @@ import java.util.StringJoiner;
   FileEntryBaseDto.JSON_PROPERTY_SHARED,
   FileEntryBaseDto.JSON_PROPERTY_SHARED_FOR_USER,
   FileEntryBaseDto.JSON_PROPERTY_SHARED_EXTERNAL,
+  FileEntryBaseDto.JSON_PROPERTY_EXTERNAL_LINKS_COUNT,
   FileEntryBaseDto.JSON_PROPERTY_PARENT_SHARED,
   FileEntryBaseDto.JSON_PROPERTY_SHORT_WEB_URL,
   FileEntryBaseDto.JSON_PROPERTY_CREATED,
@@ -108,6 +109,9 @@ public class FileEntryBaseDto {
 
   public static final String JSON_PROPERTY_SHARED_EXTERNAL = "sharedExternal";
   @javax.annotation.Nullable  protected Boolean sharedExternal;
+
+  public static final String JSON_PROPERTY_EXTERNAL_LINKS_COUNT = "externalLinksCount";
+  @javax.annotation.Nullable  protected JsonNullable<Integer> externalLinksCount = JsonNullable.<Integer>undefined();
 
   public static final String JSON_PROPERTY_PARENT_SHARED = "parentShared";
   @javax.annotation.Nullable  protected Boolean parentShared;
@@ -334,6 +338,37 @@ public class FileEntryBaseDto {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setSharedExternal(@javax.annotation.Nullable Boolean sharedExternal) {
     this.sharedExternal = sharedExternal;
+  }
+
+  public FileEntryBaseDto externalLinksCount(@javax.annotation.Nullable Integer externalLinksCount) {
+    this.externalLinksCount = JsonNullable.<Integer>of(externalLinksCount);
+    
+    return this;
+  }
+
+  /**
+   * For a private room or an item in one, read by the room owner or a room manager: how many external links are set  on this entry itself, not counting revoked or expired ones and links of the folders around it. A link that a gate  keeps closed (an archived room, the portal setting) still counts. The field is absent for every other reader and  entry.
+   * @return externalLinksCount
+   */
+  @javax.annotation.Nullable  @JsonIgnore
+
+  public Integer getExternalLinksCount() {
+        return externalLinksCount.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_EXTERNAL_LINKS_COUNT, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public JsonNullable<Integer> getExternalLinksCount_JsonNullable() {
+    return externalLinksCount;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_EXTERNAL_LINKS_COUNT)
+  public void setExternalLinksCount_JsonNullable(JsonNullable<Integer> externalLinksCount) {
+    this.externalLinksCount = externalLinksCount;
+  }
+
+  public void setExternalLinksCount(@javax.annotation.Nullable Integer externalLinksCount) {
+    this.externalLinksCount = JsonNullable.<Integer>of(externalLinksCount);
   }
 
   public FileEntryBaseDto parentShared(@javax.annotation.Nullable Boolean parentShared) {
@@ -778,6 +813,7 @@ public class FileEntryBaseDto {
         Objects.equals(this.shared, fileEntryBaseDto.shared) &&
         Objects.equals(this.sharedForUser, fileEntryBaseDto.sharedForUser) &&
         Objects.equals(this.sharedExternal, fileEntryBaseDto.sharedExternal) &&
+        equalsNullable(this.externalLinksCount, fileEntryBaseDto.externalLinksCount) &&
         Objects.equals(this.parentShared, fileEntryBaseDto.parentShared) &&
         equalsNullable(this.shortWebUrl, fileEntryBaseDto.shortWebUrl) &&
         Objects.equals(this.created, fileEntryBaseDto.created) &&
@@ -802,7 +838,7 @@ public class FileEntryBaseDto {
 
   @Override
   public int hashCode() {
-    return Objects.hash(hashCodeNullable(title), access, sharedBy, ownedBy, shared, sharedForUser, sharedExternal, parentShared, hashCodeNullable(shortWebUrl), created, createdBy, updated, autoDelete, rootFolderType, parentRoomType, updatedBy, hashCodeNullable(providerItem), hashCodeNullable(providerKey), hashCodeNullable(providerId), hashCodeNullable(order), hashCodeNullable(isFavorite), fileEntryType, entryKind);
+    return Objects.hash(hashCodeNullable(title), access, sharedBy, ownedBy, shared, sharedForUser, sharedExternal, hashCodeNullable(externalLinksCount), parentShared, hashCodeNullable(shortWebUrl), created, createdBy, updated, autoDelete, rootFolderType, parentRoomType, updatedBy, hashCodeNullable(providerItem), hashCodeNullable(providerKey), hashCodeNullable(providerId), hashCodeNullable(order), hashCodeNullable(isFavorite), fileEntryType, entryKind);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -823,6 +859,7 @@ public class FileEntryBaseDto {
     sb.append("    shared: ").append(toIndentedString(shared)).append("\n");
     sb.append("    sharedForUser: ").append(toIndentedString(sharedForUser)).append("\n");
     sb.append("    sharedExternal: ").append(toIndentedString(sharedExternal)).append("\n");
+    sb.append("    externalLinksCount: ").append(toIndentedString(externalLinksCount)).append("\n");
     sb.append("    parentShared: ").append(toIndentedString(parentShared)).append("\n");
     sb.append("    shortWebUrl: ").append(toIndentedString(shortWebUrl)).append("\n");
     sb.append("    created: ").append(toIndentedString(created)).append("\n");
@@ -940,6 +977,16 @@ public class FileEntryBaseDto {
     if (getSharedExternal() != null) {
       try {
         joiner.add(String.format("%ssharedExternal%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getSharedExternal()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
+    // add `externalLinksCount` to the URL query string
+    if (getExternalLinksCount() != null) {
+      try {
+        joiner.add(String.format("%sexternalLinksCount%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getExternalLinksCount()), "UTF-8").replaceAll("\\+", "%20")));
       } catch (UnsupportedEncodingException e) {
         // Should never happen, UTF-8 is always supported
         throw new RuntimeException(e);

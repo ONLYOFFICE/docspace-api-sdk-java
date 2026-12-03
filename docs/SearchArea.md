@@ -27,5 +27,7 @@
 
 * `AI_HUB` (value: `"AiHub"`)
 
+* `PRIVATE_ROOMS` (value: `"PrivateRooms"`)
+
 
 

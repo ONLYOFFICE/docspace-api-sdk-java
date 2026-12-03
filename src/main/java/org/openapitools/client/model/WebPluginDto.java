@@ -28,10 +28,6 @@ import java.time.OffsetDateTime;
 import java.util.HashMap;
 import java.util.Map;
 import org.openapitools.client.model.EmployeeDto;
-import org.openapitools.jackson.nullable.JsonNullable;
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import org.openapitools.jackson.nullable.JsonNullable;
-import java.util.NoSuchElementException;
 
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonTypeName;
@@ -40,7 +36,7 @@ import java.net.URLEncoder;
 import java.util.StringJoiner;
 
 /**
- * One web plugin available to the portal: its manifest, where to load it from, and the state the portal keeps.
+ * One web plugin available to the caller: its manifest, where to load it from, and the state kept for it.
  */
 @JsonPropertyOrder({
   WebPluginDto.JSON_PROPERTY_NAME,
@@ -57,44 +53,46 @@ import java.util.StringJoiner;
   WebPluginDto.JSON_PROPERTY_CREATE_ON,
   WebPluginDto.JSON_PROPERTY_ENABLED,
   WebPluginDto.JSON_PROPERTY_SYSTEM,
+  WebPluginDto.JSON_PROPERTY_PERSONAL,
   WebPluginDto.JSON_PROPERTY_URL,
   WebPluginDto.JSON_PROPERTY_CSS_URL,
-  WebPluginDto.JSON_PROPERTY_SETTINGS,
+  WebPluginDto.JSON_PROPERTY_CSP_DOMAINS,
   WebPluginDto.JSON_PROPERTY_NAME_LOCALE,
   WebPluginDto.JSON_PROPERTY_DESCRIPTION_LOCALE,
-  WebPluginDto.JSON_PROPERTY_RUNTIME
+  WebPluginDto.JSON_PROPERTY_RUNTIME,
+  WebPluginDto.JSON_PROPERTY_SETTINGS
 })
 
 public class WebPluginDto {
   public static final String JSON_PROPERTY_NAME = "name";
-  @javax.annotation.Nullable  private String name;
+  @javax.annotation.Nonnull  private String name;
 
   public static final String JSON_PROPERTY_VERSION = "version";
-  @javax.annotation.Nullable  private String version;
+  @javax.annotation.Nonnull  private String version;
 
   public static final String JSON_PROPERTY_MIN_DOC_SPACE_VERSION = "minDocSpaceVersion";
-  @javax.annotation.Nullable  private JsonNullable<String> minDocSpaceVersion = JsonNullable.<String>undefined();
+  @javax.annotation.Nullable  private String minDocSpaceVersion;
 
   public static final String JSON_PROPERTY_DESCRIPTION = "description";
-  @javax.annotation.Nullable  private String description;
+  @javax.annotation.Nonnull  private String description;
 
   public static final String JSON_PROPERTY_LICENSE = "license";
-  @javax.annotation.Nullable  private String license;
+  @javax.annotation.Nonnull  private String license;
 
   public static final String JSON_PROPERTY_AUTHOR = "author";
-  @javax.annotation.Nullable  private String author;
+  @javax.annotation.Nonnull  private String author;
 
   public static final String JSON_PROPERTY_HOME_PAGE = "homePage";
-  @javax.annotation.Nullable  private String homePage;
+  @javax.annotation.Nonnull  private String homePage;
 
   public static final String JSON_PROPERTY_PLUGIN_NAME = "pluginName";
-  @javax.annotation.Nullable  private String pluginName;
+  @javax.annotation.Nonnull  private String pluginName;
 
   public static final String JSON_PROPERTY_SCOPES = "scopes";
-  @javax.annotation.Nullable  private String scopes;
+  @javax.annotation.Nonnull  private String scopes;
 
   public static final String JSON_PROPERTY_IMAGE = "image";
-  @javax.annotation.Nullable  private String image;
+  @javax.annotation.Nonnull  private String image;
 
   public static final String JSON_PROPERTY_CREATE_BY = "createBy";
   @javax.annotation.Nonnull  private EmployeeDto createBy;
@@ -108,14 +106,17 @@ public class WebPluginDto {
   public static final String JSON_PROPERTY_SYSTEM = "system";
   @javax.annotation.Nonnull  private Boolean system;
 
+  public static final String JSON_PROPERTY_PERSONAL = "personal";
+  @javax.annotation.Nonnull  private Boolean personal;
+
   public static final String JSON_PROPERTY_URL = "url";
-  @javax.annotation.Nullable  private String url;
+  @javax.annotation.Nonnull  private String url;
 
   public static final String JSON_PROPERTY_CSS_URL = "cssUrl";
-  @javax.annotation.Nullable  private String cssUrl;
+  @javax.annotation.Nonnull  private String cssUrl;
 
-  public static final String JSON_PROPERTY_SETTINGS = "settings";
-  @javax.annotation.Nullable  private String settings;
+  public static final String JSON_PROPERTY_CSP_DOMAINS = "cspDomains";
+  @javax.annotation.Nonnull  private String cspDomains;
 
   public static final String JSON_PROPERTY_NAME_LOCALE = "nameLocale";
   @javax.annotation.Nullable  private Map<String, String> nameLocale = new HashMap<>();
@@ -124,23 +125,26 @@ public class WebPluginDto {
   @javax.annotation.Nullable  private Map<String, String> descriptionLocale = new HashMap<>();
 
   public static final String JSON_PROPERTY_RUNTIME = "runtime";
-  @javax.annotation.Nullable  private JsonNullable<String> runtime = JsonNullable.<String>undefined();
+  @javax.annotation.Nullable  private String runtime;
+
+  public static final String JSON_PROPERTY_SETTINGS = "settings";
+  @javax.annotation.Nullable  private String settings;
 
   public WebPluginDto() {
   }
 
 
-  public WebPluginDto name(@javax.annotation.Nullable String name) {
+  public WebPluginDto name(@javax.annotation.Nonnull String name) {
     
     this.name = name;
     return this;
   }
 
   /**
-   * The plugin's manifest name, which is what every other operation of this group addresses it by and what  makes it unique within the portal - an installation-wide plugin wins the name over a portal one.
+   * The plugin's manifest name, which is what the other operations of this group address it by; the operations  on a member's plugin take the member's `createBy.id` with it. A name is unique among the installation-wide  and portal plugins and among the personal plugins of one member: an installation-wide plugin wins the name  over a portal one, and a portal plugin over a member's personal one.
    * @return name
    */
-  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
+  @javax.annotation.Nonnull  @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
   public String getName() {
@@ -148,23 +152,23 @@ public class WebPluginDto {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
+  @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setName(@javax.annotation.Nullable String name) {
+  public void setName(@javax.annotation.Nonnull String name) {
     this.name = name;
   }
 
-  public WebPluginDto version(@javax.annotation.Nullable String version) {
+  public WebPluginDto version(@javax.annotation.Nonnull String version) {
     
     this.version = version;
     return this;
   }
 
   /**
-   * The plugin's own version from its manifest. The portal does not compare it against anything; it is there  for a person to read.
+   * The plugin's own version from its manifest. It is part of the `hash` of `url`, and  `PUT api/2.0/settings/webplugins/{name}/refresh` compares it to find a plugin replaced in storage.
    * @return version
    */
-  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_VERSION, required = false)
+  @javax.annotation.Nonnull  @JsonProperty(value = JSON_PROPERTY_VERSION, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
   public String getVersion() {
@@ -172,15 +176,15 @@ public class WebPluginDto {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_VERSION, required = false)
+  @JsonProperty(value = JSON_PROPERTY_VERSION, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setVersion(@javax.annotation.Nullable String version) {
+  public void setVersion(@javax.annotation.Nonnull String version) {
     this.version = version;
   }
 
   public WebPluginDto minDocSpaceVersion(@javax.annotation.Nullable String minDocSpaceVersion) {
-    this.minDocSpaceVersion = JsonNullable.<String>of(minDocSpaceVersion);
     
+    this.minDocSpaceVersion = minDocSpaceVersion;
     return this;
   }
 
@@ -188,28 +192,21 @@ public class WebPluginDto {
    * The oldest portal version the plugin declares it works with. It is a claim from the manifest and is not  enforced, so a plugin can be loaded on an older portal and simply misbehave; compare it with the `version`  of `GET api/2.0/settings`.
    * @return minDocSpaceVersion
    */
-  @javax.annotation.Nullable  @JsonIgnore
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_MIN_DOC_SPACE_VERSION, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public String getMinDocSpaceVersion() {
-        return minDocSpaceVersion.orElse(null);
+    return minDocSpaceVersion;
   }
+
 
   @JsonProperty(value = JSON_PROPERTY_MIN_DOC_SPACE_VERSION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public JsonNullable<String> getMinDocSpaceVersion_JsonNullable() {
-    return minDocSpaceVersion;
-  }
-  
-  @JsonProperty(JSON_PROPERTY_MIN_DOC_SPACE_VERSION)
-  public void setMinDocSpaceVersion_JsonNullable(JsonNullable<String> minDocSpaceVersion) {
+  public void setMinDocSpaceVersion(@javax.annotation.Nullable String minDocSpaceVersion) {
     this.minDocSpaceVersion = minDocSpaceVersion;
   }
 
-  public void setMinDocSpaceVersion(@javax.annotation.Nullable String minDocSpaceVersion) {
-    this.minDocSpaceVersion = JsonNullable.<String>of(minDocSpaceVersion);
-  }
-
-  public WebPluginDto description(@javax.annotation.Nullable String description) {
+  public WebPluginDto description(@javax.annotation.Nonnull String description) {
     
     this.description = description;
     return this;
@@ -219,7 +216,7 @@ public class WebPluginDto {
    * The plugin's description from its manifest, in the language the manifest was written in. The translations  of it are in `descriptionLocale`.
    * @return description
    */
-  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = false)
+  @javax.annotation.Nonnull  @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
   public String getDescription() {
@@ -227,13 +224,13 @@ public class WebPluginDto {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = false)
+  @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setDescription(@javax.annotation.Nullable String description) {
+  public void setDescription(@javax.annotation.Nonnull String description) {
     this.description = description;
   }
 
-  public WebPluginDto license(@javax.annotation.Nullable String license) {
+  public WebPluginDto license(@javax.annotation.Nonnull String license) {
     
     this.license = license;
     return this;
@@ -243,7 +240,7 @@ public class WebPluginDto {
    * The licence the plugin is published under, as its manifest states it. Nothing checks it.
    * @return license
    */
-  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_LICENSE, required = false)
+  @javax.annotation.Nonnull  @JsonProperty(value = JSON_PROPERTY_LICENSE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
   public String getLicense() {
@@ -251,13 +248,13 @@ public class WebPluginDto {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_LICENSE, required = false)
+  @JsonProperty(value = JSON_PROPERTY_LICENSE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setLicense(@javax.annotation.Nullable String license) {
+  public void setLicense(@javax.annotation.Nonnull String license) {
     this.license = license;
   }
 
-  public WebPluginDto author(@javax.annotation.Nullable String author) {
+  public WebPluginDto author(@javax.annotation.Nonnull String author) {
     
     this.author = author;
     return this;
@@ -267,7 +264,7 @@ public class WebPluginDto {
    * Who wrote the plugin, as its manifest states it - not the portal member who uploaded it, who is  `createBy`.
    * @return author
    */
-  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_AUTHOR, required = false)
+  @javax.annotation.Nonnull  @JsonProperty(value = JSON_PROPERTY_AUTHOR, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
   public String getAuthor() {
@@ -275,23 +272,23 @@ public class WebPluginDto {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_AUTHOR, required = false)
+  @JsonProperty(value = JSON_PROPERTY_AUTHOR, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setAuthor(@javax.annotation.Nullable String author) {
+  public void setAuthor(@javax.annotation.Nonnull String author) {
     this.author = author;
   }
 
-  public WebPluginDto homePage(@javax.annotation.Nullable String homePage) {
+  public WebPluginDto homePage(@javax.annotation.Nonnull String homePage) {
     
     this.homePage = homePage;
     return this;
   }
 
   /**
-   * The plugin's own page, for a person to read more about it. It is empty when the manifest names none.
+   * The plugin's own page, for a person to read more about it. It is an http or https address, left out when the  manifest names none or an address of another kind.
    * @return homePage
    */
-  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_HOME_PAGE, required = false)
+  @javax.annotation.Nonnull  @JsonProperty(value = JSON_PROPERTY_HOME_PAGE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
   public String getHomePage() {
@@ -299,13 +296,13 @@ public class WebPluginDto {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_HOME_PAGE, required = false)
+  @JsonProperty(value = JSON_PROPERTY_HOME_PAGE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setHomePage(@javax.annotation.Nullable String homePage) {
+  public void setHomePage(@javax.annotation.Nonnull String homePage) {
     this.homePage = homePage;
   }
 
-  public WebPluginDto pluginName(@javax.annotation.Nullable String pluginName) {
+  public WebPluginDto pluginName(@javax.annotation.Nonnull String pluginName) {
     
     this.pluginName = pluginName;
     return this;
@@ -315,7 +312,7 @@ public class WebPluginDto {
    * The global the plugin registers itself under in the browser once its script has run, which is how a  client reaches it. It is distinct from `name`, the identifier the portal uses.
    * @return pluginName
    */
-  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_PLUGIN_NAME, required = false)
+  @javax.annotation.Nonnull  @JsonProperty(value = JSON_PROPERTY_PLUGIN_NAME, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
   public String getPluginName() {
@@ -323,13 +320,13 @@ public class WebPluginDto {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_PLUGIN_NAME, required = false)
+  @JsonProperty(value = JSON_PROPERTY_PLUGIN_NAME, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setPluginName(@javax.annotation.Nullable String pluginName) {
+  public void setPluginName(@javax.annotation.Nonnull String pluginName) {
     this.pluginName = pluginName;
   }
 
-  public WebPluginDto scopes(@javax.annotation.Nullable String scopes) {
+  public WebPluginDto scopes(@javax.annotation.Nonnull String scopes) {
     
     this.scopes = scopes;
     return this;
@@ -339,7 +336,7 @@ public class WebPluginDto {
    * Which parts of the interface the plugin hooks into, as one comma-separated string rather than a list.
    * @return scopes
    */
-  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_SCOPES, required = false)
+  @javax.annotation.Nonnull  @JsonProperty(value = JSON_PROPERTY_SCOPES, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
   public String getScopes() {
@@ -347,23 +344,23 @@ public class WebPluginDto {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_SCOPES, required = false)
+  @JsonProperty(value = JSON_PROPERTY_SCOPES, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setScopes(@javax.annotation.Nullable String scopes) {
+  public void setScopes(@javax.annotation.Nonnull String scopes) {
     this.scopes = scopes;
   }
 
-  public WebPluginDto image(@javax.annotation.Nullable String image) {
+  public WebPluginDto image(@javax.annotation.Nonnull String image) {
     
     this.image = image;
     return this;
   }
 
   /**
-   * The plugin's icon exactly as its manifest declares it, which is normally a file name inside the plugin's  own package rather than an absolute address - resolve it against the directory `url` points into.
+   * The plugin's icon, as a path inside the `assets` folder of the package. Resolve it against `assets/` in the  directory `url` points into. It is left out when the manifest names none or anything but a plain path inside  the package.
    * @return image
    */
-  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_IMAGE, required = false)
+  @javax.annotation.Nonnull  @JsonProperty(value = JSON_PROPERTY_IMAGE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
   public String getImage() {
@@ -371,9 +368,9 @@ public class WebPluginDto {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_IMAGE, required = false)
+  @JsonProperty(value = JSON_PROPERTY_IMAGE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setImage(@javax.annotation.Nullable String image) {
+  public void setImage(@javax.annotation.Nonnull String image) {
     this.image = image;
   }
 
@@ -384,7 +381,7 @@ public class WebPluginDto {
   }
 
   /**
-   * The portal member who uploaded the plugin. For a plugin that ships with the installation it is an empty  profile, since no member put it there.
+   * The portal member who uploaded the plugin, and for a personal plugin the member who owns it. For a plugin that  ships with the installation it is an empty profile, since no member put it there.
    * @return createBy
    */
   @javax.annotation.Nonnull  @JsonProperty(value = JSON_PROPERTY_CREATE_BY, required = true)
@@ -432,7 +429,7 @@ public class WebPluginDto {
   }
 
   /**
-   * Whether the portal loads the plugin. It is the state this portal stored, so an installation-wide plugin  can be on for one portal and off for another.
+   * Whether the plugin is switched on. It is the state this portal stored, so an installation-wide plugin can be on  for one portal and off for another; for a personal plugin it is the state stored for its owner, by the owner or  by an administrator.
    * @return enabled
    */
   @javax.annotation.Nonnull  @JsonProperty(value = JSON_PROPERTY_ENABLED, required = true)
@@ -456,7 +453,7 @@ public class WebPluginDto {
   }
 
   /**
-   * Whether the plugin ships with the installation rather than having been uploaded here. A system plugin  cannot be deleted through `DELETE api/2.0/settings/webplugins/{name}`, only switched off.
+   * Whether the plugin is installation-wide and serves every portal of the installation, whether it ships with  the installation or a self-hosted installation uploaded it with `system`.
    * @return system
    */
   @javax.annotation.Nonnull  @JsonProperty(value = JSON_PROPERTY_SYSTEM, required = true)
@@ -473,17 +470,41 @@ public class WebPluginDto {
     this.system = system;
   }
 
-  public WebPluginDto url(@javax.annotation.Nullable String url) {
+  public WebPluginDto personal(@javax.annotation.Nonnull Boolean personal) {
+    
+    this.personal = personal;
+    return this;
+  }
+
+  /**
+   * Whether the plugin is a member's personal plugin rather than a portal or installation-wide one. Its owner  addresses it with `personal=true`.
+   * @return personal
+   */
+  @javax.annotation.Nonnull  @JsonProperty(value = JSON_PROPERTY_PERSONAL, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public Boolean getPersonal() {
+    return personal;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_PERSONAL, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setPersonal(@javax.annotation.Nonnull Boolean personal) {
+    this.personal = personal;
+  }
+
+  public WebPluginDto url(@javax.annotation.Nonnull String url) {
     
     this.url = url;
     return this;
   }
 
   /**
-   * The address of the plugin's script, which a client loads to run it. It ends in a `hash` query taken from  `version`, so the address changes whenever the plugin is updated and an old one may be cached.
+   * The address of the plugin's script, which a client loads to run it. It ends in a `hash` query built from the  upload time and `version`, so it changes with every upload and every new version, and a browser never runs a  copy cached from an earlier one; a plugin whose manifest carries no upload time takes it from `version` alone,  and one with neither has no `hash`.  The files of a personal plugin are served to its owner only.
    * @return url
    */
-  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_URL, required = false)
+  @javax.annotation.Nonnull  @JsonProperty(value = JSON_PROPERTY_URL, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
   public String getUrl() {
@@ -491,13 +512,13 @@ public class WebPluginDto {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_URL, required = false)
+  @JsonProperty(value = JSON_PROPERTY_URL, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setUrl(@javax.annotation.Nullable String url) {
+  public void setUrl(@javax.annotation.Nonnull String url) {
     this.url = url;
   }
 
-  public WebPluginDto cssUrl(@javax.annotation.Nullable String cssUrl) {
+  public WebPluginDto cssUrl(@javax.annotation.Nonnull String cssUrl) {
     
     this.cssUrl = cssUrl;
     return this;
@@ -507,7 +528,7 @@ public class WebPluginDto {
    * The absolute address of the plugin's stylesheet, empty for a plugin that ships none.
    * @return cssUrl
    */
-  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_CSS_URL, required = false)
+  @javax.annotation.Nonnull  @JsonProperty(value = JSON_PROPERTY_CSS_URL, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
   public String getCssUrl() {
@@ -515,34 +536,34 @@ public class WebPluginDto {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_CSS_URL, required = false)
+  @JsonProperty(value = JSON_PROPERTY_CSS_URL, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setCssUrl(@javax.annotation.Nullable String cssUrl) {
+  public void setCssUrl(@javax.annotation.Nonnull String cssUrl) {
     this.cssUrl = cssUrl;
   }
 
-  public WebPluginDto settings(@javax.annotation.Nullable String settings) {
+  public WebPluginDto cspDomains(@javax.annotation.Nonnull String cspDomains) {
     
-    this.settings = settings;
+    this.cspDomains = cspDomains;
     return this;
   }
 
   /**
-   * The settings string the portal keeps for the plugin, stored and returned verbatim - only the plugin knows  its shape. It is empty until `PUT api/2.0/settings/webplugins/{name}` saves one.
-   * @return settings
+   * The domains the plugin's manifest declares for the Content Security Policy, comma-separated as the manifest  lists them, and an empty string for a plugin that declares none.
+   * @return cspDomains
    */
-  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_SETTINGS, required = false)
+  @javax.annotation.Nonnull  @JsonProperty(value = JSON_PROPERTY_CSP_DOMAINS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
-  public String getSettings() {
-    return settings;
+  public String getCspDomains() {
+    return cspDomains;
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_SETTINGS, required = false)
+  @JsonProperty(value = JSON_PROPERTY_CSP_DOMAINS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setSettings(@javax.annotation.Nullable String settings) {
-    this.settings = settings;
+  public void setCspDomains(@javax.annotation.Nonnull String cspDomains) {
+    this.cspDomains = cspDomains;
   }
 
   public WebPluginDto nameLocale(@javax.annotation.Nullable Map<String, String> nameLocale) {
@@ -564,7 +585,7 @@ public class WebPluginDto {
    * @return nameLocale
    */
   @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_NAME_LOCALE, required = false)
-  @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public Map<String, String> getNameLocale() {
     return nameLocale;
@@ -572,7 +593,7 @@ public class WebPluginDto {
 
 
   @JsonProperty(value = JSON_PROPERTY_NAME_LOCALE, required = false)
-  @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setNameLocale(@javax.annotation.Nullable Map<String, String> nameLocale) {
     this.nameLocale = nameLocale;
   }
@@ -596,7 +617,7 @@ public class WebPluginDto {
    * @return descriptionLocale
    */
   @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_DESCRIPTION_LOCALE, required = false)
-  @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public Map<String, String> getDescriptionLocale() {
     return descriptionLocale;
@@ -604,14 +625,14 @@ public class WebPluginDto {
 
 
   @JsonProperty(value = JSON_PROPERTY_DESCRIPTION_LOCALE, required = false)
-  @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setDescriptionLocale(@javax.annotation.Nullable Map<String, String> descriptionLocale) {
     this.descriptionLocale = descriptionLocale;
   }
 
   public WebPluginDto runtime(@javax.annotation.Nullable String runtime) {
-    this.runtime = JsonNullable.<String>of(runtime);
     
+    this.runtime = runtime;
     return this;
   }
 
@@ -619,25 +640,42 @@ public class WebPluginDto {
    * How the script at `url` is to be loaded - as an ES module or as a classic script. It is empty for a  plugin whose manifest does not say, which a client treats as a classic script.
    * @return runtime
    */
-  @javax.annotation.Nullable  @JsonIgnore
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_RUNTIME, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public String getRuntime() {
-        return runtime.orElse(null);
+    return runtime;
   }
+
 
   @JsonProperty(value = JSON_PROPERTY_RUNTIME, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public JsonNullable<String> getRuntime_JsonNullable() {
-    return runtime;
-  }
-  
-  @JsonProperty(JSON_PROPERTY_RUNTIME)
-  public void setRuntime_JsonNullable(JsonNullable<String> runtime) {
+  public void setRuntime(@javax.annotation.Nullable String runtime) {
     this.runtime = runtime;
   }
 
-  public void setRuntime(@javax.annotation.Nullable String runtime) {
-    this.runtime = JsonNullable.<String>of(runtime);
+  public WebPluginDto settings(@javax.annotation.Nullable String settings) {
+    
+    this.settings = settings;
+    return this;
+  }
+
+  /**
+   * The settings string saved for the plugin, by the portal or, for a personal plugin, by its owner. Only the  plugin knows its shape. It is empty until `PUT api/2.0/settings/webplugins/{name}` saves one, and the settings  of a personal plugin are returned to its owner only.
+   * @return settings
+   */
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_SETTINGS, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public String getSettings() {
+    return settings;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SETTINGS, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setSettings(@javax.annotation.Nullable String settings) {
+    this.settings = settings;
   }
 
   @Override
@@ -651,7 +689,7 @@ public class WebPluginDto {
     WebPluginDto webPluginDto = (WebPluginDto) o;
     return Objects.equals(this.name, webPluginDto.name) &&
         Objects.equals(this.version, webPluginDto.version) &&
-        equalsNullable(this.minDocSpaceVersion, webPluginDto.minDocSpaceVersion) &&
+        Objects.equals(this.minDocSpaceVersion, webPluginDto.minDocSpaceVersion) &&
         Objects.equals(this.description, webPluginDto.description) &&
         Objects.equals(this.license, webPluginDto.license) &&
         Objects.equals(this.author, webPluginDto.author) &&
@@ -663,28 +701,19 @@ public class WebPluginDto {
         Objects.equals(this.createOn, webPluginDto.createOn) &&
         Objects.equals(this.enabled, webPluginDto.enabled) &&
         Objects.equals(this.system, webPluginDto.system) &&
+        Objects.equals(this.personal, webPluginDto.personal) &&
         Objects.equals(this.url, webPluginDto.url) &&
         Objects.equals(this.cssUrl, webPluginDto.cssUrl) &&
-        Objects.equals(this.settings, webPluginDto.settings) &&
+        Objects.equals(this.cspDomains, webPluginDto.cspDomains) &&
         Objects.equals(this.nameLocale, webPluginDto.nameLocale) &&
         Objects.equals(this.descriptionLocale, webPluginDto.descriptionLocale) &&
-        equalsNullable(this.runtime, webPluginDto.runtime);
-  }
-
-  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
-    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
+        Objects.equals(this.runtime, webPluginDto.runtime) &&
+        Objects.equals(this.settings, webPluginDto.settings);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, version, hashCodeNullable(minDocSpaceVersion), description, license, author, homePage, pluginName, scopes, image, createBy, createOn, enabled, system, url, cssUrl, settings, nameLocale, descriptionLocale, hashCodeNullable(runtime));
-  }
-
-  private static <T> int hashCodeNullable(JsonNullable<T> a) {
-    if (a == null) {
-      return 1;
-    }
-    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
+    return Objects.hash(name, version, minDocSpaceVersion, description, license, author, homePage, pluginName, scopes, image, createBy, createOn, enabled, system, personal, url, cssUrl, cspDomains, nameLocale, descriptionLocale, runtime, settings);
   }
 
   @Override
@@ -705,12 +734,14 @@ public class WebPluginDto {
     sb.append("    createOn: ").append(toIndentedString(createOn)).append("\n");
     sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
     sb.append("    system: ").append(toIndentedString(system)).append("\n");
+    sb.append("    personal: ").append(toIndentedString(personal)).append("\n");
     sb.append("    url: ").append(toIndentedString(url)).append("\n");
     sb.append("    cssUrl: ").append(toIndentedString(cssUrl)).append("\n");
-    sb.append("    settings: ").append(toIndentedString(settings)).append("\n");
+    sb.append("    cspDomains: ").append(toIndentedString(cspDomains)).append("\n");
     sb.append("    nameLocale: ").append(toIndentedString(nameLocale)).append("\n");
     sb.append("    descriptionLocale: ").append(toIndentedString(descriptionLocale)).append("\n");
     sb.append("    runtime: ").append(toIndentedString(runtime)).append("\n");
+    sb.append("    settings: ").append(toIndentedString(settings)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -893,6 +924,16 @@ public class WebPluginDto {
       }
     }
 
+    // add `personal` to the URL query string
+    if (getPersonal() != null) {
+      try {
+        joiner.add(String.format("%spersonal%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getPersonal()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
     // add `url` to the URL query string
     if (getUrl() != null) {
       try {
@@ -913,10 +954,10 @@ public class WebPluginDto {
       }
     }
 
-    // add `settings` to the URL query string
-    if (getSettings() != null) {
+    // add `cspDomains` to the URL query string
+    if (getCspDomains() != null) {
       try {
-        joiner.add(String.format("%ssettings%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getSettings()), "UTF-8").replaceAll("\\+", "%20")));
+        joiner.add(String.format("%scspDomains%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getCspDomains()), "UTF-8").replaceAll("\\+", "%20")));
       } catch (UnsupportedEncodingException e) {
         // Should never happen, UTF-8 is always supported
         throw new RuntimeException(e);
@@ -955,6 +996,16 @@ public class WebPluginDto {
     if (getRuntime() != null) {
       try {
         joiner.add(String.format("%sruntime%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getRuntime()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
+    // add `settings` to the URL query string
+    if (getSettings() != null) {
+      try {
+        joiner.add(String.format("%ssettings%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getSettings()), "UTF-8").replaceAll("\\+", "%20")));
       } catch (UnsupportedEncodingException e) {
         // Should never happen, UTF-8 is always supported
         throw new RuntimeException(e);

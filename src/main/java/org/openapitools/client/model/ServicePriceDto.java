@@ -51,7 +51,6 @@ import java.util.StringJoiner;
   ServicePriceDto.JSON_PROPERTY_COST_PRICE,
   ServicePriceDto.JSON_PROPERTY_EXTRA_CHARGE,
   ServicePriceDto.JSON_PROPERTY_SERVICE_PRICE,
-  ServicePriceDto.JSON_PROPERTY_QUOTA,
   ServicePriceDto.JSON_PROPERTY_TIME_BOUND,
   ServicePriceDto.JSON_PROPERTY_STATUS,
   ServicePriceDto.JSON_PROPERTY_CREATED,
@@ -80,9 +79,6 @@ public class ServicePriceDto {
 
   public static final String JSON_PROPERTY_SERVICE_PRICE = "servicePrice";
   @javax.annotation.Nullable  private Double servicePrice;
-
-  public static final String JSON_PROPERTY_QUOTA = "quota";
-  @javax.annotation.Nullable  private JsonNullable<Double> quota = JsonNullable.<Double>undefined();
 
   public static final String JSON_PROPERTY_TIME_BOUND = "timeBound";
   @javax.annotation.Nullable  private TimeBoundDto timeBound;
@@ -271,37 +267,6 @@ public class ServicePriceDto {
     this.servicePrice = servicePrice;
   }
 
-  public ServicePriceDto quota(@javax.annotation.Nullable Double quota) {
-    this.quota = JsonNullable.<Double>of(quota);
-    
-    return this;
-  }
-
-  /**
-   * The quota the price is set for.
-   * @return quota
-   */
-  @javax.annotation.Nullable  @JsonIgnore
-
-  public Double getQuota() {
-        return quota.orElse(null);
-  }
-
-  @JsonProperty(value = JSON_PROPERTY_QUOTA, required = false)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public JsonNullable<Double> getQuota_JsonNullable() {
-    return quota;
-  }
-  
-  @JsonProperty(JSON_PROPERTY_QUOTA)
-  public void setQuota_JsonNullable(JsonNullable<Double> quota) {
-    this.quota = quota;
-  }
-
-  public void setQuota(@javax.annotation.Nullable Double quota) {
-    this.quota = JsonNullable.<Double>of(quota);
-  }
-
   public ServicePriceDto timeBound(@javax.annotation.Nullable TimeBoundDto timeBound) {
     
     this.timeBound = timeBound;
@@ -445,7 +410,6 @@ public class ServicePriceDto {
         Objects.equals(this.costPrice, servicePriceDto.costPrice) &&
         Objects.equals(this.extraCharge, servicePriceDto.extraCharge) &&
         Objects.equals(this.servicePrice, servicePriceDto.servicePrice) &&
-        equalsNullable(this.quota, servicePriceDto.quota) &&
         Objects.equals(this.timeBound, servicePriceDto.timeBound) &&
         Objects.equals(this.status, servicePriceDto.status) &&
         Objects.equals(this.created, servicePriceDto.created) &&
@@ -459,7 +423,7 @@ public class ServicePriceDto {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, accountNumber, serviceId, timeUnit, costPrice, extraCharge, servicePrice, hashCodeNullable(quota), timeBound, status, created, hashCodeNullable(discountCategoryId), discountCategory);
+    return Objects.hash(id, accountNumber, serviceId, timeUnit, costPrice, extraCharge, servicePrice, timeBound, status, created, hashCodeNullable(discountCategoryId), discountCategory);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -480,7 +444,6 @@ public class ServicePriceDto {
     sb.append("    costPrice: ").append(toIndentedString(costPrice)).append("\n");
     sb.append("    extraCharge: ").append(toIndentedString(extraCharge)).append("\n");
     sb.append("    servicePrice: ").append(toIndentedString(servicePrice)).append("\n");
-    sb.append("    quota: ").append(toIndentedString(quota)).append("\n");
     sb.append("    timeBound: ").append(toIndentedString(timeBound)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    created: ").append(toIndentedString(created)).append("\n");
@@ -597,16 +560,6 @@ public class ServicePriceDto {
     if (getServicePrice() != null) {
       try {
         joiner.add(String.format("%sservicePrice%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getServicePrice()), "UTF-8").replaceAll("\\+", "%20")));
-      } catch (UnsupportedEncodingException e) {
-        // Should never happen, UTF-8 is always supported
-        throw new RuntimeException(e);
-      }
-    }
-
-    // add `quota` to the URL query string
-    if (getQuota() != null) {
-      try {
-        joiner.add(String.format("%squota%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getQuota()), "UTF-8").replaceAll("\\+", "%20")));
       } catch (UnsupportedEncodingException e) {
         // Should never happen, UTF-8 is always supported
         throw new RuntimeException(e);

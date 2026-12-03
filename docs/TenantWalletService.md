@@ -5,6 +5,8 @@
 ## Enum
 
 
+* `AdminYear` (value: `-19`)
+
 * `AISearch` (value: `-18`)
 
 * `DocsCloudDevPack` (value: `-16`)

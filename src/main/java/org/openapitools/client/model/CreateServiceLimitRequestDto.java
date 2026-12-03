@@ -51,7 +51,7 @@ import java.util.StringJoiner;
 
 public class CreateServiceLimitRequestDto {
   public static final String JSON_PROPERTY_SCOPE = "scope";
-  @javax.annotation.Nullable  private ServiceLimitScope scope;
+  @javax.annotation.Nonnull  private ServiceLimitScope scope;
 
   public static final String JSON_PROPERTY_USER_ID = "userId";
   @javax.annotation.Nullable  private JsonNullable<UUID> userId = JsonNullable.<UUID>undefined();
@@ -69,7 +69,7 @@ public class CreateServiceLimitRequestDto {
   }
 
 
-  public CreateServiceLimitRequestDto scope(@javax.annotation.Nullable ServiceLimitScope scope) {
+  public CreateServiceLimitRequestDto scope(@javax.annotation.Nonnull ServiceLimitScope scope) {
     
     this.scope = scope;
     return this;
@@ -79,17 +79,17 @@ public class CreateServiceLimitRequestDto {
    * Whom the limit applies to.
    * @return scope
    */
-  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_SCOPE, required = false)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  @javax.annotation.Nonnull  @JsonProperty(value = JSON_PROPERTY_SCOPE, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
   public ServiceLimitScope getScope() {
     return scope;
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_SCOPE, required = false)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setScope(@javax.annotation.Nullable ServiceLimitScope scope) {
+  @JsonProperty(value = JSON_PROPERTY_SCOPE, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setScope(@javax.annotation.Nonnull ServiceLimitScope scope) {
     this.scope = scope;
   }
 

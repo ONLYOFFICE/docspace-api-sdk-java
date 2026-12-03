@@ -700,7 +700,7 @@ public class AccountEntryDto {
   }
 
   /**
-   * The list of user contacts.
+   * The list of user contacts. Not returned to a User or a Guest for another account, as they have no access to  the contacts of the portal.
    * @return contacts
    */
   @javax.annotation.Nullable  @JsonIgnore
@@ -846,7 +846,7 @@ public class AccountEntryDto {
   }
 
   /**
-   * The list of user groups.
+   * The list of user groups. Not returned to a User or a Guest for another account.
    * @return groups
    */
   @javax.annotation.Nullable  @JsonIgnore
@@ -877,7 +877,7 @@ public class AccountEntryDto {
   }
 
   /**
-   * The user location.
+   * The user location. Not returned to a User or a Guest for another account.
    * @return location
    */
   @javax.annotation.Nullable  @JsonIgnore
@@ -908,7 +908,7 @@ public class AccountEntryDto {
   }
 
   /**
-   * The user notes.
+   * The user notes. Not returned to a User or a Guest for another account.
    * @return notes
    */
   @javax.annotation.Nullable  @JsonIgnore
@@ -1157,7 +1157,7 @@ public class AccountEntryDto {
   }
 
   /**
-   * The user mobile phone number.
+   * The user mobile phone number. Not returned to a User or a Guest for another account.
    * @return mobilePhone
    */
   @javax.annotation.Nullable  @JsonIgnore
@@ -1188,7 +1188,7 @@ public class AccountEntryDto {
   }
 
   /**
-   * The mobile phone activation status.
+   * The mobile phone activation status. For another account a User or a Guest always gets the default value,  as the phone itself is not returned to them.
    * @return mobilePhoneActivationStatus
    */
   @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_MOBILE_PHONE_ACTIVATION_STATUS, required = false)

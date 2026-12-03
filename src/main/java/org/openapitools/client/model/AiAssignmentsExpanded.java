@@ -26,7 +26,7 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.HashMap;
 import java.util.Map;
-import org.openapitools.client.model.AiProfile;
+import org.openapitools.client.model.AiDocspaceProfile;
 
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonTypeName;
@@ -45,7 +45,7 @@ import java.util.StringJoiner;
 
 public class AiAssignmentsExpanded {
   public static final String JSON_PROPERTY_ASSIGNMENTS = "assignments";
-  @javax.annotation.Nonnull  private Map<String, AiProfile> assignments = new HashMap<>();
+  @javax.annotation.Nonnull  private Map<String, AiDocspaceProfile> assignments = new HashMap<>();
 
   public static final String JSON_PROPERTY_PROFILES_TOTAL = "profilesTotal";
   @javax.annotation.Nonnull  private Integer profilesTotal;
@@ -57,13 +57,13 @@ public class AiAssignmentsExpanded {
   }
 
 
-  public AiAssignmentsExpanded assignments(@javax.annotation.Nonnull Map<String, AiProfile> assignments) {
+  public AiAssignmentsExpanded assignments(@javax.annotation.Nonnull Map<String, AiDocspaceProfile> assignments) {
     
     this.assignments = assignments;
     return this;
   }
 
-  public AiAssignmentsExpanded putAssignmentsItem(String key, AiProfile assignmentsItem) {
+  public AiAssignmentsExpanded putAssignmentsItem(String key, AiDocspaceProfile assignmentsItem) {
     this.assignments.put(key, assignmentsItem);
     return this;
   }
@@ -75,14 +75,14 @@ public class AiAssignmentsExpanded {
   @javax.annotation.Nonnull  @JsonProperty(value = JSON_PROPERTY_ASSIGNMENTS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
-  public Map<String, AiProfile> getAssignments() {
+  public Map<String, AiDocspaceProfile> getAssignments() {
     return assignments;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_ASSIGNMENTS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setAssignments(@javax.annotation.Nonnull Map<String, AiProfile> assignments) {
+  public void setAssignments(@javax.annotation.Nonnull Map<String, AiDocspaceProfile> assignments) {
     this.assignments = assignments;
   }
 

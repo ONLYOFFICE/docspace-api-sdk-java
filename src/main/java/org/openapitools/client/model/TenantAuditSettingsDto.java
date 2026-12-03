@@ -33,7 +33,7 @@ import java.net.URLEncoder;
 import java.util.StringJoiner;
 
 /**
- * How long the portal keeps its login history and its audit trail.
+ * The lifetimes of the portal's two security logs: how long login events are kept, and how far back the recent audit  events and the audit trail report reach.
  */
 @JsonPropertyOrder({
   TenantAuditSettingsDto.JSON_PROPERTY_LOGIN_HISTORY_LIFE_TIME,
@@ -86,7 +86,7 @@ public class TenantAuditSettingsDto {
   }
 
   /**
-   * How many days audit trail events are kept, from 1 to 180; 180 when the portal never changed it.
+   * How many days back the recent audit events and the audit trail report reach, from 1 to 180; 180 when the portal  never changed it.
    * @return auditTrailLifeTime
    */
   @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_AUDIT_TRAIL_LIFE_TIME, required = false)

@@ -25,6 +25,7 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import org.openapitools.client.model.ApiDateTime;
+import org.openapitools.client.model.DepositInitiator;
 import org.openapitools.client.model.OperationStatus;
 import org.openapitools.jackson.nullable.JsonNullable;
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -46,6 +47,7 @@ import java.util.StringJoiner;
   DepositDto.JSON_PROPERTY_AMOUNT,
   DepositDto.JSON_PROPERTY_CURRENCY,
   DepositDto.JSON_PROPERTY_STATUS,
+  DepositDto.JSON_PROPERTY_INITIATOR,
   DepositDto.JSON_PROPERTY_HAS_INVOICE
 })
 
@@ -64,6 +66,9 @@ public class DepositDto {
 
   public static final String JSON_PROPERTY_STATUS = "status";
   @javax.annotation.Nullable  private OperationStatus status;
+
+  public static final String JSON_PROPERTY_INITIATOR = "initiator";
+  @javax.annotation.Nullable  private DepositInitiator initiator;
 
   public static final String JSON_PROPERTY_HAS_INVOICE = "hasInvoice";
   @javax.annotation.Nullable  private Boolean hasInvoice;
@@ -199,6 +204,30 @@ public class DepositDto {
     this.status = status;
   }
 
+  public DepositDto initiator(@javax.annotation.Nullable DepositInitiator initiator) {
+    
+    this.initiator = initiator;
+    return this;
+  }
+
+  /**
+   * Who started the top-up: a portal user, or the portal itself, by the automatic top-up or to renew a  subscription. It is `null` if the accounting service did not report the initiator or sent a kind the portal  does not know.
+   * @return initiator
+   */
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_INITIATOR, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public DepositInitiator getInitiator() {
+    return initiator;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_INITIATOR, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setInitiator(@javax.annotation.Nullable DepositInitiator initiator) {
+    this.initiator = initiator;
+  }
+
   public DepositDto hasInvoice(@javax.annotation.Nullable Boolean hasInvoice) {
     
     this.hasInvoice = hasInvoice;
@@ -237,6 +266,7 @@ public class DepositDto {
         Objects.equals(this.amount, depositDto.amount) &&
         equalsNullable(this.currency, depositDto.currency) &&
         Objects.equals(this.status, depositDto.status) &&
+        Objects.equals(this.initiator, depositDto.initiator) &&
         Objects.equals(this.hasInvoice, depositDto.hasInvoice);
   }
 
@@ -246,7 +276,7 @@ public class DepositDto {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, date, amount, hashCodeNullable(currency), status, hasInvoice);
+    return Objects.hash(id, date, amount, hashCodeNullable(currency), status, initiator, hasInvoice);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -265,6 +295,7 @@ public class DepositDto {
     sb.append("    amount: ").append(toIndentedString(amount)).append("\n");
     sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append("    initiator: ").append(toIndentedString(initiator)).append("\n");
     sb.append("    hasInvoice: ").append(toIndentedString(hasInvoice)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -352,6 +383,16 @@ public class DepositDto {
     if (getStatus() != null) {
       try {
         joiner.add(String.format("%sstatus%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getStatus()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
+    // add `initiator` to the URL query string
+    if (getInitiator() != null) {
+      try {
+        joiner.add(String.format("%sinitiator%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getInitiator()), "UTF-8").replaceAll("\\+", "%20")));
       } catch (UnsupportedEncodingException e) {
         // Should never happen, UTF-8 is always supported
         throw new RuntimeException(e);

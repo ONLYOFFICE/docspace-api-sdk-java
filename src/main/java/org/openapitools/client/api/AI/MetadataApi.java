@@ -29,6 +29,8 @@ import org.openapitools.client.model.AiMetaFill200Response;
 import org.openapitools.client.model.AiMetaFillRequest;
 import org.openapitools.client.model.AiMetaGenerate200Response;
 import org.openapitools.client.model.AiMetaGenerate402Response;
+import org.openapitools.client.model.AiMetaGenerate422Response;
+import org.openapitools.client.model.AiMetaGenerate502Response;
 import org.openapitools.client.model.AiMetaGenerateRequest;
 
 
@@ -104,7 +106,7 @@ public class MetadataApi extends BaseApi {
     
     
     final String[] localVarAccepts = {
-      "application/json"
+      "application/json", "text/plain"
     };
     final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
 
@@ -187,7 +189,7 @@ public class MetadataApi extends BaseApi {
     
     
     final String[] localVarAccepts = {
-      "application/json"
+      "application/json", "text/plain"
     };
     final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
 
@@ -229,7 +231,7 @@ public class MetadataApi extends BaseApi {
     localVarHeaderParams.putAll(additionalHeaders);
 
     final String[] localVarAccepts = {
-      "application/json"
+      "application/json", "text/plain"
     };
     final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
 

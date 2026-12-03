@@ -29,6 +29,10 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import org.openapitools.client.model.ClientInfoResponse;
+import org.openapitools.jackson.nullable.JsonNullable;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import org.openapitools.jackson.nullable.JsonNullable;
+import java.util.NoSuchElementException;
 
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonTypeName;
@@ -54,10 +58,10 @@ public class PageableClientInfoResponse {
   @javax.annotation.Nullable  private Integer limit;
 
   public static final String JSON_PROPERTY_LAST_CLIENT_ID = "last_client_id";
-  @javax.annotation.Nullable  private String lastClientId;
+  @javax.annotation.Nullable  private JsonNullable<String> lastClientId = JsonNullable.<String>undefined();
 
   public static final String JSON_PROPERTY_LAST_CREATED_ON = "last_created_on";
-  @javax.annotation.Nullable  private OffsetDateTime lastCreatedOn;
+  @javax.annotation.Nullable  private JsonNullable<OffsetDateTime> lastCreatedOn = JsonNullable.<OffsetDateTime>undefined();
 
   public PageableClientInfoResponse() {
   }
@@ -120,8 +124,8 @@ public class PageableClientInfoResponse {
   }
 
   public PageableClientInfoResponse lastClientId(@javax.annotation.Nullable String lastClientId) {
+    this.lastClientId = JsonNullable.<String>of(lastClientId);
     
-    this.lastClientId = lastClientId;
     return this;
   }
 
@@ -129,23 +133,30 @@ public class PageableClientInfoResponse {
    * The cursor to send back as last_client_id to ask for the next page, together with last_created_on. It is null when the page is empty.
    * @return lastClientId
    */
-  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_LAST_CLIENT_ID, required = false)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  @javax.annotation.Nullable  @JsonIgnore
 
   public String getLastClientId() {
-    return lastClientId;
+        return lastClientId.orElse(null);
   }
-
 
   @JsonProperty(value = JSON_PROPERTY_LAST_CLIENT_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setLastClientId(@javax.annotation.Nullable String lastClientId) {
+  public JsonNullable<String> getLastClientId_JsonNullable() {
+    return lastClientId;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_LAST_CLIENT_ID)
+  public void setLastClientId_JsonNullable(JsonNullable<String> lastClientId) {
     this.lastClientId = lastClientId;
   }
 
+  public void setLastClientId(@javax.annotation.Nullable String lastClientId) {
+    this.lastClientId = JsonNullable.<String>of(lastClientId);
+  }
+
   public PageableClientInfoResponse lastCreatedOn(@javax.annotation.Nullable OffsetDateTime lastCreatedOn) {
+    this.lastCreatedOn = JsonNullable.<OffsetDateTime>of(lastCreatedOn);
     
-    this.lastCreatedOn = lastCreatedOn;
     return this;
   }
 
@@ -153,18 +164,25 @@ public class PageableClientInfoResponse {
    * The cursor to send back as last_created_on to ask for the next page, together with last_client_id. It is null when the page is empty.
    * @return lastCreatedOn
    */
-  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_LAST_CREATED_ON, required = false)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  @javax.annotation.Nullable  @JsonIgnore
 
   public OffsetDateTime getLastCreatedOn() {
-    return lastCreatedOn;
+        return lastCreatedOn.orElse(null);
   }
-
 
   @JsonProperty(value = JSON_PROPERTY_LAST_CREATED_ON, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setLastCreatedOn(@javax.annotation.Nullable OffsetDateTime lastCreatedOn) {
+  public JsonNullable<OffsetDateTime> getLastCreatedOn_JsonNullable() {
+    return lastCreatedOn;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_LAST_CREATED_ON)
+  public void setLastCreatedOn_JsonNullable(JsonNullable<OffsetDateTime> lastCreatedOn) {
     this.lastCreatedOn = lastCreatedOn;
+  }
+
+  public void setLastCreatedOn(@javax.annotation.Nullable OffsetDateTime lastCreatedOn) {
+    this.lastCreatedOn = JsonNullable.<OffsetDateTime>of(lastCreatedOn);
   }
 
   @Override
@@ -178,13 +196,24 @@ public class PageableClientInfoResponse {
     PageableClientInfoResponse pageableClientInfoResponse = (PageableClientInfoResponse) o;
     return Objects.equals(this.data, pageableClientInfoResponse.data) &&
         Objects.equals(this.limit, pageableClientInfoResponse.limit) &&
-        Objects.equals(this.lastClientId, pageableClientInfoResponse.lastClientId) &&
-        Objects.equals(this.lastCreatedOn, pageableClientInfoResponse.lastCreatedOn);
+        equalsNullable(this.lastClientId, pageableClientInfoResponse.lastClientId) &&
+        equalsNullable(this.lastCreatedOn, pageableClientInfoResponse.lastCreatedOn);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(data, limit, lastClientId, lastCreatedOn);
+    return Objects.hash(data, limit, hashCodeNullable(lastClientId), hashCodeNullable(lastCreatedOn));
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override

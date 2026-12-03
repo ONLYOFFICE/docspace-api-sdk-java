@@ -65,7 +65,9 @@ public class AiChatEvent {
     
     TOOL_CALL_PENDING(String.valueOf("tool-call-pending")),
     
-    THREAD_TITLE(String.valueOf("thread-title"));
+    THREAD_TITLE(String.valueOf("thread-title")),
+    
+    CONTEXT_COMPACTED(String.valueOf("context-compacted"));
 
     private String value;
 

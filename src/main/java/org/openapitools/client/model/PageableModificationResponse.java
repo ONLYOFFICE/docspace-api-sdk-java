@@ -53,7 +53,7 @@ public class PageableModificationResponse {
   @javax.annotation.Nullable  private Integer limit;
 
   public static final String JSON_PROPERTY_LAST_MODIFIED_ON = "last_modified_on";
-  @javax.annotation.Nullable  private OffsetDateTime lastModifiedOn;
+  @javax.annotation.Nullable  private JsonNullable<OffsetDateTime> lastModifiedOn = JsonNullable.<OffsetDateTime>undefined();
 
   public PageableModificationResponse() {
   }
@@ -115,8 +115,8 @@ public class PageableModificationResponse {
   }
 
   public PageableModificationResponse lastModifiedOn(@javax.annotation.Nullable OffsetDateTime lastModifiedOn) {
+    this.lastModifiedOn = JsonNullable.<OffsetDateTime>of(lastModifiedOn);
     
-    this.lastModifiedOn = lastModifiedOn;
     return this;
   }
 
@@ -124,18 +124,25 @@ public class PageableModificationResponse {
    * The cursor to send back as last_modified_on to ask for the next page. It is null when the page is empty.
    * @return lastModifiedOn
    */
-  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_LAST_MODIFIED_ON, required = false)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  @javax.annotation.Nullable  @JsonIgnore
 
   public OffsetDateTime getLastModifiedOn() {
-    return lastModifiedOn;
+        return lastModifiedOn.orElse(null);
   }
-
 
   @JsonProperty(value = JSON_PROPERTY_LAST_MODIFIED_ON, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setLastModifiedOn(@javax.annotation.Nullable OffsetDateTime lastModifiedOn) {
+  public JsonNullable<OffsetDateTime> getLastModifiedOn_JsonNullable() {
+    return lastModifiedOn;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_LAST_MODIFIED_ON)
+  public void setLastModifiedOn_JsonNullable(JsonNullable<OffsetDateTime> lastModifiedOn) {
     this.lastModifiedOn = lastModifiedOn;
+  }
+
+  public void setLastModifiedOn(@javax.annotation.Nullable OffsetDateTime lastModifiedOn) {
+    this.lastModifiedOn = JsonNullable.<OffsetDateTime>of(lastModifiedOn);
   }
 
   @Override
@@ -149,7 +156,7 @@ public class PageableModificationResponse {
     PageableModificationResponse pageableModificationResponse = (PageableModificationResponse) o;
     return equalsNullable(this.data, pageableModificationResponse.data) &&
         Objects.equals(this.limit, pageableModificationResponse.limit) &&
-        Objects.equals(this.lastModifiedOn, pageableModificationResponse.lastModifiedOn);
+        equalsNullable(this.lastModifiedOn, pageableModificationResponse.lastModifiedOn);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -158,7 +165,7 @@ public class PageableModificationResponse {
 
   @Override
   public int hashCode() {
-    return Objects.hash(hashCodeNullable(data), limit, lastModifiedOn);
+    return Objects.hash(hashCodeNullable(data), limit, hashCodeNullable(lastModifiedOn));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {

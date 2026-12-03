@@ -22,14 +22,14 @@ The full list of user parameters.
 |**lastName** | **String** | The user last name. |  [optional] |
 |**userName** | **String** | The user username. |  [optional] |
 |**email** | **String** | The user email. |  [optional] |
-|**contacts** | [**List&lt;Contact&gt;**](Contact.md) | The list of user contacts. |  [optional] |
+|**contacts** | [**List&lt;Contact&gt;**](Contact.md) | The list of user contacts. Not returned to a User or a Guest for another account, as they have no access to  the contacts of the portal. |  [optional] |
 |**status** | **EmployeeStatus** | The user status. |  [optional] |
 |**activationStatus** | **EmployeeActivationStatus** | The user activation status. |  [optional] |
 |**terminated** | [**ApiDateTime**](ApiDateTime.md) | The date when the user account was terminated. |  [optional] |
 |**department** | **String** | The user department. |  [optional] |
-|**groups** | [**List&lt;GroupSummaryDto&gt;**](GroupSummaryDto.md) | The list of user groups. |  [optional] |
-|**location** | **String** | The user location. |  [optional] |
-|**notes** | **String** | The user notes. |  [optional] |
+|**groups** | [**List&lt;GroupSummaryDto&gt;**](GroupSummaryDto.md) | The list of user groups. Not returned to a User or a Guest for another account. |  [optional] |
+|**location** | **String** | The user location. Not returned to a User or a Guest for another account. |  [optional] |
+|**notes** | **String** | The user notes. Not returned to a User or a Guest for another account. |  [optional] |
 |**isAdmin** | **Boolean** | Specifies if the user is an administrator or not. |  [optional] |
 |**isRoomAdmin** | **Boolean** | Specifies if the user is a room administrator or not. |  [optional] |
 |**isLDAP** | **Boolean** | Specifies if the LDAP settings are enabled for the user or not. |  [optional] |
@@ -38,8 +38,8 @@ The full list of user parameters.
 |**isVisitor** | **Boolean** | Specifies if the user is a portal visitor or not. |  [optional] |
 |**isCollaborator** | **Boolean** | Specifies if the user is a portal collaborator or not. |  [optional] |
 |**cultureName** | **String** | The user culture code. |  [optional] |
-|**mobilePhone** | **String** | The user mobile phone number. |  [optional] |
-|**mobilePhoneActivationStatus** | **MobilePhoneActivationStatus** | The mobile phone activation status. |  [optional] |
+|**mobilePhone** | **String** | The user mobile phone number. Not returned to a User or a Guest for another account. |  [optional] |
+|**mobilePhoneActivationStatus** | **MobilePhoneActivationStatus** | The mobile phone activation status. For another account a User or a Guest always gets the default value,  as the phone itself is not returned to them. |  [optional] |
 |**isSSO** | **Boolean** | Specifies if the SSO settings are enabled for the user or not. |  [optional] |
 |**theme** | **DarkThemeSettingsType** | The user theme settings. |  [optional] |
 |**quotaLimit** | **Long** | The user quota limit. |  [optional] |

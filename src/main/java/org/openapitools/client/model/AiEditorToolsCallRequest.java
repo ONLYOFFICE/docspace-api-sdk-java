@@ -24,8 +24,12 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import org.openapitools.client.model.AiEditorToolsCallRequestKnowledgeRoomIdsInner;
 
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonTypeName;
@@ -39,7 +43,8 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({
   AiEditorToolsCallRequest.JSON_PROPERTY_NAME,
   AiEditorToolsCallRequest.JSON_PROPERTY_ARGUMENTS,
-  AiEditorToolsCallRequest.JSON_PROPERTY_ENTITY_ID
+  AiEditorToolsCallRequest.JSON_PROPERTY_ENTITY_ID,
+  AiEditorToolsCallRequest.JSON_PROPERTY_KNOWLEDGE_ROOM_IDS
 })
 
 public class AiEditorToolsCallRequest {
@@ -51,6 +56,9 @@ public class AiEditorToolsCallRequest {
 
   public static final String JSON_PROPERTY_ENTITY_ID = "entityId";
   @javax.annotation.Nullable  private String entityId;
+
+  public static final String JSON_PROPERTY_KNOWLEDGE_ROOM_IDS = "knowledgeRoomIds";
+  @javax.annotation.Nullable  private List<AiEditorToolsCallRequestKnowledgeRoomIdsInner> knowledgeRoomIds = new ArrayList<>();
 
   public AiEditorToolsCallRequest() {
   }
@@ -136,6 +144,38 @@ public class AiEditorToolsCallRequest {
     this.entityId = entityId;
   }
 
+  public AiEditorToolsCallRequest knowledgeRoomIds(@javax.annotation.Nullable List<AiEditorToolsCallRequestKnowledgeRoomIdsInner> knowledgeRoomIds) {
+    
+    this.knowledgeRoomIds = knowledgeRoomIds;
+    return this;
+  }
+
+  public AiEditorToolsCallRequest addKnowledgeRoomIdsItem(AiEditorToolsCallRequestKnowledgeRoomIdsInner knowledgeRoomIdsItem) {
+    if (this.knowledgeRoomIds == null) {
+      this.knowledgeRoomIds = new ArrayList<>();
+    }
+    this.knowledgeRoomIds.add(knowledgeRoomIdsItem);
+    return this;
+  }
+
+  /**
+   * Knowledge rooms the editor's chat has connected, the same ones it passed to the tools endpoint. They scope the knowledge search: without them that tool is not known here and its call is rejected with 400. Values that are not positive integer ids are skipped, duplicates count once, and only the first 20 are read.
+   * @return knowledgeRoomIds
+   */
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_KNOWLEDGE_ROOM_IDS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public List<AiEditorToolsCallRequestKnowledgeRoomIdsInner> getKnowledgeRoomIds() {
+    return knowledgeRoomIds;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_KNOWLEDGE_ROOM_IDS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setKnowledgeRoomIds(@javax.annotation.Nullable List<AiEditorToolsCallRequestKnowledgeRoomIdsInner> knowledgeRoomIds) {
+    this.knowledgeRoomIds = knowledgeRoomIds;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -147,12 +187,13 @@ public class AiEditorToolsCallRequest {
     AiEditorToolsCallRequest aiEditorToolsCallRequest = (AiEditorToolsCallRequest) o;
     return Objects.equals(this.name, aiEditorToolsCallRequest.name) &&
         Objects.equals(this.arguments, aiEditorToolsCallRequest.arguments) &&
-        Objects.equals(this.entityId, aiEditorToolsCallRequest.entityId);
+        Objects.equals(this.entityId, aiEditorToolsCallRequest.entityId) &&
+        Objects.equals(this.knowledgeRoomIds, aiEditorToolsCallRequest.knowledgeRoomIds);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, arguments, entityId);
+    return Objects.hash(name, arguments, entityId, knowledgeRoomIds);
   }
 
   @Override
@@ -162,6 +203,7 @@ public class AiEditorToolsCallRequest {
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    arguments: ").append(toIndentedString(arguments)).append("\n");
     sb.append("    entityId: ").append(toIndentedString(entityId)).append("\n");
+    sb.append("    knowledgeRoomIds: ").append(toIndentedString(knowledgeRoomIds)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -240,6 +282,16 @@ public class AiEditorToolsCallRequest {
       } catch (UnsupportedEncodingException e) {
         // Should never happen, UTF-8 is always supported
         throw new RuntimeException(e);
+      }
+    }
+
+    // add `knowledgeRoomIds` to the URL query string
+    if (getKnowledgeRoomIds() != null) {
+      for (int i = 0; i < getKnowledgeRoomIds().size(); i++) {
+        if (getKnowledgeRoomIds().get(i) != null) {
+          joiner.add(getKnowledgeRoomIds().get(i).toUrlQueryString(String.format("%sknowledgeRoomIds%s%s", prefix, suffix,
+              "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+        }
       }
     }
 

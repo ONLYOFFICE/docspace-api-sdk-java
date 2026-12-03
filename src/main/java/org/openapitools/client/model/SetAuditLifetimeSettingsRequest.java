@@ -33,7 +33,7 @@ import java.net.URLEncoder;
 import java.util.StringJoiner;
 
 /**
- * How long the portal keeps its two security logs.
+ * The lifetimes of the portal's two security logs: how long login events are kept, and how far back the recent audit  events and the audit trail report reach.
  */
 @JsonPropertyOrder({
   SetAuditLifetimeSettingsRequest.JSON_PROPERTY_LOGIN_HISTORY_LIFE_TIME,
@@ -86,7 +86,7 @@ public class SetAuditLifetimeSettingsRequest {
   }
 
   /**
-   * How many days audit trail events are kept, from 1 to 180.
+   * How many days back the recent audit events and the audit trail report reach, from 1 to 180.
    * @return auditTrailLifeTime
    */
   @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_AUDIT_TRAIL_LIFE_TIME, required = false)

@@ -25,13 +25,14 @@ import org.openapitools.client.Configuration;
 import org.openapitools.client.Pair;
 
 import org.openapitools.client.model.AiApproveToolCallRequest;
-import org.openapitools.client.model.AiChatEvent;
 import org.openapitools.client.model.AiErrorResponse;
 import org.openapitools.client.model.AiOpenAIStreamChunk;
 import org.openapitools.client.model.AiRegenerateStreamRequest;
+import org.openapitools.client.model.AiSend409Response;
 import org.openapitools.client.model.AiSendCustomRequest;
 import org.openapitools.client.model.AiSendRequest;
 import org.openapitools.client.model.AiSendStreamBody;
+import org.openapitools.client.model.AiSendWithStream200Response;
 import org.openapitools.client.model.AiThreadMessageLike;
 import org.openapitools.client.model.AiToolCallData;
 
@@ -62,10 +63,10 @@ public class AIApi extends BaseApi {
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-approve-tool-call/
    *
    * @param aiApproveToolCallRequest  (required)
-   * @return AiChatEvent
+   * @return AiSendWithStream200Response
    * @throws ApiException if fails to make API call
    */
-  public AiChatEvent aiApproveToolCall(@javax.annotation.Nonnull AiApproveToolCallRequest aiApproveToolCallRequest) throws ApiException {
+  public AiSendWithStream200Response aiApproveToolCall(@javax.annotation.Nonnull AiApproveToolCallRequest aiApproveToolCallRequest) throws ApiException {
     return this.aiApproveToolCall(aiApproveToolCallRequest, Collections.emptyMap());
   }
 
@@ -79,10 +80,10 @@ public class AIApi extends BaseApi {
    *
    * @param aiApproveToolCallRequest  (required)
    * @param additionalHeaders additionalHeaders for this call
-   * @return AiChatEvent
+   * @return AiSendWithStream200Response
    * @throws ApiException if fails to make API call
    */
-  public AiChatEvent aiApproveToolCall(@javax.annotation.Nonnull AiApproveToolCallRequest aiApproveToolCallRequest, Map<String, String> additionalHeaders) throws ApiException {
+  public AiSendWithStream200Response aiApproveToolCall(@javax.annotation.Nonnull AiApproveToolCallRequest aiApproveToolCallRequest, Map<String, String> additionalHeaders) throws ApiException {
     Object localVarPostBody = aiApproveToolCallRequest;
     
     // verify the required parameter 'aiApproveToolCallRequest' is set
@@ -108,7 +109,7 @@ public class AIApi extends BaseApi {
     
     
     final String[] localVarAccepts = {
-      "application/x-ndjson", "application/json"
+      "application/x-ndjson", "application/json", "text/plain"
     };
     final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
 
@@ -119,7 +120,7 @@ public class AIApi extends BaseApi {
 
     String[] localVarAuthNames = new String[] { "cookieAuth", "bearerAuth" };
 
-    TypeReference<AiChatEvent> localVarReturnType = new TypeReference<AiChatEvent>() {};
+    TypeReference<AiSendWithStream200Response> localVarReturnType = new TypeReference<AiSendWithStream200Response>() {};
     return apiClient.invokeAPI(
         localVarPath,
         "POST",
@@ -145,10 +146,10 @@ public class AIApi extends BaseApi {
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-deny-tool-call/
    *
    * @param aiToolCallData  (required)
-   * @return AiChatEvent
+   * @return AiSendWithStream200Response
    * @throws ApiException if fails to make API call
    */
-  public AiChatEvent aiDenyToolCall(@javax.annotation.Nonnull AiToolCallData aiToolCallData) throws ApiException {
+  public AiSendWithStream200Response aiDenyToolCall(@javax.annotation.Nonnull AiToolCallData aiToolCallData) throws ApiException {
     return this.aiDenyToolCall(aiToolCallData, Collections.emptyMap());
   }
 
@@ -162,10 +163,10 @@ public class AIApi extends BaseApi {
    *
    * @param aiToolCallData  (required)
    * @param additionalHeaders additionalHeaders for this call
-   * @return AiChatEvent
+   * @return AiSendWithStream200Response
    * @throws ApiException if fails to make API call
    */
-  public AiChatEvent aiDenyToolCall(@javax.annotation.Nonnull AiToolCallData aiToolCallData, Map<String, String> additionalHeaders) throws ApiException {
+  public AiSendWithStream200Response aiDenyToolCall(@javax.annotation.Nonnull AiToolCallData aiToolCallData, Map<String, String> additionalHeaders) throws ApiException {
     Object localVarPostBody = aiToolCallData;
     
     // verify the required parameter 'aiToolCallData' is set
@@ -191,7 +192,7 @@ public class AIApi extends BaseApi {
     
     
     final String[] localVarAccepts = {
-      "application/x-ndjson", "application/json"
+      "application/x-ndjson", "application/json", "text/plain"
     };
     final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
 
@@ -202,7 +203,7 @@ public class AIApi extends BaseApi {
 
     String[] localVarAuthNames = new String[] { "cookieAuth", "bearerAuth" };
 
-    TypeReference<AiChatEvent> localVarReturnType = new TypeReference<AiChatEvent>() {};
+    TypeReference<AiSendWithStream200Response> localVarReturnType = new TypeReference<AiSendWithStream200Response>() {};
     return apiClient.invokeAPI(
         localVarPath,
         "POST",
@@ -222,33 +223,33 @@ public class AIApi extends BaseApi {
 
   /**
    * Regenerate stream
-   * Re-rolls the last assistant reply of an existing thread: every message after the last user message - the previous reply and any tool-call hops - is dropped, and a fresh reply is streamed as newline-delimited `ChatEvent` objects against the unchanged prompt. The thread has to exist already, `threadId` is required, and no title is generated. The dropped messages are gone for good, so this is a destructive operation on the thread's tail rather than a retry that keeps both answers. Unlike `send-with-stream` the profile is not verified before the stream opens, so an unusable model surfaces as an error frame inside the 200 rather than as a 4xx. The skills of the Instructions rooms in `actionArgs.contextRooms` are read again for the round, so the list only has to name the rooms; when `entityId` names an AI project, the project's own linked rooms replace `actionArgs.contextRooms` and `actionArgs.knowledgeRooms`, and its model replaces `profileId`.
+   * Re-rolls the last assistant reply of an existing thread: the previous reply and any tool-call hops after the last user message are replaced, and a fresh reply is streamed as newline-delimited `ChatEvent` objects against the unchanged prompt. The thread has to exist already, `threadId` is required, and no title is generated. A finished previous reply is kept as an earlier version in the new reply's `metadata.custom.replyVersions`, so the user can switch back to it; only the active version is the message's content and the history the model gets next. Unlike `send-with-stream` the profile is not verified before the stream opens, so an unusable model surfaces as an error frame inside the 200 rather than as a 4xx. The skills of the Instructions rooms in `actionArgs.contextRooms` are read again for the round, so the list only has to name the rooms; when `entityId` names an AI project, the project's own linked rooms replace `actionArgs.contextRooms` and `actionArgs.knowledgeRooms`, and its model replaces `profileId`.
    *
    * REST API Reference for aiRegenerateStream Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-regenerate-stream/
    *
    * @param aiRegenerateStreamRequest  (required)
-   * @return AiChatEvent
+   * @return AiSendWithStream200Response
    * @throws ApiException if fails to make API call
    */
-  public AiChatEvent aiRegenerateStream(@javax.annotation.Nonnull AiRegenerateStreamRequest aiRegenerateStreamRequest) throws ApiException {
+  public AiSendWithStream200Response aiRegenerateStream(@javax.annotation.Nonnull AiRegenerateStreamRequest aiRegenerateStreamRequest) throws ApiException {
     return this.aiRegenerateStream(aiRegenerateStreamRequest, Collections.emptyMap());
   }
 
 
   /**
    * Regenerate stream
-   * Re-rolls the last assistant reply of an existing thread: every message after the last user message - the previous reply and any tool-call hops - is dropped, and a fresh reply is streamed as newline-delimited `ChatEvent` objects against the unchanged prompt. The thread has to exist already, `threadId` is required, and no title is generated. The dropped messages are gone for good, so this is a destructive operation on the thread's tail rather than a retry that keeps both answers. Unlike `send-with-stream` the profile is not verified before the stream opens, so an unusable model surfaces as an error frame inside the 200 rather than as a 4xx. The skills of the Instructions rooms in `actionArgs.contextRooms` are read again for the round, so the list only has to name the rooms; when `entityId` names an AI project, the project's own linked rooms replace `actionArgs.contextRooms` and `actionArgs.knowledgeRooms`, and its model replaces `profileId`.
+   * Re-rolls the last assistant reply of an existing thread: the previous reply and any tool-call hops after the last user message are replaced, and a fresh reply is streamed as newline-delimited `ChatEvent` objects against the unchanged prompt. The thread has to exist already, `threadId` is required, and no title is generated. A finished previous reply is kept as an earlier version in the new reply's `metadata.custom.replyVersions`, so the user can switch back to it; only the active version is the message's content and the history the model gets next. Unlike `send-with-stream` the profile is not verified before the stream opens, so an unusable model surfaces as an error frame inside the 200 rather than as a 4xx. The skills of the Instructions rooms in `actionArgs.contextRooms` are read again for the round, so the list only has to name the rooms; when `entityId` names an AI project, the project's own linked rooms replace `actionArgs.contextRooms` and `actionArgs.knowledgeRooms`, and its model replaces `profileId`.
    *
    * REST API Reference for aiRegenerateStream Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-regenerate-stream/
    *
    * @param aiRegenerateStreamRequest  (required)
    * @param additionalHeaders additionalHeaders for this call
-   * @return AiChatEvent
+   * @return AiSendWithStream200Response
    * @throws ApiException if fails to make API call
    */
-  public AiChatEvent aiRegenerateStream(@javax.annotation.Nonnull AiRegenerateStreamRequest aiRegenerateStreamRequest, Map<String, String> additionalHeaders) throws ApiException {
+  public AiSendWithStream200Response aiRegenerateStream(@javax.annotation.Nonnull AiRegenerateStreamRequest aiRegenerateStreamRequest, Map<String, String> additionalHeaders) throws ApiException {
     Object localVarPostBody = aiRegenerateStreamRequest;
     
     // verify the required parameter 'aiRegenerateStreamRequest' is set
@@ -274,7 +275,7 @@ public class AIApi extends BaseApi {
     
     
     final String[] localVarAccepts = {
-      "application/x-ndjson", "application/json"
+      "application/x-ndjson", "application/json", "text/plain"
     };
     final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
 
@@ -285,7 +286,7 @@ public class AIApi extends BaseApi {
 
     String[] localVarAuthNames = new String[] { "cookieAuth", "bearerAuth" };
 
-    TypeReference<AiChatEvent> localVarReturnType = new TypeReference<AiChatEvent>() {};
+    TypeReference<AiSendWithStream200Response> localVarReturnType = new TypeReference<AiSendWithStream200Response>() {};
     return apiClient.invokeAPI(
         localVarPath,
         "POST",
@@ -357,7 +358,7 @@ public class AIApi extends BaseApi {
     
     
     final String[] localVarAccepts = {
-      "application/json"
+      "application/json", "text/plain"
     };
     final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
 
@@ -388,7 +389,7 @@ public class AIApi extends BaseApi {
 
   /**
    * Send custom
-   * Runs a free-form one-turn call against a system prompt supplied in the request, with no thread, no history and nothing persisted. The model is the explicit `profileId` when it resolves, otherwise the `Default` assignment slot. `systemPrompt` is required and `userMessage` has to carry text or an attachment, or the call answers 400 before anything runs. The shape of the answer depends on the body rather than on the route: with `isStream: true` it arrives as a newline-delimited stream of chat events, and without it as a single JSON document, so a client has to handle both; `isStream` has to be a real boolean when sent, a string is refused. With no thread there is no scope either: the entry the round is attributed to is `actionArgs.entityId`, which only this operation reads. Use `POST api/2.0/ai/ai/send` when the prompt should come from the portal's own action configuration instead of from the caller.
+   * Runs a free-form one-turn call against a system prompt supplied in the request, with no thread, no history and nothing persisted. The model is the explicit `profileId`, which has to name an existing profile, or the `Default` assignment slot when none is sent. `systemPrompt` is required and `userMessage` has to carry text or an attachment, or the call answers 400 before anything runs. The shape of the answer depends on the body rather than on the route: with `isStream: true` it arrives as a newline-delimited stream of chat events, and without it as a single JSON document, so a client has to handle both; `isStream` has to be a real boolean when sent, a string is refused. With no thread there is no scope either: the entry the round is attributed to is `actionArgs.entityId`, which only this operation reads. Use `POST api/2.0/ai/ai/send` when the prompt should come from the portal's own action configuration instead of from the caller.
    *
    * REST API Reference for aiSendCustom Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-send-custom/
@@ -404,7 +405,7 @@ public class AIApi extends BaseApi {
 
   /**
    * Send custom
-   * Runs a free-form one-turn call against a system prompt supplied in the request, with no thread, no history and nothing persisted. The model is the explicit `profileId` when it resolves, otherwise the `Default` assignment slot. `systemPrompt` is required and `userMessage` has to carry text or an attachment, or the call answers 400 before anything runs. The shape of the answer depends on the body rather than on the route: with `isStream: true` it arrives as a newline-delimited stream of chat events, and without it as a single JSON document, so a client has to handle both; `isStream` has to be a real boolean when sent, a string is refused. With no thread there is no scope either: the entry the round is attributed to is `actionArgs.entityId`, which only this operation reads. Use `POST api/2.0/ai/ai/send` when the prompt should come from the portal's own action configuration instead of from the caller.
+   * Runs a free-form one-turn call against a system prompt supplied in the request, with no thread, no history and nothing persisted. The model is the explicit `profileId`, which has to name an existing profile, or the `Default` assignment slot when none is sent. `systemPrompt` is required and `userMessage` has to carry text or an attachment, or the call answers 400 before anything runs. The shape of the answer depends on the body rather than on the route: with `isStream: true` it arrives as a newline-delimited stream of chat events, and without it as a single JSON document, so a client has to handle both; `isStream` has to be a real boolean when sent, a string is refused. With no thread there is no scope either: the entry the round is attributed to is `actionArgs.entityId`, which only this operation reads. Use `POST api/2.0/ai/ai/send` when the prompt should come from the portal's own action configuration instead of from the caller.
    *
    * REST API Reference for aiSendCustom Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-send-custom/
@@ -440,7 +441,7 @@ public class AIApi extends BaseApi {
     
     
     final String[] localVarAccepts = {
-      "application/json"
+      "application/json", "text/plain"
     };
     final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
 
@@ -477,10 +478,10 @@ public class AIApi extends BaseApi {
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-send-with-stream/
    *
    * @param aiSendStreamBody  (required)
-   * @return AiChatEvent
+   * @return AiSendWithStream200Response
    * @throws ApiException if fails to make API call
    */
-  public AiChatEvent aiSendWithStream(@javax.annotation.Nonnull AiSendStreamBody aiSendStreamBody) throws ApiException {
+  public AiSendWithStream200Response aiSendWithStream(@javax.annotation.Nonnull AiSendStreamBody aiSendStreamBody) throws ApiException {
     return this.aiSendWithStream(aiSendStreamBody, Collections.emptyMap());
   }
 
@@ -494,10 +495,10 @@ public class AIApi extends BaseApi {
    *
    * @param aiSendStreamBody  (required)
    * @param additionalHeaders additionalHeaders for this call
-   * @return AiChatEvent
+   * @return AiSendWithStream200Response
    * @throws ApiException if fails to make API call
    */
-  public AiChatEvent aiSendWithStream(@javax.annotation.Nonnull AiSendStreamBody aiSendStreamBody, Map<String, String> additionalHeaders) throws ApiException {
+  public AiSendWithStream200Response aiSendWithStream(@javax.annotation.Nonnull AiSendStreamBody aiSendStreamBody, Map<String, String> additionalHeaders) throws ApiException {
     Object localVarPostBody = aiSendStreamBody;
     
     // verify the required parameter 'aiSendStreamBody' is set
@@ -523,7 +524,7 @@ public class AIApi extends BaseApi {
     
     
     final String[] localVarAccepts = {
-      "application/x-ndjson", "application/json"
+      "application/x-ndjson", "application/json", "text/plain"
     };
     final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
 
@@ -534,7 +535,7 @@ public class AIApi extends BaseApi {
 
     String[] localVarAuthNames = new String[] { "cookieAuth", "bearerAuth" };
 
-    TypeReference<AiChatEvent> localVarReturnType = new TypeReference<AiChatEvent>() {};
+    TypeReference<AiSendWithStream200Response> localVarReturnType = new TypeReference<AiSendWithStream200Response>() {};
     return apiClient.invokeAPI(
         localVarPath,
         "POST",
@@ -554,7 +555,7 @@ public class AIApi extends BaseApi {
 
   /**
    * Stream a chat in OpenAI format
-   * The same chat round as `send-with-stream`, re-encoded as a server-sent-events stream of OpenAI `chat.completion.chunk` objects terminated by a `[DONE]` sentinel. Thread handling, persistence, title generation and the profile pre-flight are identical, and a tool call ends the stream with `finish_reason: tool_calls` instead of a pause event - resume it through the same approve and deny operations. Unlike `send-with-stream` it does not reject an empty user message and does not enforce the per-kind attachment cap, so validate both before calling. Choose this route only for a client that already speaks the OpenAI wire format; `POST api/2.0/ai/ai/send-with-stream` is the native one. The skills of the Instructions rooms in `actionArgs.contextRooms` are read again for the round, so the list only has to name the rooms; when `entityId` names an AI project, the project's own linked rooms replace `actionArgs.contextRooms` and `actionArgs.knowledgeRooms`, and its model replaces `profileId`.
+   * The same chat round as `send-with-stream`, re-encoded as a server-sent-events stream of OpenAI `chat.completion.chunk` objects terminated by a `[DONE]` sentinel. Thread handling, persistence, title generation and the checks made before the stream opens are identical - an empty user message, more attachments than the per-kind cap and a new thread that cannot be created are refused the same way - and a tool call ends the stream with `finish_reason: tool_calls` instead of a pause event - resume it through the same approve and deny operations. Choose this route only for a client that already speaks the OpenAI wire format; `POST api/2.0/ai/ai/send-with-stream` is the native one. The skills of the Instructions rooms in `actionArgs.contextRooms` are read again for the round, so the list only has to name the rooms; when `entityId` names an AI project, the project's own linked rooms replace `actionArgs.contextRooms` and `actionArgs.knowledgeRooms`, and its model replaces `profileId`.
    *
    * REST API Reference for aiSendWithStreamOpenAI Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-send-with-stream-open-ai/
@@ -570,7 +571,7 @@ public class AIApi extends BaseApi {
 
   /**
    * Stream a chat in OpenAI format
-   * The same chat round as `send-with-stream`, re-encoded as a server-sent-events stream of OpenAI `chat.completion.chunk` objects terminated by a `[DONE]` sentinel. Thread handling, persistence, title generation and the profile pre-flight are identical, and a tool call ends the stream with `finish_reason: tool_calls` instead of a pause event - resume it through the same approve and deny operations. Unlike `send-with-stream` it does not reject an empty user message and does not enforce the per-kind attachment cap, so validate both before calling. Choose this route only for a client that already speaks the OpenAI wire format; `POST api/2.0/ai/ai/send-with-stream` is the native one. The skills of the Instructions rooms in `actionArgs.contextRooms` are read again for the round, so the list only has to name the rooms; when `entityId` names an AI project, the project's own linked rooms replace `actionArgs.contextRooms` and `actionArgs.knowledgeRooms`, and its model replaces `profileId`.
+   * The same chat round as `send-with-stream`, re-encoded as a server-sent-events stream of OpenAI `chat.completion.chunk` objects terminated by a `[DONE]` sentinel. Thread handling, persistence, title generation and the checks made before the stream opens are identical - an empty user message, more attachments than the per-kind cap and a new thread that cannot be created are refused the same way - and a tool call ends the stream with `finish_reason: tool_calls` instead of a pause event - resume it through the same approve and deny operations. Choose this route only for a client that already speaks the OpenAI wire format; `POST api/2.0/ai/ai/send-with-stream` is the native one. The skills of the Instructions rooms in `actionArgs.contextRooms` are read again for the round, so the list only has to name the rooms; when `entityId` names an AI project, the project's own linked rooms replace `actionArgs.contextRooms` and `actionArgs.knowledgeRooms`, and its model replaces `profileId`.
    *
    * REST API Reference for aiSendWithStreamOpenAI Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-send-with-stream-open-ai/
@@ -606,7 +607,7 @@ public class AIApi extends BaseApi {
     
     
     final String[] localVarAccepts = {
-      "text/event-stream", "application/json"
+      "text/event-stream", "application/json", "text/plain"
     };
     final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
 
@@ -648,7 +649,7 @@ public class AIApi extends BaseApi {
     localVarHeaderParams.putAll(additionalHeaders);
 
     final String[] localVarAccepts = {
-      "text/event-stream", "application/json"
+      "text/event-stream", "application/json", "text/plain"
     };
     final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
 

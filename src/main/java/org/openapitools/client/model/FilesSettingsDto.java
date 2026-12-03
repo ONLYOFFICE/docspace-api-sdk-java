@@ -31,6 +31,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import org.openapitools.client.model.AutoCleanUpDataDto;
+import org.openapitools.client.model.DeepLinkHandlingMode;
 import org.openapitools.client.model.FilesSettingsDtoInternalFormats;
 import org.openapitools.client.model.OrderByDto;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -53,6 +54,7 @@ import java.util.StringJoiner;
   FilesSettingsDto.JSON_PROPERTY_EXTS_WEB_PREVIEWED,
   FilesSettingsDto.JSON_PROPERTY_EXTS_WEB_EDITED,
   FilesSettingsDto.JSON_PROPERTY_EXTS_WEB_ENCRYPT,
+  FilesSettingsDto.JSON_PROPERTY_DOC_SERVICE_ENCRYPTION_SUPPORTED,
   FilesSettingsDto.JSON_PROPERTY_EXTS_WEB_REVIEWED,
   FilesSettingsDto.JSON_PROPERTY_EXTS_WEB_CUSTOM_FILTER_EDITING,
   FilesSettingsDto.JSON_PROPERTY_EXTS_WEB_RESTRICTED_EDITING,
@@ -83,11 +85,13 @@ import java.util.StringJoiner;
   FilesSettingsDto.JSON_PROPERTY_CONFIRM_DELETE,
   FilesSettingsDto.JSON_PROPERTY_ENABLE_THIRD_PARTY,
   FilesSettingsDto.JSON_PROPERTY_EXTERNAL_SHARE,
+  FilesSettingsDto.JSON_PROPERTY_PRIVATE_ROOM_LINKS,
   FilesSettingsDto.JSON_PROPERTY_EXTERNAL_SHARE_SOCIAL_MEDIA,
   FilesSettingsDto.JSON_PROPERTY_STORE_ORIGINAL_FILES,
   FilesSettingsDto.JSON_PROPERTY_KEEP_NEW_FILE_NAME,
   FilesSettingsDto.JSON_PROPERTY_DISPLAY_FILE_EXTENSION,
   FilesSettingsDto.JSON_PROPERTY_SHOW_QUICK_ACTIONS,
+  FilesSettingsDto.JSON_PROPERTY_DEEP_LINK_HANDLING_MODE,
   FilesSettingsDto.JSON_PROPERTY_CONVERT_NOTIFY,
   FilesSettingsDto.JSON_PROPERTY_HIDE_CONFIRM_CANCEL_OPERATION,
   FilesSettingsDto.JSON_PROPERTY_HIDE_CONFIRM_CONVERT_SAVE,
@@ -130,6 +134,9 @@ public class FilesSettingsDto {
 
   public static final String JSON_PROPERTY_EXTS_WEB_ENCRYPT = "extsWebEncrypt";
   @javax.annotation.Nullable  private JsonNullable<List<String>> extsWebEncrypt = JsonNullable.<List<String>>undefined();
+
+  public static final String JSON_PROPERTY_DOC_SERVICE_ENCRYPTION_SUPPORTED = "docServiceEncryptionSupported";
+  @javax.annotation.Nullable  private Boolean docServiceEncryptionSupported;
 
   public static final String JSON_PROPERTY_EXTS_WEB_REVIEWED = "extsWebReviewed";
   @javax.annotation.Nullable  private JsonNullable<List<String>> extsWebReviewed = JsonNullable.<List<String>>undefined();
@@ -221,6 +228,9 @@ public class FilesSettingsDto {
   public static final String JSON_PROPERTY_EXTERNAL_SHARE = "externalShare";
   @javax.annotation.Nullable  private Boolean externalShare;
 
+  public static final String JSON_PROPERTY_PRIVATE_ROOM_LINKS = "privateRoomLinks";
+  @javax.annotation.Nullable  private Boolean privateRoomLinks;
+
   public static final String JSON_PROPERTY_EXTERNAL_SHARE_SOCIAL_MEDIA = "externalShareSocialMedia";
   @javax.annotation.Nullable  private Boolean externalShareSocialMedia;
 
@@ -235,6 +245,9 @@ public class FilesSettingsDto {
 
   public static final String JSON_PROPERTY_SHOW_QUICK_ACTIONS = "showQuickActions";
   @javax.annotation.Nullable  private Boolean showQuickActions;
+
+  public static final String JSON_PROPERTY_DEEP_LINK_HANDLING_MODE = "deepLinkHandlingMode";
+  @javax.annotation.Nullable  private DeepLinkHandlingMode deepLinkHandlingMode;
 
   public static final String JSON_PROPERTY_CONVERT_NOTIFY = "convertNotify";
   @javax.annotation.Nullable  private Boolean convertNotify;
@@ -582,6 +595,30 @@ public class FilesSettingsDto {
 
   public void setExtsWebEncrypt(@javax.annotation.Nullable List<String> extsWebEncrypt) {
     this.extsWebEncrypt = JsonNullable.<List<String>>of(extsWebEncrypt);
+  }
+
+  public FilesSettingsDto docServiceEncryptionSupported(@javax.annotation.Nullable Boolean docServiceEncryptionSupported) {
+    
+    this.docServiceEncryptionSupported = docServiceEncryptionSupported;
+    return this;
+  }
+
+  /**
+   * Whether the connected document server can edit end-to-end encrypted files. When false, an encrypted file cannot be  opened in the editors, whatever `extsWebEncrypt` lists.
+   * @return docServiceEncryptionSupported
+   */
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_DOC_SERVICE_ENCRYPTION_SUPPORTED, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public Boolean getDocServiceEncryptionSupported() {
+    return docServiceEncryptionSupported;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_DOC_SERVICE_ENCRYPTION_SUPPORTED, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setDocServiceEncryptionSupported(@javax.annotation.Nullable Boolean docServiceEncryptionSupported) {
+    this.docServiceEncryptionSupported = docServiceEncryptionSupported;
   }
 
   public FilesSettingsDto extsWebReviewed(@javax.annotation.Nullable List<String> extsWebReviewed) {
@@ -1674,6 +1711,30 @@ public class FilesSettingsDto {
     this.externalShare = externalShare;
   }
 
+  public FilesSettingsDto privateRoomLinks(@javax.annotation.Nullable Boolean privateRoomLinks) {
+    
+    this.privateRoomLinks = privateRoomLinks;
+    return this;
+  }
+
+  /**
+   * Whether external links of items in private rooms may be created and opened in this portal. Set portal-wide by a  DocSpace admin, separately from `externalShare`; while it is false, the links stored before stay and open nothing.
+   * @return privateRoomLinks
+   */
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_PRIVATE_ROOM_LINKS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public Boolean getPrivateRoomLinks() {
+    return privateRoomLinks;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_PRIVATE_ROOM_LINKS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setPrivateRoomLinks(@javax.annotation.Nullable Boolean privateRoomLinks) {
+    this.privateRoomLinks = privateRoomLinks;
+  }
+
   public FilesSettingsDto externalShareSocialMedia(@javax.annotation.Nullable Boolean externalShareSocialMedia) {
     
     this.externalShareSocialMedia = externalShareSocialMedia;
@@ -1792,6 +1853,30 @@ public class FilesSettingsDto {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setShowQuickActions(@javax.annotation.Nullable Boolean showQuickActions) {
     this.showQuickActions = showQuickActions;
+  }
+
+  public FilesSettingsDto deepLinkHandlingMode(@javax.annotation.Nullable DeepLinkHandlingMode deepLinkHandlingMode) {
+    
+    this.deepLinkHandlingMode = deepLinkHandlingMode;
+    return this;
+  }
+
+  /**
+   * How the caller chose to open documents in a mobile browser: ask each time, stay in the browser, or open the  mobile app. `ProvideChoice` for an account that never chose and for an external-link visitor without a session.  The value is the caller's own, whatever the portal mode of `GET api/2.0/settings/deeplink`; the app applies it  only while that mode is `ProvideChoice`.
+   * @return deepLinkHandlingMode
+   */
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_DEEP_LINK_HANDLING_MODE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public DeepLinkHandlingMode getDeepLinkHandlingMode() {
+    return deepLinkHandlingMode;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_DEEP_LINK_HANDLING_MODE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setDeepLinkHandlingMode(@javax.annotation.Nullable DeepLinkHandlingMode deepLinkHandlingMode) {
+    this.deepLinkHandlingMode = deepLinkHandlingMode;
   }
 
   public FilesSettingsDto convertNotify(@javax.annotation.Nullable Boolean convertNotify) {
@@ -2446,6 +2531,7 @@ public class FilesSettingsDto {
         equalsNullable(this.extsWebPreviewed, filesSettingsDto.extsWebPreviewed) &&
         equalsNullable(this.extsWebEdited, filesSettingsDto.extsWebEdited) &&
         equalsNullable(this.extsWebEncrypt, filesSettingsDto.extsWebEncrypt) &&
+        Objects.equals(this.docServiceEncryptionSupported, filesSettingsDto.docServiceEncryptionSupported) &&
         equalsNullable(this.extsWebReviewed, filesSettingsDto.extsWebReviewed) &&
         equalsNullable(this.extsWebCustomFilterEditing, filesSettingsDto.extsWebCustomFilterEditing) &&
         equalsNullable(this.extsWebRestrictedEditing, filesSettingsDto.extsWebRestrictedEditing) &&
@@ -2476,11 +2562,13 @@ public class FilesSettingsDto {
         Objects.equals(this.confirmDelete, filesSettingsDto.confirmDelete) &&
         Objects.equals(this.enableThirdParty, filesSettingsDto.enableThirdParty) &&
         Objects.equals(this.externalShare, filesSettingsDto.externalShare) &&
+        Objects.equals(this.privateRoomLinks, filesSettingsDto.privateRoomLinks) &&
         Objects.equals(this.externalShareSocialMedia, filesSettingsDto.externalShareSocialMedia) &&
         Objects.equals(this.storeOriginalFiles, filesSettingsDto.storeOriginalFiles) &&
         Objects.equals(this.keepNewFileName, filesSettingsDto.keepNewFileName) &&
         Objects.equals(this.displayFileExtension, filesSettingsDto.displayFileExtension) &&
         Objects.equals(this.showQuickActions, filesSettingsDto.showQuickActions) &&
+        Objects.equals(this.deepLinkHandlingMode, filesSettingsDto.deepLinkHandlingMode) &&
         Objects.equals(this.convertNotify, filesSettingsDto.convertNotify) &&
         Objects.equals(this.hideConfirmCancelOperation, filesSettingsDto.hideConfirmCancelOperation) &&
         Objects.equals(this.hideConfirmConvertSave, filesSettingsDto.hideConfirmConvertSave) &&
@@ -2514,7 +2602,7 @@ public class FilesSettingsDto {
 
   @Override
   public int hashCode() {
-    return Objects.hash(hashCodeNullable(extsImagePreviewed), hashCodeNullable(extsMediaPreviewed), hashCodeNullable(extsWebPreviewed), hashCodeNullable(extsWebEdited), hashCodeNullable(extsWebEncrypt), hashCodeNullable(extsWebReviewed), hashCodeNullable(extsWebCustomFilterEditing), hashCodeNullable(extsWebRestrictedEditing), hashCodeNullable(extsWebCommented), hashCodeNullable(extsWebTemplate), hashCodeNullable(extsMustConvert), extsConvertible, hashCodeNullable(extsUploadable), hashCodeNullable(extsArchive), hashCodeNullable(extsVideo), hashCodeNullable(extsAudio), hashCodeNullable(extsImage), hashCodeNullable(extsSpreadsheet), hashCodeNullable(extsPresentation), hashCodeNullable(extsDocument), hashCodeNullable(extsDiagram), hashCodeNullable(internalFormats), hashCodeNullable(masterFormExtension), hashCodeNullable(paramVersion), hashCodeNullable(paramOutType), hashCodeNullable(fileDownloadUrlString), hashCodeNullable(fileWebViewerUrlString), hashCodeNullable(fileWebViewerExternalUrlString), hashCodeNullable(fileWebEditorUrlString), hashCodeNullable(fileWebEditorExternalUrlString), hashCodeNullable(fileRedirectPreviewUrlString), hashCodeNullable(fileThumbnailUrlString), confirmDelete, enableThirdParty, externalShare, externalShareSocialMedia, storeOriginalFiles, keepNewFileName, displayFileExtension, showQuickActions, convertNotify, hideConfirmCancelOperation, hideConfirmConvertSave, hideConfirmConvertOpen, hideConfirmRoomLifetime, defaultOrder, forcesave, storeForcesave, recentSection, favoritesSection, templatesSection, downloadTarGz, automaticallyCleanUp, canSearchByContent, hashCodeNullable(defaultSharingAccessRights), maxUploadThreadCount, chunkUploadSize, openEditorInSameTab, organizeRoomsGrouping, defaultShareLinkInternal, externalShareApplyToDocuments, externalShareApplyToRooms, blockExistingLinksOnRestrict, hashCodeNullable(extsFilesVectorized), maxVectorizationFileSize);
+    return Objects.hash(hashCodeNullable(extsImagePreviewed), hashCodeNullable(extsMediaPreviewed), hashCodeNullable(extsWebPreviewed), hashCodeNullable(extsWebEdited), hashCodeNullable(extsWebEncrypt), docServiceEncryptionSupported, hashCodeNullable(extsWebReviewed), hashCodeNullable(extsWebCustomFilterEditing), hashCodeNullable(extsWebRestrictedEditing), hashCodeNullable(extsWebCommented), hashCodeNullable(extsWebTemplate), hashCodeNullable(extsMustConvert), extsConvertible, hashCodeNullable(extsUploadable), hashCodeNullable(extsArchive), hashCodeNullable(extsVideo), hashCodeNullable(extsAudio), hashCodeNullable(extsImage), hashCodeNullable(extsSpreadsheet), hashCodeNullable(extsPresentation), hashCodeNullable(extsDocument), hashCodeNullable(extsDiagram), hashCodeNullable(internalFormats), hashCodeNullable(masterFormExtension), hashCodeNullable(paramVersion), hashCodeNullable(paramOutType), hashCodeNullable(fileDownloadUrlString), hashCodeNullable(fileWebViewerUrlString), hashCodeNullable(fileWebViewerExternalUrlString), hashCodeNullable(fileWebEditorUrlString), hashCodeNullable(fileWebEditorExternalUrlString), hashCodeNullable(fileRedirectPreviewUrlString), hashCodeNullable(fileThumbnailUrlString), confirmDelete, enableThirdParty, externalShare, privateRoomLinks, externalShareSocialMedia, storeOriginalFiles, keepNewFileName, displayFileExtension, showQuickActions, deepLinkHandlingMode, convertNotify, hideConfirmCancelOperation, hideConfirmConvertSave, hideConfirmConvertOpen, hideConfirmRoomLifetime, defaultOrder, forcesave, storeForcesave, recentSection, favoritesSection, templatesSection, downloadTarGz, automaticallyCleanUp, canSearchByContent, hashCodeNullable(defaultSharingAccessRights), maxUploadThreadCount, chunkUploadSize, openEditorInSameTab, organizeRoomsGrouping, defaultShareLinkInternal, externalShareApplyToDocuments, externalShareApplyToRooms, blockExistingLinksOnRestrict, hashCodeNullable(extsFilesVectorized), maxVectorizationFileSize);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -2533,6 +2621,7 @@ public class FilesSettingsDto {
     sb.append("    extsWebPreviewed: ").append(toIndentedString(extsWebPreviewed)).append("\n");
     sb.append("    extsWebEdited: ").append(toIndentedString(extsWebEdited)).append("\n");
     sb.append("    extsWebEncrypt: ").append(toIndentedString(extsWebEncrypt)).append("\n");
+    sb.append("    docServiceEncryptionSupported: ").append(toIndentedString(docServiceEncryptionSupported)).append("\n");
     sb.append("    extsWebReviewed: ").append(toIndentedString(extsWebReviewed)).append("\n");
     sb.append("    extsWebCustomFilterEditing: ").append(toIndentedString(extsWebCustomFilterEditing)).append("\n");
     sb.append("    extsWebRestrictedEditing: ").append(toIndentedString(extsWebRestrictedEditing)).append("\n");
@@ -2563,11 +2652,13 @@ public class FilesSettingsDto {
     sb.append("    confirmDelete: ").append(toIndentedString(confirmDelete)).append("\n");
     sb.append("    enableThirdParty: ").append(toIndentedString(enableThirdParty)).append("\n");
     sb.append("    externalShare: ").append(toIndentedString(externalShare)).append("\n");
+    sb.append("    privateRoomLinks: ").append(toIndentedString(privateRoomLinks)).append("\n");
     sb.append("    externalShareSocialMedia: ").append(toIndentedString(externalShareSocialMedia)).append("\n");
     sb.append("    storeOriginalFiles: ").append(toIndentedString(storeOriginalFiles)).append("\n");
     sb.append("    keepNewFileName: ").append(toIndentedString(keepNewFileName)).append("\n");
     sb.append("    displayFileExtension: ").append(toIndentedString(displayFileExtension)).append("\n");
     sb.append("    showQuickActions: ").append(toIndentedString(showQuickActions)).append("\n");
+    sb.append("    deepLinkHandlingMode: ").append(toIndentedString(deepLinkHandlingMode)).append("\n");
     sb.append("    convertNotify: ").append(toIndentedString(convertNotify)).append("\n");
     sb.append("    hideConfirmCancelOperation: ").append(toIndentedString(hideConfirmCancelOperation)).append("\n");
     sb.append("    hideConfirmConvertSave: ").append(toIndentedString(hideConfirmConvertSave)).append("\n");
@@ -2707,6 +2798,16 @@ public class FilesSettingsDto {
           // Should never happen, UTF-8 is always supported
           throw new RuntimeException(e);
         }
+      }
+    }
+
+    // add `docServiceEncryptionSupported` to the URL query string
+    if (getDocServiceEncryptionSupported() != null) {
+      try {
+        joiner.add(String.format("%sdocServiceEncryptionSupported%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getDocServiceEncryptionSupported()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
       }
     }
 
@@ -3069,6 +3170,16 @@ public class FilesSettingsDto {
       }
     }
 
+    // add `privateRoomLinks` to the URL query string
+    if (getPrivateRoomLinks() != null) {
+      try {
+        joiner.add(String.format("%sprivateRoomLinks%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getPrivateRoomLinks()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
     // add `externalShareSocialMedia` to the URL query string
     if (getExternalShareSocialMedia() != null) {
       try {
@@ -3113,6 +3224,16 @@ public class FilesSettingsDto {
     if (getShowQuickActions() != null) {
       try {
         joiner.add(String.format("%sshowQuickActions%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getShowQuickActions()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
+    // add `deepLinkHandlingMode` to the URL query string
+    if (getDeepLinkHandlingMode() != null) {
+      try {
+        joiner.add(String.format("%sdeepLinkHandlingMode%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getDeepLinkHandlingMode()), "UTF-8").replaceAll("\\+", "%20")));
       } catch (UnsupportedEncodingException e) {
         // Should never happen, UTF-8 is always supported
         throw new RuntimeException(e);

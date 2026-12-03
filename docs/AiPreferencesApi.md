@@ -83,18 +83,20 @@ public class Example {
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, text/plain
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Confirms the scope has no preference of its own and now inherits the default. |  -  |
-| **400** | `entityId` is not a room ID. |  -  |
+| **400** | `entityId` is not a room ID. A body that is not valid JSON is refused with 400 as well. |  -  |
 | **401** | Missing `asc_auth_key` cookie or `Authorization` header. |  -  |
 | **403** | AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API. |  -  |
 | **413** | The request body is larger than 100 KB, the JSON parser's limit on this route. |  -  |
 | **500** | Unhandled failure. The reason is logged server-side and never echoed back. |  -  |
+| **502** | The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read. |  -  |
+| **503** | The DocSpace AI service or the Files API is unavailable; its status is relayed as it came. |  -  |
 
 
 ## aiPreferencesGetDeepMode
@@ -176,6 +178,8 @@ public class Example {
 | **401** | Missing `asc_auth_key` cookie or `Authorization` header. |  -  |
 | **403** | AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API. |  -  |
 | **500** | Unhandled failure. The reason is logged server-side and never echoed back. |  -  |
+| **502** | The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read. |  -  |
+| **503** | The DocSpace AI service or the Files API is unavailable; its status is relayed as it came. |  -  |
 
 
 ## aiPreferencesGetReasoningLevel
@@ -257,6 +261,8 @@ public class Example {
 | **401** | Missing `asc_auth_key` cookie or `Authorization` header. |  -  |
 | **403** | AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API. |  -  |
 | **500** | Unhandled failure. The reason is logged server-side and never echoed back. |  -  |
+| **502** | The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read. |  -  |
+| **503** | The DocSpace AI service or the Files API is unavailable; its status is relayed as it came. |  -  |
 
 
 ## aiPreferencesGetToolPermissionMode
@@ -338,6 +344,8 @@ public class Example {
 | **401** | Missing `asc_auth_key` cookie or `Authorization` header. |  -  |
 | **403** | AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API. |  -  |
 | **500** | Unhandled failure. The reason is logged server-side and never echoed back. |  -  |
+| **502** | The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read. |  -  |
+| **503** | The DocSpace AI service or the Files API is unavailable; its status is relayed as it came. |  -  |
 
 
 ## aiPreferencesIsDeepModeSet
@@ -419,6 +427,8 @@ public class Example {
 | **401** | Missing `asc_auth_key` cookie or `Authorization` header. |  -  |
 | **403** | AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API. |  -  |
 | **500** | Unhandled failure. The reason is logged server-side and never echoed back. |  -  |
+| **502** | The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read. |  -  |
+| **503** | The DocSpace AI service or the Files API is unavailable; its status is relayed as it came. |  -  |
 
 
 ## aiPreferencesSetDeepMode
@@ -489,18 +499,20 @@ public class Example {
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, text/plain
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Confirms the preference was stored. |  -  |
-| **400** | `value` is missing or is not a boolean, or `entityId` is not a room ID. |  -  |
+| **400** | `value` is missing or is not a boolean, or `entityId` is not a room ID. A body that is not valid JSON is refused with 400 as well. |  -  |
 | **401** | Missing `asc_auth_key` cookie or `Authorization` header. |  -  |
 | **403** | AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API. |  -  |
 | **413** | The request body is larger than 100 KB, the JSON parser's limit on this route. |  -  |
 | **500** | Unhandled failure. The reason is logged server-side and never echoed back. |  -  |
+| **502** | The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read. |  -  |
+| **503** | The DocSpace AI service or the Files API is unavailable; its status is relayed as it came. |  -  |
 
 
 ## aiPreferencesSetReasoningLevel
@@ -571,18 +583,20 @@ public class Example {
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, text/plain
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Success. |  -  |
-| **400** | `value` is not one of the depths, or `entityId` is not a room ID. |  -  |
+| **400** | `value` is not one of the depths, or `entityId` is not a room ID. A body that is not valid JSON is refused with 400 as well. |  -  |
 | **401** | Missing `asc_auth_key` cookie or `Authorization` header. |  -  |
 | **403** | AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API. |  -  |
 | **413** | The request body is larger than 100 KB, the JSON parser's limit on this route. |  -  |
 | **500** | Unhandled failure. The reason is logged server-side and never echoed back. |  -  |
+| **502** | The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read. |  -  |
+| **503** | The DocSpace AI service or the Files API is unavailable; its status is relayed as it came. |  -  |
 
 
 ## aiPreferencesSetToolPermissionMode
@@ -653,16 +667,18 @@ public class Example {
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, text/plain
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Confirms the preference was stored. |  -  |
-| **400** | `value` is not one of `ask`, `auto`, `allow`, or `entityId` is not a room ID. |  -  |
+| **400** | `value` is not one of `ask`, `auto`, `allow`, or `entityId` is not a room ID. A body that is not valid JSON is refused with 400 as well. |  -  |
 | **401** | Missing `asc_auth_key` cookie or `Authorization` header. |  -  |
 | **403** | AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API. |  -  |
 | **413** | The request body is larger than 100 KB, the JSON parser's limit on this route. |  -  |
 | **500** | Unhandled failure. The reason is logged server-side and never echoed back. |  -  |
+| **502** | The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read. |  -  |
+| **503** | The DocSpace AI service or the Files API is unavailable; its status is relayed as it came. |  -  |
 

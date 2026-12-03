@@ -31,6 +31,7 @@ One event of a chat stream, told apart by `type`: `message-start`, `message-delt
 | MESSAGE_INCOMPLETE | &quot;message-incomplete&quot; |
 | TOOL_CALL_PENDING | &quot;tool-call-pending&quot; |
 | THREAD_TITLE | &quot;thread-title&quot; |
+| CONTEXT_COMPACTED | &quot;context-compacted&quot; |
 
 
 

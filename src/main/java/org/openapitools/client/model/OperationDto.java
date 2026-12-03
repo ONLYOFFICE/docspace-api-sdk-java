@@ -24,7 +24,11 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import org.openapitools.client.model.ApiDateTime;
+import org.openapitools.client.model.OperationSourceDto;
 import org.openapitools.client.model.OperationTokenUsageDto;
 import org.openapitools.client.model.OperationType;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -39,7 +43,7 @@ import java.net.URLEncoder;
 import java.util.StringJoiner;
 
 /**
- * One movement on the portal wallet: what it was for, who caused it, and how much money it moved.
+ * One movement on the portal wallet or its bonus balance: what it was for, who caused it, and how much money it moved.
  */
 @JsonPropertyOrder({
   OperationDto.JSON_PROPERTY_DATE,
@@ -51,6 +55,8 @@ import java.util.StringJoiner;
   OperationDto.JSON_PROPERTY_CURRENCY,
   OperationDto.JSON_PROPERTY_CREDIT,
   OperationDto.JSON_PROPERTY_DEBIT,
+  OperationDto.JSON_PROPERTY_BYOK,
+  OperationDto.JSON_PROPERTY_PROVIDER,
   OperationDto.JSON_PROPERTY_COST,
   OperationDto.JSON_PROPERTY_PARTICIPANT_NAME,
   OperationDto.JSON_PROPERTY_PARTICIPANT_DISPLAY_NAME,
@@ -58,6 +64,7 @@ import java.util.StringJoiner;
   OperationDto.JSON_PROPERTY_SOURCE_TITLE,
   OperationDto.JSON_PROPERTY_SOURCE_ID,
   OperationDto.JSON_PROPERTY_TOKEN_USAGE,
+  OperationDto.JSON_PROPERTY_SOURCES,
   OperationDto.JSON_PROPERTY_TYPE
 })
 
@@ -89,6 +96,12 @@ public class OperationDto {
   public static final String JSON_PROPERTY_DEBIT = "debit";
   @javax.annotation.Nullable  private Double debit;
 
+  public static final String JSON_PROPERTY_BYOK = "byok";
+  @javax.annotation.Nullable  private Boolean byok;
+
+  public static final String JSON_PROPERTY_PROVIDER = "provider";
+  @javax.annotation.Nullable  private JsonNullable<String> provider = JsonNullable.<String>undefined();
+
   public static final String JSON_PROPERTY_COST = "cost";
   @javax.annotation.Nullable  private JsonNullable<Double> cost = JsonNullable.<Double>undefined();
 
@@ -109,6 +122,9 @@ public class OperationDto {
 
   public static final String JSON_PROPERTY_TOKEN_USAGE = "tokenUsage";
   @javax.annotation.Nullable  private OperationTokenUsageDto tokenUsage;
+
+  public static final String JSON_PROPERTY_SOURCES = "sources";
+  @javax.annotation.Nullable  private JsonNullable<List<OperationSourceDto>> sources = JsonNullable.<List<OperationSourceDto>>undefined();
 
   public static final String JSON_PROPERTY_TYPE = "type";
   @javax.annotation.Nullable  private OperationType type;
@@ -327,7 +343,7 @@ public class OperationDto {
   }
 
   /**
-   * The amount that went into the wallet. It is `0` on a movement that only took money out, so the pair of  `credit` and `debit` is what shows which way the money went; the `credit` and `debit` filters of the  operation select the two directions by exactly this.
+   * The whole amount that came in - a top-up, a refund or a bonus credit. It is `0` on a movement that only took  money out, so the pair of `credit` and `debit` is what shows which way the money went; the `credit` and `debit`  filters of the operation select the two directions by exactly this. `sources` gives the part on the bonus.
    * @return credit
    */
   @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_CREDIT, required = false)
@@ -351,7 +367,7 @@ public class OperationDto {
   }
 
   /**
-   * The amount that was taken out of the wallet, `0` on a movement that put money in.
+   * The whole amount that went out - from the wallet money and the bonus together, or an expired bonus - and `0` on  a movement that put money in. `sources` gives the part on the bonus.
    * @return debit
    */
   @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_DEBIT, required = false)
@@ -366,6 +382,61 @@ public class OperationDto {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setDebit(@javax.annotation.Nullable Double debit) {
     this.debit = debit;
+  }
+
+  public OperationDto byok(@javax.annotation.Nullable Boolean byok) {
+    
+    this.byok = byok;
+    return this;
+  }
+
+  /**
+   * Whether the AI operation ran on the portal's own provider key.
+   * @return byok
+   */
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_BYOK, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public Boolean getByok() {
+    return byok;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_BYOK, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setByok(@javax.annotation.Nullable Boolean byok) {
+    this.byok = byok;
+  }
+
+  public OperationDto provider(@javax.annotation.Nullable String provider) {
+    this.provider = JsonNullable.<String>of(provider);
+    
+    return this;
+  }
+
+  /**
+   * The AI provider that ran the operation; `null` when it was not recorded.
+   * @return provider
+   */
+  @javax.annotation.Nullable  @JsonIgnore
+
+  public String getProvider() {
+        return provider.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_PROVIDER, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public JsonNullable<String> getProvider_JsonNullable() {
+    return provider;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_PROVIDER)
+  public void setProvider_JsonNullable(JsonNullable<String> provider) {
+    this.provider = provider;
+  }
+
+  public void setProvider(@javax.annotation.Nullable String provider) {
+    this.provider = JsonNullable.<String>of(provider);
   }
 
   public OperationDto cost(@javax.annotation.Nullable Double cost) {
@@ -578,6 +649,49 @@ public class OperationDto {
     this.tokenUsage = tokenUsage;
   }
 
+  public OperationDto sources(@javax.annotation.Nullable List<OperationSourceDto> sources) {
+    this.sources = JsonNullable.<List<OperationSourceDto>>of(sources);
+    
+    return this;
+  }
+
+  public OperationDto addSourcesItem(OperationSourceDto sourcesItem) {
+    if (this.sources == null || !this.sources.isPresent()) {
+      this.sources = JsonNullable.<List<OperationSourceDto>>of(new ArrayList<>());
+    }
+    try {
+      this.sources.get().add(sourcesItem);
+    } catch (java.util.NoSuchElementException e) {
+      // this can never happen, as we make sure above that the value is present
+    }
+    return this;
+  }
+
+  /**
+   * Which sub-accounts of the portal the amount was taken from or put on, and how much fell on each - one charge  may be paid partly from the bonuses and partly from the money paid into the wallet. It is `null` on a movement  the accounting service reported without the split.
+   * @return sources
+   */
+  @javax.annotation.Nullable  @JsonIgnore
+
+  public List<OperationSourceDto> getSources() {
+        return sources.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_SOURCES, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public JsonNullable<List<OperationSourceDto>> getSources_JsonNullable() {
+    return sources;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_SOURCES)
+  public void setSources_JsonNullable(JsonNullable<List<OperationSourceDto>> sources) {
+    this.sources = sources;
+  }
+
+  public void setSources(@javax.annotation.Nullable List<OperationSourceDto> sources) {
+    this.sources = JsonNullable.<List<OperationSourceDto>>of(sources);
+  }
+
   public OperationDto type(@javax.annotation.Nullable OperationType type) {
     
     this.type = type;
@@ -585,7 +699,7 @@ public class OperationDto {
   }
 
   /**
-   * What kind of movement this is - a payment, a charge, a refund, a correction. It is what the `type` filter  matches on, and `Unknown` covers a movement the billing service reported under a kind this build does not  recognise.
+   * What kind of movement this is - a payment, a charge, a refund, a correction, a bonus credit or a bonus  expiration. It is what the `type` filter matches on, and `Unknown` covers a movement the billing service reported under a kind this build does not  recognise.
    * @return type
    */
   @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
@@ -620,6 +734,8 @@ public class OperationDto {
         equalsNullable(this.currency, operationDto.currency) &&
         Objects.equals(this.credit, operationDto.credit) &&
         Objects.equals(this.debit, operationDto.debit) &&
+        Objects.equals(this.byok, operationDto.byok) &&
+        equalsNullable(this.provider, operationDto.provider) &&
         equalsNullable(this.cost, operationDto.cost) &&
         equalsNullable(this.participantName, operationDto.participantName) &&
         equalsNullable(this.participantDisplayName, operationDto.participantDisplayName) &&
@@ -627,6 +743,7 @@ public class OperationDto {
         equalsNullable(this.sourceTitle, operationDto.sourceTitle) &&
         equalsNullable(this.sourceId, operationDto.sourceId) &&
         Objects.equals(this.tokenUsage, operationDto.tokenUsage) &&
+        equalsNullable(this.sources, operationDto.sources) &&
         Objects.equals(this.type, operationDto.type);
   }
 
@@ -636,7 +753,7 @@ public class OperationDto {
 
   @Override
   public int hashCode() {
-    return Objects.hash(date, hashCodeNullable(service), hashCodeNullable(description), hashCodeNullable(details), hashCodeNullable(serviceUnit), quantity, hashCodeNullable(currency), credit, debit, hashCodeNullable(cost), hashCodeNullable(participantName), hashCodeNullable(participantDisplayName), hashCodeNullable(sourceType), hashCodeNullable(sourceTitle), hashCodeNullable(sourceId), tokenUsage, type);
+    return Objects.hash(date, hashCodeNullable(service), hashCodeNullable(description), hashCodeNullable(details), hashCodeNullable(serviceUnit), quantity, hashCodeNullable(currency), credit, debit, byok, hashCodeNullable(provider), hashCodeNullable(cost), hashCodeNullable(participantName), hashCodeNullable(participantDisplayName), hashCodeNullable(sourceType), hashCodeNullable(sourceTitle), hashCodeNullable(sourceId), tokenUsage, hashCodeNullable(sources), type);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -659,6 +776,8 @@ public class OperationDto {
     sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
     sb.append("    credit: ").append(toIndentedString(credit)).append("\n");
     sb.append("    debit: ").append(toIndentedString(debit)).append("\n");
+    sb.append("    byok: ").append(toIndentedString(byok)).append("\n");
+    sb.append("    provider: ").append(toIndentedString(provider)).append("\n");
     sb.append("    cost: ").append(toIndentedString(cost)).append("\n");
     sb.append("    participantName: ").append(toIndentedString(participantName)).append("\n");
     sb.append("    participantDisplayName: ").append(toIndentedString(participantDisplayName)).append("\n");
@@ -666,6 +785,7 @@ public class OperationDto {
     sb.append("    sourceTitle: ").append(toIndentedString(sourceTitle)).append("\n");
     sb.append("    sourceId: ").append(toIndentedString(sourceId)).append("\n");
     sb.append("    tokenUsage: ").append(toIndentedString(tokenUsage)).append("\n");
+    sb.append("    sources: ").append(toIndentedString(sources)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -799,6 +919,26 @@ public class OperationDto {
       }
     }
 
+    // add `byok` to the URL query string
+    if (getByok() != null) {
+      try {
+        joiner.add(String.format("%sbyok%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getByok()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
+    // add `provider` to the URL query string
+    if (getProvider() != null) {
+      try {
+        joiner.add(String.format("%sprovider%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getProvider()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
     // add `cost` to the URL query string
     if (getCost() != null) {
       try {
@@ -862,6 +1002,16 @@ public class OperationDto {
     // add `tokenUsage` to the URL query string
     if (getTokenUsage() != null) {
       joiner.add(getTokenUsage().toUrlQueryString(prefix + "tokenUsage" + suffix));
+    }
+
+    // add `sources` to the URL query string
+    if (getSources() != null) {
+      for (int i = 0; i < getSources().size(); i++) {
+        if (getSources().get(i) != null) {
+          joiner.add(getSources().get(i).toUrlQueryString(String.format("%ssources%s%s", prefix, suffix,
+              "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+        }
+      }
     }
 
     // add `type` to the URL query string

@@ -52,6 +52,8 @@ public class TenantWalletServiceSettingsDto {
    * The list of the enabled wallet services.
    */
   public enum EnabledServicesEnum {
+    AdminYear(Integer.valueOf(-19)),
+    
     AISearch(Integer.valueOf(-18)),
     
     DocsCloudDevPack(Integer.valueOf(-16)),

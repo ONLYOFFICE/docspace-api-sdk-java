@@ -87,7 +87,8 @@ import java.util.StringJoiner;
   ThirdPartyFolderDto.JSON_PROPERTY_ROOT_ROOM_TYPE,
   ThirdPartyFolderDto.JSON_PROPERTY_SAVE_FORM_AS_X_L_S_X,
   ThirdPartyFolderDto.JSON_PROPERTY_SEND_FORM_TO_EXTERNAL_D_B,
-  ThirdPartyFolderDto.JSON_PROPERTY_ORIGINAL_FORM_ID
+  ThirdPartyFolderDto.JSON_PROPERTY_ORIGINAL_FORM_ID,
+  ThirdPartyFolderDto.JSON_PROPERTY_LINKED_PROJECTS_COUNT
 })
 
 @JsonIgnoreProperties(
@@ -178,6 +179,9 @@ public class ThirdPartyFolderDto extends ThirdPartyFileEntryDto {
   public static final String JSON_PROPERTY_ORIGINAL_FORM_ID = "originalFormId";
   @javax.annotation.Nullable  private JsonNullable<Integer> originalFormId = JsonNullable.<Integer>undefined();
 
+  public static final String JSON_PROPERTY_LINKED_PROJECTS_COUNT = "linkedProjectsCount";
+  @javax.annotation.Nullable  private JsonNullable<Integer> linkedProjectsCount = JsonNullable.<Integer>undefined();
+
   public ThirdPartyFolderDto() {
 
   }
@@ -221,7 +225,7 @@ public class ThirdPartyFolderDto extends ThirdPartyFileEntryDto {
   }
 
   /**
-   * How many files lie directly in the folder, without counting the subfolders. The roots of the `Rooms`, room  templates, default templates and AI agents sections always report 0, because the number is not collected for  them.
+   * How many files lie directly in the folder, without counting the subfolders. Always 0 for an AI project, whose  files no listing shows, and for the roots of the `Rooms`, room templates, default templates, AI agents and AI  rooms sections, for which the number is not collected.
    * @return filesCount
    */
   @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_FILES_COUNT, required = false)
@@ -245,7 +249,7 @@ public class ThirdPartyFolderDto extends ThirdPartyFileEntryDto {
   }
 
   /**
-   * How many subfolders lie directly in the folder. For an AI room the two service subfolders it always holds are  subtracted, so the number matches what a listing of it shows, and the roots of the `Rooms`, templates and AI  agents sections report 0.
+   * How many subfolders lie directly in the folder. For an AI room the two service subfolders it always holds are  subtracted, so the number matches what a listing of it shows. Always 0 for an AI project, whose thread folders  no listing shows, and for the roots of the `Rooms`, room templates, default templates, AI agents and AI rooms  sections.
    * @return foldersCount
    */
   @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_FOLDERS_COUNT, required = false)
@@ -700,7 +704,7 @@ public class ThirdPartyFolderDto extends ThirdPartyFileEntryDto {
   }
 
   /**
-   * How much the files of the room take, in bytes, as of the last time the counter was recomputed. The counter is  refreshed when a file operation finishes, so a read right after an upload or a deletion can still report the  previous figure. Null for a folder that is not a room.
+   * How much the files of the room take, in bytes, as of the last time the counter was recomputed. The counter is  refreshed when a file operation finishes, so a read right after an upload or a deletion can still report the  previous figure. Null for a folder that is not a room, and for an AI project the caller may not edit: the files  of a project belong to the members who added them, so only who manages the project sees their total.
    * @return usedSpace
    */
   @javax.annotation.Nullable  @JsonIgnore
@@ -929,6 +933,37 @@ public class ThirdPartyFolderDto extends ThirdPartyFileEntryDto {
     this.originalFormId = JsonNullable.<Integer>of(originalFormId);
   }
 
+  public ThirdPartyFolderDto linkedProjectsCount(@javax.annotation.Nullable Integer linkedProjectsCount) {
+    this.linkedProjectsCount = JsonNullable.<Integer>of(linkedProjectsCount);
+    
+    return this;
+  }
+
+  /**
+   * How many AI projects use the room as a source. Every project the room is linked to is counted, the ones the  caller may not read included, so the number can be higher than the list of `GET  api/2.0/files/rooms/{id}/projects` is long. 0 means that no project uses the room. Filled in for a Knowledge  and an Instructions room only: null for every other room type, an AI project included, and for a folder that  is not a room.
+   * @return linkedProjectsCount
+   */
+  @javax.annotation.Nullable  @JsonIgnore
+
+  public Integer getLinkedProjectsCount() {
+        return linkedProjectsCount.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_LINKED_PROJECTS_COUNT, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public JsonNullable<Integer> getLinkedProjectsCount_JsonNullable() {
+    return linkedProjectsCount;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_LINKED_PROJECTS_COUNT)
+  public void setLinkedProjectsCount_JsonNullable(JsonNullable<Integer> linkedProjectsCount) {
+    this.linkedProjectsCount = linkedProjectsCount;
+  }
+
+  public void setLinkedProjectsCount(@javax.annotation.Nullable Integer linkedProjectsCount) {
+    this.linkedProjectsCount = JsonNullable.<Integer>of(linkedProjectsCount);
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -965,6 +1000,7 @@ public class ThirdPartyFolderDto extends ThirdPartyFileEntryDto {
         equalsNullable(this.saveFormAsXLSX, thirdPartyFolderDto.saveFormAsXLSX) &&
         equalsNullable(this.sendFormToExternalDB, thirdPartyFolderDto.sendFormToExternalDB) &&
         equalsNullable(this.originalFormId, thirdPartyFolderDto.originalFormId) &&
+        equalsNullable(this.linkedProjectsCount, thirdPartyFolderDto.linkedProjectsCount) &&
         super.equals(o);
   }
 
@@ -974,7 +1010,7 @@ public class ThirdPartyFolderDto extends ThirdPartyFileEntryDto {
 
   @Override
   public int hashCode() {
-    return Objects.hash(hashCodeNullable(parentId), filesCount, foldersCount, hashCodeNullable(isShareable), _new, mute, hashCodeNullable(tags), logo, pinned, roomType, _private, indexing, denyDownload, lifetime, watermark, type, hashCodeNullable(inRoom), hashCodeNullable(quotaLimit), hashCodeNullable(isCustomQuota), hashCodeNullable(usedSpace), hashCodeNullable(passwordProtected), hashCodeNullable(expired), chatSettings, rootRoomType, hashCodeNullable(saveFormAsXLSX), hashCodeNullable(sendFormToExternalDB), hashCodeNullable(originalFormId), super.hashCode());
+    return Objects.hash(hashCodeNullable(parentId), filesCount, foldersCount, hashCodeNullable(isShareable), _new, mute, hashCodeNullable(tags), logo, pinned, roomType, _private, indexing, denyDownload, lifetime, watermark, type, hashCodeNullable(inRoom), hashCodeNullable(quotaLimit), hashCodeNullable(isCustomQuota), hashCodeNullable(usedSpace), hashCodeNullable(passwordProtected), hashCodeNullable(expired), chatSettings, rootRoomType, hashCodeNullable(saveFormAsXLSX), hashCodeNullable(sendFormToExternalDB), hashCodeNullable(originalFormId), hashCodeNullable(linkedProjectsCount), super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1016,6 +1052,7 @@ public class ThirdPartyFolderDto extends ThirdPartyFileEntryDto {
     sb.append("    saveFormAsXLSX: ").append(toIndentedString(saveFormAsXLSX)).append("\n");
     sb.append("    sendFormToExternalDB: ").append(toIndentedString(sendFormToExternalDB)).append("\n");
     sb.append("    originalFormId: ").append(toIndentedString(originalFormId)).append("\n");
+    sb.append("    linkedProjectsCount: ").append(toIndentedString(linkedProjectsCount)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -1117,6 +1154,16 @@ public class ThirdPartyFolderDto extends ThirdPartyFileEntryDto {
     if (getSharedExternal() != null) {
       try {
         joiner.add(String.format("%ssharedExternal%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getSharedExternal()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
+    // add `externalLinksCount` to the URL query string
+    if (getExternalLinksCount() != null) {
+      try {
+        joiner.add(String.format("%sexternalLinksCount%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getExternalLinksCount()), "UTF-8").replaceAll("\\+", "%20")));
       } catch (UnsupportedEncodingException e) {
         // Should never happen, UTF-8 is always supported
         throw new RuntimeException(e);
@@ -1660,6 +1707,16 @@ public class ThirdPartyFolderDto extends ThirdPartyFileEntryDto {
     if (getOriginalFormId() != null) {
       try {
         joiner.add(String.format("%soriginalFormId%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getOriginalFormId()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
+    // add `linkedProjectsCount` to the URL query string
+    if (getLinkedProjectsCount() != null) {
+      try {
+        joiner.add(String.format("%slinkedProjectsCount%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getLinkedProjectsCount()), "UTF-8").replaceAll("\\+", "%20")));
       } catch (UnsupportedEncodingException e) {
         // Should never happen, UTF-8 is always supported
         throw new RuntimeException(e);

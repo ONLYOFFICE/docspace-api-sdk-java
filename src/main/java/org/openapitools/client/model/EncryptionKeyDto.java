@@ -46,7 +46,9 @@ import java.util.StringJoiner;
   EncryptionKeyDto.JSON_PROPERTY_DATE,
   EncryptionKeyDto.JSON_PROPERTY_PUBLIC_KEY,
   EncryptionKeyDto.JSON_PROPERTY_PRIVATE_KEY_ENC,
-  EncryptionKeyDto.JSON_PROPERTY_CRYPTO_ENGINE_ID
+  EncryptionKeyDto.JSON_PROPERTY_CRYPTO_ENGINE_ID,
+  EncryptionKeyDto.JSON_PROPERTY_IS_LINK,
+  EncryptionKeyDto.JSON_PROPERTY_FILE_KEY_ENC
 })
 
 public class EncryptionKeyDto {
@@ -67,6 +69,12 @@ public class EncryptionKeyDto {
 
   public static final String JSON_PROPERTY_CRYPTO_ENGINE_ID = "cryptoEngineId";
   @javax.annotation.Nullable  private JsonNullable<String> cryptoEngineId = JsonNullable.<String>undefined();
+
+  public static final String JSON_PROPERTY_IS_LINK = "isLink";
+  @javax.annotation.Nullable  private JsonNullable<Boolean> isLink = JsonNullable.<Boolean>undefined();
+
+  public static final String JSON_PROPERTY_FILE_KEY_ENC = "fileKeyEnc";
+  @javax.annotation.Nullable  private JsonNullable<String> fileKeyEnc = JsonNullable.<String>undefined();
 
   public EncryptionKeyDto() {
   }
@@ -127,7 +135,7 @@ public class EncryptionKeyDto {
   }
 
   /**
-   * When this key material was written. Rotating the pair refreshes it, so it dates the material that is being  reported rather than the first appearance of the identifier. A pair stored before key sets existed (the one with  the all-zero identifier) has no recorded date and reports `0001-01-01T00:00:00` until it is rotated.
+   * When this key material was written. Rotating the pair refreshes it, so it dates the material that is being  reported rather than the first appearance of the identifier. A pair stored before key sets existed (the one with  the all-zero identifier) has no recorded date and reports `0001-01-01T00:00:00` until it is rotated. The entry  of a link (`isLink` true) has no date of its own and reports the time of the answer.
    * @return date
    */
   @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_DATE, required = false)
@@ -237,6 +245,68 @@ public class EncryptionKeyDto {
     this.cryptoEngineId = JsonNullable.<String>of(cryptoEngineId);
   }
 
+  public EncryptionKeyDto isLink(@javax.annotation.Nullable Boolean isLink) {
+    this.isLink = JsonNullable.<Boolean>of(isLink);
+    
+    return this;
+  }
+
+  /**
+   * True when the entry is an external link of a private room or of an item in it, not a member's key. Then  `id` and `userId` are the link's id, `publicKey` is its public key, and there is never a private half. A client  wraps the key of a file for each link that covers the file. The field is absent for a member's key.
+   * @return isLink
+   */
+  @javax.annotation.Nullable  @JsonIgnore
+
+  public Boolean getIsLink() {
+        return isLink.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_IS_LINK, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public JsonNullable<Boolean> getIsLink_JsonNullable() {
+    return isLink;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_IS_LINK)
+  public void setIsLink_JsonNullable(JsonNullable<Boolean> isLink) {
+    this.isLink = isLink;
+  }
+
+  public void setIsLink(@javax.annotation.Nullable Boolean isLink) {
+    this.isLink = JsonNullable.<Boolean>of(isLink);
+  }
+
+  public EncryptionKeyDto fileKeyEnc(@javax.annotation.Nullable String fileKeyEnc) {
+    this.fileKeyEnc = JsonNullable.<String>of(fileKeyEnc);
+    
+    return this;
+  }
+
+  /**
+   * The key of the file, wrapped for the link by the member who issued it. It is present only on the link entry that  a visitor of a link gets for a file. Null means that no member has wrapped the key for the link yet, so the file  cannot be opened through the link for now.
+   * @return fileKeyEnc
+   */
+  @javax.annotation.Nullable  @JsonIgnore
+
+  public String getFileKeyEnc() {
+        return fileKeyEnc.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_FILE_KEY_ENC, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public JsonNullable<String> getFileKeyEnc_JsonNullable() {
+    return fileKeyEnc;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_FILE_KEY_ENC)
+  public void setFileKeyEnc_JsonNullable(JsonNullable<String> fileKeyEnc) {
+    this.fileKeyEnc = fileKeyEnc;
+  }
+
+  public void setFileKeyEnc(@javax.annotation.Nullable String fileKeyEnc) {
+    this.fileKeyEnc = JsonNullable.<String>of(fileKeyEnc);
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -251,7 +321,9 @@ public class EncryptionKeyDto {
         Objects.equals(this.date, encryptionKeyDto.date) &&
         equalsNullable(this.publicKey, encryptionKeyDto.publicKey) &&
         equalsNullable(this.privateKeyEnc, encryptionKeyDto.privateKeyEnc) &&
-        equalsNullable(this.cryptoEngineId, encryptionKeyDto.cryptoEngineId);
+        equalsNullable(this.cryptoEngineId, encryptionKeyDto.cryptoEngineId) &&
+        equalsNullable(this.isLink, encryptionKeyDto.isLink) &&
+        equalsNullable(this.fileKeyEnc, encryptionKeyDto.fileKeyEnc);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -260,7 +332,7 @@ public class EncryptionKeyDto {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, userId, date, hashCodeNullable(publicKey), hashCodeNullable(privateKeyEnc), hashCodeNullable(cryptoEngineId));
+    return Objects.hash(id, userId, date, hashCodeNullable(publicKey), hashCodeNullable(privateKeyEnc), hashCodeNullable(cryptoEngineId), hashCodeNullable(isLink), hashCodeNullable(fileKeyEnc));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -280,6 +352,8 @@ public class EncryptionKeyDto {
     sb.append("    publicKey: ").append(toIndentedString(publicKey)).append("\n");
     sb.append("    privateKeyEnc: ").append(toIndentedString(privateKeyEnc)).append("\n");
     sb.append("    cryptoEngineId: ").append(toIndentedString(cryptoEngineId)).append("\n");
+    sb.append("    isLink: ").append(toIndentedString(isLink)).append("\n");
+    sb.append("    fileKeyEnc: ").append(toIndentedString(fileKeyEnc)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -381,6 +455,26 @@ public class EncryptionKeyDto {
     if (getCryptoEngineId() != null) {
       try {
         joiner.add(String.format("%scryptoEngineId%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getCryptoEngineId()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
+    // add `isLink` to the URL query string
+    if (getIsLink() != null) {
+      try {
+        joiner.add(String.format("%sisLink%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getIsLink()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
+    // add `fileKeyEnc` to the URL query string
+    if (getFileKeyEnc() != null) {
+      try {
+        joiner.add(String.format("%sfileKeyEnc%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getFileKeyEnc()), "UTF-8").replaceAll("\\+", "%20")));
       } catch (UnsupportedEncodingException e) {
         // Should never happen, UTF-8 is always supported
         throw new RuntimeException(e);

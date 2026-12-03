@@ -36,17 +36,45 @@ import java.util.StringJoiner;
  * AiProfilesTestConnection200Response
  */
 @JsonPropertyOrder({
+  AiProfilesTestConnection200Response.JSON_PROPERTY_FIELD,
   AiProfilesTestConnection200Response.JSON_PROPERTY_MESSAGE
 })
 @JsonTypeName("aiProfilesTestConnection_200_response")
 
 public class AiProfilesTestConnection200Response {
+  public static final String JSON_PROPERTY_FIELD = "field";
+  @javax.annotation.Nullable  private String field;
+
   public static final String JSON_PROPERTY_MESSAGE = "message";
   @javax.annotation.Nullable  private String message;
 
   public AiProfilesTestConnection200Response() {
   }
 
+
+  public AiProfilesTestConnection200Response field(@javax.annotation.Nullable String field) {
+    
+    this.field = field;
+    return this;
+  }
+
+  /**
+   * The field of the profile the provider refused, when the engine can tell.
+   * @return field
+   */
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_FIELD, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public String getField() {
+    return field;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_FIELD, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setField(@javax.annotation.Nullable String field) {
+    this.field = field;
+  }
 
   public AiProfilesTestConnection200Response message(@javax.annotation.Nullable String message) {
     
@@ -55,7 +83,7 @@ public class AiProfilesTestConnection200Response {
   }
 
   /**
-   * Get message
+   * Why the test failed.
    * @return message
    */
   @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_MESSAGE, required = false)
@@ -81,18 +109,20 @@ public class AiProfilesTestConnection200Response {
       return false;
     }
     AiProfilesTestConnection200Response aiProfilesTestConnection200Response = (AiProfilesTestConnection200Response) o;
-    return Objects.equals(this.message, aiProfilesTestConnection200Response.message);
+    return Objects.equals(this.field, aiProfilesTestConnection200Response.field) &&
+        Objects.equals(this.message, aiProfilesTestConnection200Response.message);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(message);
+    return Objects.hash(field, message);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class AiProfilesTestConnection200Response {\n");
+    sb.append("    field: ").append(toIndentedString(field)).append("\n");
     sb.append("    message: ").append(toIndentedString(message)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -140,6 +170,16 @@ public class AiProfilesTestConnection200Response {
     }
 
     StringJoiner joiner = new StringJoiner("&");
+
+    // add `field` to the URL query string
+    if (getField() != null) {
+      try {
+        joiner.add(String.format("%sfield%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getField()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
 
     // add `message` to the URL query string
     if (getMessage() != null) {

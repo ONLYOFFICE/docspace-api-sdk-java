@@ -17,6 +17,7 @@ The wallet services an administrator switched on for the portal by hand.
 
 | Name | Value |
 |---- | -----|
+| AdminYear | -19 |
 | AISearch | -18 |
 | DocsCloudDevPack | -16 |
 | DocsCloud | -15 |

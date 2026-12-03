@@ -54,7 +54,10 @@ import java.util.StringJoiner;
   ExternalShareDto.JSON_PROPERTY_SHARED,
   ExternalShareDto.JSON_PROPERTY_LINK_ID,
   ExternalShareDto.JSON_PROPERTY_IS_AUTHENTICATED,
-  ExternalShareDto.JSON_PROPERTY_IS_ROOM_MEMBER
+  ExternalShareDto.JSON_PROPERTY_IS_ROOM_MEMBER,
+  ExternalShareDto.JSON_PROPERTY_IS_PRIVATE,
+  ExternalShareDto.JSON_PROPERTY_PASSWORD_REQUIRED,
+  ExternalShareDto.JSON_PROPERTY_LINK_PRIVATE_KEY_ENC
 })
 
 public class ExternalShareDto {
@@ -97,6 +100,15 @@ public class ExternalShareDto {
   public static final String JSON_PROPERTY_IS_ROOM_MEMBER = "isRoomMember";
   @javax.annotation.Nullable  private Boolean isRoomMember;
 
+  public static final String JSON_PROPERTY_IS_PRIVATE = "isPrivate";
+  @javax.annotation.Nullable  private JsonNullable<Boolean> isPrivate = JsonNullable.<Boolean>undefined();
+
+  public static final String JSON_PROPERTY_PASSWORD_REQUIRED = "passwordRequired";
+  @javax.annotation.Nullable  private JsonNullable<Boolean> passwordRequired = JsonNullable.<Boolean>undefined();
+
+  public static final String JSON_PROPERTY_LINK_PRIVATE_KEY_ENC = "linkPrivateKeyEnc";
+  @javax.annotation.Nullable  private JsonNullable<String> linkPrivateKeyEnc = JsonNullable.<String>undefined();
+
   public ExternalShareDto() {
   }
 
@@ -108,7 +120,7 @@ public class ExternalShareDto {
   }
 
   /**
-   * How validating the link went. It is the first field to read: a refused link is reported here with the answer  still arriving as a success. A link that resolved describes both the entry and the link, one that is waiting  for its password describes only the entry, and one that failed outright leaves the rest of the object empty.
+   * How validating the link went. It is the first field to read: a refused link is reported here with the answer  still arriving as a success. A link that resolved describes both the entry and the link, one that is waiting  for its password describes only the entry (for a link of an item in a private room, only to a member of the  room), and one that failed outright leaves the rest of the object empty.
    * @return status
    */
   @javax.annotation.Nonnull  @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
@@ -132,7 +144,7 @@ public class ExternalShareDto {
   }
 
   /**
-   * The identifier of the room, folder or file the link points at, always rendered as a string even where the  portal stores it as a number. It is null when the link could not be resolved.
+   * The identifier of the room, folder or file the link points at, always rendered as a string even where the  portal stores it as a number. It is null when the link could not be resolved, and while a link of an item in  a private room waits for its proof, unless the caller is a member of the room.
    * @return id
    */
   @javax.annotation.Nullable  @JsonIgnore
@@ -163,7 +175,7 @@ public class ExternalShareDto {
   }
 
   /**
-   * The title of the entry the link points at, suitable for showing to the visitor before they are let in. It is  null when the link could not be resolved.
+   * The title of the entry the link points at, which the visitor gets before they are let in. It is null when the  link could not be resolved, and while a link of an item in a private room waits for its proof, unless the  caller is a member of the room.
    * @return title
    */
   @javax.annotation.Nullable  @JsonIgnore
@@ -194,7 +206,7 @@ public class ExternalShareDto {
   }
 
   /**
-   * Whether the link points at a folder - a room counts as one - or at a single file. It is null when the link  could not be resolved.
+   * Whether the link points at a folder - a room counts as one - or at a single file. It is null when the link  could not be resolved, and while a link of an item in a private room waits for its proof, unless the caller  is a member of the room.
    * @return type
    */
   @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
@@ -242,7 +254,7 @@ public class ExternalShareDto {
   }
 
   /**
-   * The identifier of the entry that was asked about through the request's file or folder parameter, echoed back  once it was found under the link's target. It is null when nothing was asked about, or when the entry lies  outside what the link opens.
+   * The identifier of the entry that was asked about through the request's file or folder parameter, echoed back  once it was found under the link's target. It is null when nothing was asked about, when the entry lies  outside what the link opens, and while a link of an item in a private room waits for its proof, unless the  caller is a member of the room.
    * @return entityId
    */
   @javax.annotation.Nullable  @JsonIgnore
@@ -328,7 +340,7 @@ public class ExternalShareDto {
   }
 
   /**
-   * True when the link opens a whole room rather than one entry inside it. It is null for a link to a file and for  a link that did not resolve.
+   * True when the link opens a whole room rather than one entry inside it. It is null for a link to a file, for a  link that did not resolve, and while a link of an item in a private room waits for its proof, unless the  caller is a member of the room.
    * @return isRoom
    */
   @javax.annotation.Nullable  @JsonIgnore
@@ -448,6 +460,99 @@ public class ExternalShareDto {
     this.isRoomMember = isRoomMember;
   }
 
+  public ExternalShareDto isPrivate(@javax.annotation.Nullable Boolean isPrivate) {
+    this.isPrivate = JsonNullable.<Boolean>of(isPrivate);
+    
+    return this;
+  }
+
+  /**
+   * True when the link belongs to an item of a private room. Such a link opens only against a proof sent to  `POST api/2.0/files/share/{key}/password`, never against an ordinary password. The field is absent for other  links.
+   * @return isPrivate
+   */
+  @javax.annotation.Nullable  @JsonIgnore
+
+  public Boolean getIsPrivate() {
+        return isPrivate.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_IS_PRIVATE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public JsonNullable<Boolean> getIsPrivate_JsonNullable() {
+    return isPrivate;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_IS_PRIVATE)
+  public void setIsPrivate_JsonNullable(JsonNullable<Boolean> isPrivate) {
+    this.isPrivate = isPrivate;
+  }
+
+  public void setIsPrivate(@javax.annotation.Nullable Boolean isPrivate) {
+    this.isPrivate = JsonNullable.<Boolean>of(isPrivate);
+  }
+
+  public ExternalShareDto passwordRequired(@javax.annotation.Nullable Boolean passwordRequired) {
+    this.passwordRequired = JsonNullable.<Boolean>of(passwordRequired);
+    
+    return this;
+  }
+
+  /**
+   * For a link of an item of a private room: true when the visitor has to type a password to derive the proof,  false when the address alone gives it. The field is absent for other links.
+   * @return passwordRequired
+   */
+  @javax.annotation.Nullable  @JsonIgnore
+
+  public Boolean getPasswordRequired() {
+        return passwordRequired.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_PASSWORD_REQUIRED, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public JsonNullable<Boolean> getPasswordRequired_JsonNullable() {
+    return passwordRequired;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_PASSWORD_REQUIRED)
+  public void setPasswordRequired_JsonNullable(JsonNullable<Boolean> passwordRequired) {
+    this.passwordRequired = passwordRequired;
+  }
+
+  public void setPasswordRequired(@javax.annotation.Nullable Boolean passwordRequired) {
+    this.passwordRequired = JsonNullable.<Boolean>of(passwordRequired);
+  }
+
+  public ExternalShareDto linkPrivateKeyEnc(@javax.annotation.Nullable String linkPrivateKeyEnc) {
+    this.linkPrivateKeyEnc = JsonNullable.<String>of(linkPrivateKeyEnc);
+    
+    return this;
+  }
+
+  /**
+   * The private key of the link, sealed under the link's secret, as the creator's browser stored it. It is present  only in the answer to the request whose proof opened the link; the server cannot open it.
+   * @return linkPrivateKeyEnc
+   */
+  @javax.annotation.Nullable  @JsonIgnore
+
+  public String getLinkPrivateKeyEnc() {
+        return linkPrivateKeyEnc.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_LINK_PRIVATE_KEY_ENC, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public JsonNullable<String> getLinkPrivateKeyEnc_JsonNullable() {
+    return linkPrivateKeyEnc;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_LINK_PRIVATE_KEY_ENC)
+  public void setLinkPrivateKeyEnc_JsonNullable(JsonNullable<String> linkPrivateKeyEnc) {
+    this.linkPrivateKeyEnc = linkPrivateKeyEnc;
+  }
+
+  public void setLinkPrivateKeyEnc(@javax.annotation.Nullable String linkPrivateKeyEnc) {
+    this.linkPrivateKeyEnc = JsonNullable.<String>of(linkPrivateKeyEnc);
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -469,7 +574,10 @@ public class ExternalShareDto {
         Objects.equals(this.shared, externalShareDto.shared) &&
         Objects.equals(this.linkId, externalShareDto.linkId) &&
         Objects.equals(this.isAuthenticated, externalShareDto.isAuthenticated) &&
-        Objects.equals(this.isRoomMember, externalShareDto.isRoomMember);
+        Objects.equals(this.isRoomMember, externalShareDto.isRoomMember) &&
+        equalsNullable(this.isPrivate, externalShareDto.isPrivate) &&
+        equalsNullable(this.passwordRequired, externalShareDto.passwordRequired) &&
+        equalsNullable(this.linkPrivateKeyEnc, externalShareDto.linkPrivateKeyEnc);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -478,7 +586,7 @@ public class ExternalShareDto {
 
   @Override
   public int hashCode() {
-    return Objects.hash(status, hashCodeNullable(id), hashCodeNullable(title), type, tenantId, hashCodeNullable(entityId), hashCodeNullable(entityTitle), entityType, hashCodeNullable(isRoom), shared, linkId, isAuthenticated, isRoomMember);
+    return Objects.hash(status, hashCodeNullable(id), hashCodeNullable(title), type, tenantId, hashCodeNullable(entityId), hashCodeNullable(entityTitle), entityType, hashCodeNullable(isRoom), shared, linkId, isAuthenticated, isRoomMember, hashCodeNullable(isPrivate), hashCodeNullable(passwordRequired), hashCodeNullable(linkPrivateKeyEnc));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -505,6 +613,9 @@ public class ExternalShareDto {
     sb.append("    linkId: ").append(toIndentedString(linkId)).append("\n");
     sb.append("    isAuthenticated: ").append(toIndentedString(isAuthenticated)).append("\n");
     sb.append("    isRoomMember: ").append(toIndentedString(isRoomMember)).append("\n");
+    sb.append("    isPrivate: ").append(toIndentedString(isPrivate)).append("\n");
+    sb.append("    passwordRequired: ").append(toIndentedString(passwordRequired)).append("\n");
+    sb.append("    linkPrivateKeyEnc: ").append(toIndentedString(linkPrivateKeyEnc)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -676,6 +787,36 @@ public class ExternalShareDto {
     if (getIsRoomMember() != null) {
       try {
         joiner.add(String.format("%sisRoomMember%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getIsRoomMember()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
+    // add `isPrivate` to the URL query string
+    if (getIsPrivate() != null) {
+      try {
+        joiner.add(String.format("%sisPrivate%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getIsPrivate()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
+    // add `passwordRequired` to the URL query string
+    if (getPasswordRequired() != null) {
+      try {
+        joiner.add(String.format("%spasswordRequired%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getPasswordRequired()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
+    // add `linkPrivateKeyEnc` to the URL query string
+    if (getLinkPrivateKeyEnc() != null) {
+      try {
+        joiner.add(String.format("%slinkPrivateKeyEnc%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getLinkPrivateKeyEnc()), "UTF-8").replaceAll("\\+", "%20")));
       } catch (UnsupportedEncodingException e) {
         // Should never happen, UTF-8 is always supported
         throw new RuntimeException(e);

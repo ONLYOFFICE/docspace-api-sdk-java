@@ -39,12 +39,16 @@ import java.util.StringJoiner;
  * The password that unlocks a protected external share link.
  */
 @JsonPropertyOrder({
-  ExternalShareRequestParam.JSON_PROPERTY_PASSWORD
+  ExternalShareRequestParam.JSON_PROPERTY_PASSWORD,
+  ExternalShareRequestParam.JSON_PROPERTY_PROOF
 })
 
 public class ExternalShareRequestParam {
   public static final String JSON_PROPERTY_PASSWORD = "password";
   @javax.annotation.Nullable  private JsonNullable<String> password = JsonNullable.<String>undefined();
+
+  public static final String JSON_PROPERTY_PROOF = "proof";
+  @javax.annotation.Nullable  private JsonNullable<String> proof = JsonNullable.<String>undefined();
 
   public ExternalShareRequestParam() {
   }
@@ -81,6 +85,37 @@ public class ExternalShareRequestParam {
     this.password = JsonNullable.<String>of(password);
   }
 
+  public ExternalShareRequestParam proof(@javax.annotation.Nullable String proof) {
+    this.proof = JsonNullable.<String>of(proof);
+    
+    return this;
+  }
+
+  /**
+   * For a link of an item of a private room, in place of `password`: the ordinary base64 of the 32 bytes that the  visitor's page derives from the link's secret, and from the password when the link has one.
+   * @return proof
+   */
+  @javax.annotation.Nullable  @JsonIgnore
+
+  public String getProof() {
+        return proof.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_PROOF, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public JsonNullable<String> getProof_JsonNullable() {
+    return proof;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_PROOF)
+  public void setProof_JsonNullable(JsonNullable<String> proof) {
+    this.proof = proof;
+  }
+
+  public void setProof(@javax.annotation.Nullable String proof) {
+    this.proof = JsonNullable.<String>of(proof);
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -90,7 +125,8 @@ public class ExternalShareRequestParam {
       return false;
     }
     ExternalShareRequestParam externalShareRequestParam = (ExternalShareRequestParam) o;
-    return equalsNullable(this.password, externalShareRequestParam.password);
+    return equalsNullable(this.password, externalShareRequestParam.password) &&
+        equalsNullable(this.proof, externalShareRequestParam.proof);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -99,7 +135,7 @@ public class ExternalShareRequestParam {
 
   @Override
   public int hashCode() {
-    return Objects.hash(hashCodeNullable(password));
+    return Objects.hash(hashCodeNullable(password), hashCodeNullable(proof));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -114,6 +150,7 @@ public class ExternalShareRequestParam {
     StringBuilder sb = new StringBuilder();
     sb.append("class ExternalShareRequestParam {\n");
     sb.append("    password: ").append(toIndentedString(password)).append("\n");
+    sb.append("    proof: ").append(toIndentedString(proof)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -165,6 +202,16 @@ public class ExternalShareRequestParam {
     if (getPassword() != null) {
       try {
         joiner.add(String.format("%spassword%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getPassword()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
+    // add `proof` to the URL query string
+    if (getProof() != null) {
+      try {
+        joiner.add(String.format("%sproof%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getProof()), "UTF-8").replaceAll("\\+", "%20")));
       } catch (UnsupportedEncodingException e) {
         // Should never happen, UTF-8 is always supported
         throw new RuntimeException(e);

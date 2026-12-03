@@ -54,6 +54,7 @@ import java.util.StringJoiner;
   AiActionArgs.JSON_PROPERTY_CONTEXT_ROOMS,
   AiActionArgs.JSON_PROPERTY_KNOWLEDGE_ROOMS,
   AiActionArgs.JSON_PROPERTY_KNOWLEDGE_ROOM,
+  AiActionArgs.JSON_PROPERTY_FOLDER_CONTEXTS,
   AiActionArgs.JSON_PROPERTY_FOLDER_CONTEXT,
   AiActionArgs.JSON_PROPERTY_ENTITY_ID
 })
@@ -82,6 +83,9 @@ public class AiActionArgs {
 
   public static final String JSON_PROPERTY_KNOWLEDGE_ROOM = "knowledgeRoom";
   @javax.annotation.Nullable  private AiKnowledgeRoomRef knowledgeRoom;
+
+  public static final String JSON_PROPERTY_FOLDER_CONTEXTS = "folderContexts";
+  @javax.annotation.Nullable  private List<AiFolderContextRef> folderContexts = new ArrayList<>();
 
   public static final String JSON_PROPERTY_FOLDER_CONTEXT = "folderContext";
   @javax.annotation.Nullable  private AiFolderContextRef folderContext;
@@ -276,7 +280,7 @@ public class AiActionArgs {
   }
 
   /**
-   * Knowledge rooms connected to the chat; the knowledge search tool of the round is limited to them. Each `id` has to be a DocSpace room id.
+   * Knowledge rooms connected to the chat; the knowledge search tool of the round is limited to them. Each `id` has to be a DocSpace room id. The first 20 distinct ids are used and any further entry is ignored.
    * @return knowledgeRooms
    */
   @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_KNOWLEDGE_ROOMS, required = false)
@@ -319,6 +323,38 @@ public class AiActionArgs {
     this.knowledgeRoom = knowledgeRoom;
   }
 
+  public AiActionArgs folderContexts(@javax.annotation.Nullable List<AiFolderContextRef> folderContexts) {
+    
+    this.folderContexts = folderContexts;
+    return this;
+  }
+
+  public AiActionArgs addFolderContextsItem(AiFolderContextRef folderContextsItem) {
+    if (this.folderContexts == null) {
+      this.folderContexts = new ArrayList<>();
+    }
+    this.folderContexts.add(folderContextsItem);
+    return this;
+  }
+
+  /**
+   * The folders and rooms connected to the chat as the round's data sources. Each is read again under the caller's credentials, so only its `id` is trusted; one that is gone or that the caller cannot read is left out. The first 20 distinct ids are used and any further entry is ignored.
+   * @return folderContexts
+   */
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_FOLDER_CONTEXTS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public List<AiFolderContextRef> getFolderContexts() {
+    return folderContexts;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_FOLDER_CONTEXTS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setFolderContexts(@javax.annotation.Nullable List<AiFolderContextRef> folderContexts) {
+    this.folderContexts = folderContexts;
+  }
+
   public AiActionArgs folderContext(@javax.annotation.Nullable AiFolderContextRef folderContext) {
     
     this.folderContext = folderContext;
@@ -326,9 +362,11 @@ public class AiActionArgs {
   }
 
   /**
-   * The folder connected to the chat as the round's context. It becomes the location the model is told the user works in, and the entry the round is attributed to.
+   * A single data source, as an older client sends it. Read as a list of one when `folderContexts` is absent; send `folderContexts` instead.
    * @return folderContext
+   * @deprecated
    */
+  @Deprecated
   @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_FOLDER_CONTEXT, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
@@ -384,13 +422,14 @@ public class AiActionArgs {
         Objects.equals(this.contextRooms, aiActionArgs.contextRooms) &&
         Objects.equals(this.knowledgeRooms, aiActionArgs.knowledgeRooms) &&
         Objects.equals(this.knowledgeRoom, aiActionArgs.knowledgeRoom) &&
+        Objects.equals(this.folderContexts, aiActionArgs.folderContexts) &&
         Objects.equals(this.folderContext, aiActionArgs.folderContext) &&
         Objects.equals(this.entityId, aiActionArgs.entityId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(tools, isReasoning, reasoningLevel, prompt, toolInstructions, contextRooms, knowledgeRooms, knowledgeRoom, folderContext, entityId);
+    return Objects.hash(tools, isReasoning, reasoningLevel, prompt, toolInstructions, contextRooms, knowledgeRooms, knowledgeRoom, folderContexts, folderContext, entityId);
   }
 
   @Override
@@ -405,6 +444,7 @@ public class AiActionArgs {
     sb.append("    contextRooms: ").append(toIndentedString(contextRooms)).append("\n");
     sb.append("    knowledgeRooms: ").append(toIndentedString(knowledgeRooms)).append("\n");
     sb.append("    knowledgeRoom: ").append(toIndentedString(knowledgeRoom)).append("\n");
+    sb.append("    folderContexts: ").append(toIndentedString(folderContexts)).append("\n");
     sb.append("    folderContext: ").append(toIndentedString(folderContext)).append("\n");
     sb.append("    entityId: ").append(toIndentedString(entityId)).append("\n");
     sb.append("}");
@@ -526,6 +566,16 @@ public class AiActionArgs {
     // add `knowledgeRoom` to the URL query string
     if (getKnowledgeRoom() != null) {
       joiner.add(getKnowledgeRoom().toUrlQueryString(prefix + "knowledgeRoom" + suffix));
+    }
+
+    // add `folderContexts` to the URL query string
+    if (getFolderContexts() != null) {
+      for (int i = 0; i < getFolderContexts().size(); i++) {
+        if (getFolderContexts().get(i) != null) {
+          joiner.add(getFolderContexts().get(i).toUrlQueryString(String.format("%sfolderContexts%s%s", prefix, suffix,
+              "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+        }
+      }
     }
 
     // add `folderContext` to the URL query string

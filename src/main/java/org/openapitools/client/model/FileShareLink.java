@@ -24,8 +24,12 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.UUID;
 import org.openapitools.client.model.ApiDateTime;
+import org.openapitools.client.model.LinkSecretWrapDto;
 import org.openapitools.client.model.LinkType;
 import org.openapitools.jackson.nullable.JsonNullable;
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -48,6 +52,10 @@ import java.util.StringJoiner;
   FileShareLink.JSON_PROPERTY_EXPIRATION_DATE,
   FileShareLink.JSON_PROPERTY_LINK_TYPE,
   FileShareLink.JSON_PROPERTY_PASSWORD,
+  FileShareLink.JSON_PROPERTY_PASSWORD_REQUIRED,
+  FileShareLink.JSON_PROPERTY_LINK_PUBLIC_KEY,
+  FileShareLink.JSON_PROPERTY_LINK_SECRET_WRAP,
+  FileShareLink.JSON_PROPERTY_MANAGERS_WITHOUT_LINK_SECRET_WRAP,
   FileShareLink.JSON_PROPERTY_DENY_DOWNLOAD,
   FileShareLink.JSON_PROPERTY_IS_EXPIRED,
   FileShareLink.JSON_PROPERTY_PRIMARY,
@@ -75,6 +83,18 @@ public class FileShareLink {
 
   public static final String JSON_PROPERTY_PASSWORD = "password";
   @javax.annotation.Nullable  private JsonNullable<String> password = JsonNullable.<String>undefined();
+
+  public static final String JSON_PROPERTY_PASSWORD_REQUIRED = "passwordRequired";
+  @javax.annotation.Nullable  private JsonNullable<Boolean> passwordRequired = JsonNullable.<Boolean>undefined();
+
+  public static final String JSON_PROPERTY_LINK_PUBLIC_KEY = "linkPublicKey";
+  @javax.annotation.Nullable  private JsonNullable<String> linkPublicKey = JsonNullable.<String>undefined();
+
+  public static final String JSON_PROPERTY_LINK_SECRET_WRAP = "linkSecretWrap";
+  @javax.annotation.Nullable  private LinkSecretWrapDto linkSecretWrap;
+
+  public static final String JSON_PROPERTY_MANAGERS_WITHOUT_LINK_SECRET_WRAP = "managersWithoutLinkSecretWrap";
+  @javax.annotation.Nullable  private JsonNullable<List<UUID>> managersWithoutLinkSecretWrap = JsonNullable.<List<UUID>>undefined();
 
   public static final String JSON_PROPERTY_DENY_DOWNLOAD = "denyDownload";
   @javax.annotation.Nullable  private JsonNullable<Boolean> denyDownload = JsonNullable.<Boolean>undefined();
@@ -264,6 +284,135 @@ public class FileShareLink {
 
   public void setPassword(@javax.annotation.Nullable String password) {
     this.password = JsonNullable.<String>of(password);
+  }
+
+  public FileShareLink passwordRequired(@javax.annotation.Nullable Boolean passwordRequired) {
+    this.passwordRequired = JsonNullable.<Boolean>of(passwordRequired);
+    
+    return this;
+  }
+
+  /**
+   * For an external link of an item in a private room, whether its visitor has to type a password. Such a link  never has `password`: the password stays in the browser of whoever set it. Null on every other link.
+   * @return passwordRequired
+   */
+  @javax.annotation.Nullable  @JsonIgnore
+
+  public Boolean getPasswordRequired() {
+        return passwordRequired.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_PASSWORD_REQUIRED, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public JsonNullable<Boolean> getPasswordRequired_JsonNullable() {
+    return passwordRequired;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_PASSWORD_REQUIRED)
+  public void setPasswordRequired_JsonNullable(JsonNullable<Boolean> passwordRequired) {
+    this.passwordRequired = passwordRequired;
+  }
+
+  public void setPasswordRequired(@javax.annotation.Nullable Boolean passwordRequired) {
+    this.passwordRequired = JsonNullable.<Boolean>of(passwordRequired);
+  }
+
+  public FileShareLink linkPublicKey(@javax.annotation.Nullable String linkPublicKey) {
+    this.linkPublicKey = JsonNullable.<String>of(linkPublicKey);
+    
+    return this;
+  }
+
+  /**
+   * For an external link of an item in a private room, the public X25519 key of the link as base64 of 32 bytes: the  key that file keys are wrapped for when they are issued to the link. Null on every other link.
+   * @return linkPublicKey
+   */
+  @javax.annotation.Nullable  @JsonIgnore
+
+  public String getLinkPublicKey() {
+        return linkPublicKey.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_LINK_PUBLIC_KEY, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public JsonNullable<String> getLinkPublicKey_JsonNullable() {
+    return linkPublicKey;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_LINK_PUBLIC_KEY)
+  public void setLinkPublicKey_JsonNullable(JsonNullable<String> linkPublicKey) {
+    this.linkPublicKey = linkPublicKey;
+  }
+
+  public void setLinkPublicKey(@javax.annotation.Nullable String linkPublicKey) {
+    this.linkPublicKey = JsonNullable.<String>of(linkPublicKey);
+  }
+
+  public FileShareLink linkSecretWrap(@javax.annotation.Nullable LinkSecretWrapDto linkSecretWrap) {
+    
+    this.linkSecretWrap = linkSecretWrap;
+    return this;
+  }
+
+  /**
+   * For an external link of an item in a private room: the link's secret wrapped for the caller, who manages the  room's links. Null when no manager has wrapped it for the caller yet, and on every other link.
+   * @return linkSecretWrap
+   */
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_LINK_SECRET_WRAP, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public LinkSecretWrapDto getLinkSecretWrap() {
+    return linkSecretWrap;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_LINK_SECRET_WRAP, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setLinkSecretWrap(@javax.annotation.Nullable LinkSecretWrapDto linkSecretWrap) {
+    this.linkSecretWrap = linkSecretWrap;
+  }
+
+  public FileShareLink managersWithoutLinkSecretWrap(@javax.annotation.Nullable List<UUID> managersWithoutLinkSecretWrap) {
+    this.managersWithoutLinkSecretWrap = JsonNullable.<List<UUID>>of(managersWithoutLinkSecretWrap);
+    
+    return this;
+  }
+
+  public FileShareLink addManagersWithoutLinkSecretWrapItem(UUID managersWithoutLinkSecretWrapItem) {
+    if (this.managersWithoutLinkSecretWrap == null || !this.managersWithoutLinkSecretWrap.isPresent()) {
+      this.managersWithoutLinkSecretWrap = JsonNullable.<List<UUID>>of(new ArrayList<>());
+    }
+    try {
+      this.managersWithoutLinkSecretWrap.get().add(managersWithoutLinkSecretWrapItem);
+    } catch (java.util.NoSuchElementException e) {
+      // this can never happen, as we make sure above that the value is present
+    }
+    return this;
+  }
+
+  /**
+   * For an external link of an item in a private room: the room owner and room managers the link's secret is not  wrapped for, ordered by id; a manager who has the address can wrap it for them. Empty when every one has a wrap,  null on every other link.
+   * @return managersWithoutLinkSecretWrap
+   */
+  @javax.annotation.Nullable  @JsonIgnore
+
+  public List<UUID> getManagersWithoutLinkSecretWrap() {
+        return managersWithoutLinkSecretWrap.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_MANAGERS_WITHOUT_LINK_SECRET_WRAP, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public JsonNullable<List<UUID>> getManagersWithoutLinkSecretWrap_JsonNullable() {
+    return managersWithoutLinkSecretWrap;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_MANAGERS_WITHOUT_LINK_SECRET_WRAP)
+  public void setManagersWithoutLinkSecretWrap_JsonNullable(JsonNullable<List<UUID>> managersWithoutLinkSecretWrap) {
+    this.managersWithoutLinkSecretWrap = managersWithoutLinkSecretWrap;
+  }
+
+  public void setManagersWithoutLinkSecretWrap(@javax.annotation.Nullable List<UUID> managersWithoutLinkSecretWrap) {
+    this.managersWithoutLinkSecretWrap = JsonNullable.<List<UUID>>of(managersWithoutLinkSecretWrap);
   }
 
   public FileShareLink denyDownload(@javax.annotation.Nullable Boolean denyDownload) {
@@ -491,6 +640,10 @@ public class FileShareLink {
         Objects.equals(this.expirationDate, fileShareLink.expirationDate) &&
         Objects.equals(this.linkType, fileShareLink.linkType) &&
         equalsNullable(this.password, fileShareLink.password) &&
+        equalsNullable(this.passwordRequired, fileShareLink.passwordRequired) &&
+        equalsNullable(this.linkPublicKey, fileShareLink.linkPublicKey) &&
+        Objects.equals(this.linkSecretWrap, fileShareLink.linkSecretWrap) &&
+        equalsNullable(this.managersWithoutLinkSecretWrap, fileShareLink.managersWithoutLinkSecretWrap) &&
         equalsNullable(this.denyDownload, fileShareLink.denyDownload) &&
         equalsNullable(this.isExpired, fileShareLink.isExpired) &&
         Objects.equals(this.primary, fileShareLink.primary) &&
@@ -506,7 +659,7 @@ public class FileShareLink {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, hashCodeNullable(title), hashCodeNullable(shareLink), expirationDate, linkType, hashCodeNullable(password), hashCodeNullable(denyDownload), hashCodeNullable(isExpired), primary, hashCodeNullable(internal), hashCodeNullable(requestToken), hashCodeNullable(maxUseCount), hashCodeNullable(currentUseCount));
+    return Objects.hash(id, hashCodeNullable(title), hashCodeNullable(shareLink), expirationDate, linkType, hashCodeNullable(password), hashCodeNullable(passwordRequired), hashCodeNullable(linkPublicKey), linkSecretWrap, hashCodeNullable(managersWithoutLinkSecretWrap), hashCodeNullable(denyDownload), hashCodeNullable(isExpired), primary, hashCodeNullable(internal), hashCodeNullable(requestToken), hashCodeNullable(maxUseCount), hashCodeNullable(currentUseCount));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -526,6 +679,10 @@ public class FileShareLink {
     sb.append("    expirationDate: ").append(toIndentedString(expirationDate)).append("\n");
     sb.append("    linkType: ").append(toIndentedString(linkType)).append("\n");
     sb.append("    password: ").append(toIndentedString(password)).append("\n");
+    sb.append("    passwordRequired: ").append(toIndentedString(passwordRequired)).append("\n");
+    sb.append("    linkPublicKey: ").append(toIndentedString(linkPublicKey)).append("\n");
+    sb.append("    linkSecretWrap: ").append(toIndentedString(linkSecretWrap)).append("\n");
+    sb.append("    managersWithoutLinkSecretWrap: ").append(toIndentedString(managersWithoutLinkSecretWrap)).append("\n");
     sb.append("    denyDownload: ").append(toIndentedString(denyDownload)).append("\n");
     sb.append("    isExpired: ").append(toIndentedString(isExpired)).append("\n");
     sb.append("    primary: ").append(toIndentedString(primary)).append("\n");
@@ -632,6 +789,47 @@ public class FileShareLink {
       } catch (UnsupportedEncodingException e) {
         // Should never happen, UTF-8 is always supported
         throw new RuntimeException(e);
+      }
+    }
+
+    // add `passwordRequired` to the URL query string
+    if (getPasswordRequired() != null) {
+      try {
+        joiner.add(String.format("%spasswordRequired%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getPasswordRequired()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
+    // add `linkPublicKey` to the URL query string
+    if (getLinkPublicKey() != null) {
+      try {
+        joiner.add(String.format("%slinkPublicKey%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getLinkPublicKey()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
+    // add `linkSecretWrap` to the URL query string
+    if (getLinkSecretWrap() != null) {
+      joiner.add(getLinkSecretWrap().toUrlQueryString(prefix + "linkSecretWrap" + suffix));
+    }
+
+    // add `managersWithoutLinkSecretWrap` to the URL query string
+    if (getManagersWithoutLinkSecretWrap() != null) {
+      for (int i = 0; i < getManagersWithoutLinkSecretWrap().size(); i++) {
+        if (getManagersWithoutLinkSecretWrap().get(i) != null) {
+          try {
+            joiner.add(String.format("%smanagersWithoutLinkSecretWrap%s%s=%s", prefix, suffix,
+                "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix),
+                URLEncoder.encode(String.valueOf(getManagersWithoutLinkSecretWrap().get(i)), "UTF-8").replaceAll("\\+", "%20")));
+          } catch (UnsupportedEncodingException e) {
+            // Should never happen, UTF-8 is always supported
+            throw new RuntimeException(e);
+          }
+        }
       }
     }
 

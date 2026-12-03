@@ -39,7 +39,8 @@ import java.util.StringJoiner;
  */
 @JsonPropertyOrder({
   CspDto.JSON_PROPERTY_DOMAINS,
-  CspDto.JSON_PROPERTY_HEADER
+  CspDto.JSON_PROPERTY_HEADER,
+  CspDto.JSON_PROPERTY_PRIVATE_LINK_HEADER
 })
 
 public class CspDto {
@@ -48,6 +49,9 @@ public class CspDto {
 
   public static final String JSON_PROPERTY_HEADER = "header";
   @javax.annotation.Nullable  private String header;
+
+  public static final String JSON_PROPERTY_PRIVATE_LINK_HEADER = "privateLinkHeader";
+  @javax.annotation.Nullable  private String privateLinkHeader;
 
   public CspDto() {
   }
@@ -92,7 +96,7 @@ public class CspDto {
   }
 
   /**
-   * The complete policy value the portal sends to browsers, assembled from `domains` together with the  portal's own sources and the integrations it has switched on. It is therefore wider than `domains` alone,  and is filled in even while that list is empty.
+   * The complete policy value the portal sends to browsers, assembled from `domains` together with the  portal's own sources and the integrations it has switched on. It is therefore wider than `domains` alone,  and is filled in even while that list is empty. In the answer of `GET api/2.0/security/csp` to a signed-in  member with the `asc_personal_csp` cookie it also holds the domains of the member's enabled personal plugins,  unless a portal or installation-wide plugin hides them or the header would pass its size limit. A guest gets  none of them, and nobody does while the installation turns off personal plugins.
    * @return header
    */
   @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_HEADER, required = false)
@@ -109,6 +113,30 @@ public class CspDto {
     this.header = header;
   }
 
+  public CspDto privateLinkHeader(@javax.annotation.Nullable String privateLinkHeader) {
+    
+    this.privateLinkHeader = privateLinkHeader;
+    return this;
+  }
+
+  /**
+   * The policy value of the page that opens a link of an item of a private room: only the portal's own sources, its  storage and its Document Server, without `domains`, plugins or integrations, so no third-party script can read  the secret that the address of such a link carries after `#`. The portal's other pages use `header`.
+   * @return privateLinkHeader
+   */
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_PRIVATE_LINK_HEADER, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public String getPrivateLinkHeader() {
+    return privateLinkHeader;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_PRIVATE_LINK_HEADER, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setPrivateLinkHeader(@javax.annotation.Nullable String privateLinkHeader) {
+    this.privateLinkHeader = privateLinkHeader;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -119,12 +147,13 @@ public class CspDto {
     }
     CspDto cspDto = (CspDto) o;
     return Objects.equals(this.domains, cspDto.domains) &&
-        Objects.equals(this.header, cspDto.header);
+        Objects.equals(this.header, cspDto.header) &&
+        Objects.equals(this.privateLinkHeader, cspDto.privateLinkHeader);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(domains, header);
+    return Objects.hash(domains, header, privateLinkHeader);
   }
 
   @Override
@@ -133,6 +162,7 @@ public class CspDto {
     sb.append("class CspDto {\n");
     sb.append("    domains: ").append(toIndentedString(domains)).append("\n");
     sb.append("    header: ").append(toIndentedString(header)).append("\n");
+    sb.append("    privateLinkHeader: ").append(toIndentedString(privateLinkHeader)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -198,6 +228,16 @@ public class CspDto {
     if (getHeader() != null) {
       try {
         joiner.add(String.format("%sheader%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getHeader()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
+    // add `privateLinkHeader` to the URL query string
+    if (getPrivateLinkHeader() != null) {
+      try {
+        joiner.add(String.format("%sprivateLinkHeader%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getPrivateLinkHeader()), "UTF-8").replaceAll("\\+", "%20")));
       } catch (UnsupportedEncodingException e) {
         // Should never happen, UTF-8 is always supported
         throw new RuntimeException(e);

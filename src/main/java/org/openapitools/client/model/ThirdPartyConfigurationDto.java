@@ -59,6 +59,7 @@ import java.util.StringJoiner;
   ThirdPartyConfigurationDto.JSON_PROPERTY_START_FILLING,
   ThirdPartyConfigurationDto.JSON_PROPERTY_FILLING_STATUS,
   ThirdPartyConfigurationDto.JSON_PROPERTY_START_FILLING_MODE,
+  ThirdPartyConfigurationDto.JSON_PROPERTY_TRACK_FORM_FIELD_CHANGES,
   ThirdPartyConfigurationDto.JSON_PROPERTY_FILLING_SESSION_ID,
   ThirdPartyConfigurationDto.JSON_PROPERTY_QUOTA_EXCEEDED_SCOPE,
   ThirdPartyConfigurationDto.JSON_PROPERTY_GENERATION_TOOL_CALL_STATE
@@ -100,6 +101,9 @@ public class ThirdPartyConfigurationDto {
 
   public static final String JSON_PROPERTY_START_FILLING_MODE = "startFillingMode";
   @javax.annotation.Nullable  private StartFillingMode startFillingMode;
+
+  public static final String JSON_PROPERTY_TRACK_FORM_FIELD_CHANGES = "trackFormFieldChanges";
+  @javax.annotation.Nullable  private Boolean trackFormFieldChanges;
 
   public static final String JSON_PROPERTY_FILLING_SESSION_ID = "fillingSessionId";
   @javax.annotation.Nullable  private JsonNullable<String> fillingSessionId = JsonNullable.<String>undefined();
@@ -437,6 +441,30 @@ public class ThirdPartyConfigurationDto {
     this.startFillingMode = startFillingMode;
   }
 
+  public ThirdPartyConfigurationDto trackFormFieldChanges(@javax.annotation.Nullable Boolean trackFormFieldChanges) {
+    
+    this.trackFormFieldChanges = trackFormFieldChanges;
+    return this;
+  }
+
+  /**
+   * True when the editor should report the form fields renamed while the original form of a form-filling room is  edited, which is exactly when `PUT api/2.0/files/file/{fileId}/fieldchanges` accepts the reports. It is false  when the form is opened for viewing or filling, when the caller may not edit it, for a copy of a form, outside  a form-filling room, and with Document Server Community Edition, whose editors cannot tell the fields of the  open form.
+   * @return trackFormFieldChanges
+   */
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_TRACK_FORM_FIELD_CHANGES, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public Boolean getTrackFormFieldChanges() {
+    return trackFormFieldChanges;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_TRACK_FORM_FIELD_CHANGES, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setTrackFormFieldChanges(@javax.annotation.Nullable Boolean trackFormFieldChanges) {
+    this.trackFormFieldChanges = trackFormFieldChanges;
+  }
+
   public ThirdPartyConfigurationDto fillingSessionId(@javax.annotation.Nullable String fillingSessionId) {
     this.fillingSessionId = JsonNullable.<String>of(fillingSessionId);
     
@@ -537,6 +565,7 @@ public class ThirdPartyConfigurationDto {
         equalsNullable(this.startFilling, thirdPartyConfigurationDto.startFilling) &&
         equalsNullable(this.fillingStatus, thirdPartyConfigurationDto.fillingStatus) &&
         Objects.equals(this.startFillingMode, thirdPartyConfigurationDto.startFillingMode) &&
+        Objects.equals(this.trackFormFieldChanges, thirdPartyConfigurationDto.trackFormFieldChanges) &&
         equalsNullable(this.fillingSessionId, thirdPartyConfigurationDto.fillingSessionId) &&
         Objects.equals(this.quotaExceededScope, thirdPartyConfigurationDto.quotaExceededScope) &&
         Objects.equals(this.generationToolCallState, thirdPartyConfigurationDto.generationToolCallState);
@@ -548,7 +577,7 @@ public class ThirdPartyConfigurationDto {
 
   @Override
   public int hashCode() {
-    return Objects.hash(document, documentType, editorConfig, editorType, editorUrl, hashCodeNullable(token), hashCodeNullable(type), _file, hashCodeNullable(errorMessage), hashCodeNullable(startFilling), hashCodeNullable(fillingStatus), startFillingMode, hashCodeNullable(fillingSessionId), quotaExceededScope, generationToolCallState);
+    return Objects.hash(document, documentType, editorConfig, editorType, editorUrl, hashCodeNullable(token), hashCodeNullable(type), _file, hashCodeNullable(errorMessage), hashCodeNullable(startFilling), hashCodeNullable(fillingStatus), startFillingMode, trackFormFieldChanges, hashCodeNullable(fillingSessionId), quotaExceededScope, generationToolCallState);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -574,6 +603,7 @@ public class ThirdPartyConfigurationDto {
     sb.append("    startFilling: ").append(toIndentedString(startFilling)).append("\n");
     sb.append("    fillingStatus: ").append(toIndentedString(fillingStatus)).append("\n");
     sb.append("    startFillingMode: ").append(toIndentedString(startFillingMode)).append("\n");
+    sb.append("    trackFormFieldChanges: ").append(toIndentedString(trackFormFieldChanges)).append("\n");
     sb.append("    fillingSessionId: ").append(toIndentedString(fillingSessionId)).append("\n");
     sb.append("    quotaExceededScope: ").append(toIndentedString(quotaExceededScope)).append("\n");
     sb.append("    generationToolCallState: ").append(toIndentedString(generationToolCallState)).append("\n");
@@ -723,6 +753,16 @@ public class ThirdPartyConfigurationDto {
     if (getStartFillingMode() != null) {
       try {
         joiner.add(String.format("%sstartFillingMode%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getStartFillingMode()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
+    // add `trackFormFieldChanges` to the URL query string
+    if (getTrackFormFieldChanges() != null) {
+      try {
+        joiner.add(String.format("%strackFormFieldChanges%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getTrackFormFieldChanges()), "UTF-8").replaceAll("\\+", "%20")));
       } catch (UnsupportedEncodingException e) {
         // Should never happen, UTF-8 is always supported
         throw new RuntimeException(e);

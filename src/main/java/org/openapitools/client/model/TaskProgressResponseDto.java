@@ -24,6 +24,9 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import org.openapitools.client.model.DistributedTaskStatus;
 import org.openapitools.jackson.nullable.JsonNullable;
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -44,7 +47,8 @@ import java.util.StringJoiner;
   TaskProgressResponseDto.JSON_PROPERTY_ERROR,
   TaskProgressResponseDto.JSON_PROPERTY_PERCENTAGE,
   TaskProgressResponseDto.JSON_PROPERTY_IS_COMPLETED,
-  TaskProgressResponseDto.JSON_PROPERTY_STATUS
+  TaskProgressResponseDto.JSON_PROPERTY_STATUS,
+  TaskProgressResponseDto.JSON_PROPERTY_KEPT_PRIVATE_ROOM_IDS
 })
 
 public class TaskProgressResponseDto {
@@ -62,6 +66,9 @@ public class TaskProgressResponseDto {
 
   public static final String JSON_PROPERTY_STATUS = "status";
   @javax.annotation.Nonnull  private DistributedTaskStatus status;
+
+  public static final String JSON_PROPERTY_KEPT_PRIVATE_ROOM_IDS = "keptPrivateRoomIds";
+  @javax.annotation.Nullable  private JsonNullable<List<Integer>> keptPrivateRoomIds = JsonNullable.<List<Integer>>undefined();
 
   public TaskProgressResponseDto() {
   }
@@ -194,6 +201,49 @@ public class TaskProgressResponseDto {
     this.status = status;
   }
 
+  public TaskProgressResponseDto keptPrivateRoomIds(@javax.annotation.Nullable List<Integer> keptPrivateRoomIds) {
+    this.keptPrivateRoomIds = JsonNullable.<List<Integer>>of(keptPrivateRoomIds);
+    
+    return this;
+  }
+
+  public TaskProgressResponseDto addKeptPrivateRoomIdsItem(Integer keptPrivateRoomIdsItem) {
+    if (this.keptPrivateRoomIds == null || !this.keptPrivateRoomIds.isPresent()) {
+      this.keptPrivateRoomIds = JsonNullable.<List<Integer>>of(new ArrayList<>());
+    }
+    try {
+      this.keptPrivateRoomIds.get().add(keptPrivateRoomIdsItem);
+    } catch (java.util.NoSuchElementException e) {
+      // this can never happen, as we make sure above that the value is present
+    }
+    return this;
+  }
+
+  /**
+   * The IDs of the private rooms that a data deletion or transfer left with the account it took the data from. An  empty list means that every room moved. The field is absent while the job has not handed the rooms over yet, and  for a job that hands over no rooms.
+   * @return keptPrivateRoomIds
+   */
+  @javax.annotation.Nullable  @JsonIgnore
+
+  public List<Integer> getKeptPrivateRoomIds() {
+        return keptPrivateRoomIds.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_KEPT_PRIVATE_ROOM_IDS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public JsonNullable<List<Integer>> getKeptPrivateRoomIds_JsonNullable() {
+    return keptPrivateRoomIds;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_KEPT_PRIVATE_ROOM_IDS)
+  public void setKeptPrivateRoomIds_JsonNullable(JsonNullable<List<Integer>> keptPrivateRoomIds) {
+    this.keptPrivateRoomIds = keptPrivateRoomIds;
+  }
+
+  public void setKeptPrivateRoomIds(@javax.annotation.Nullable List<Integer> keptPrivateRoomIds) {
+    this.keptPrivateRoomIds = JsonNullable.<List<Integer>>of(keptPrivateRoomIds);
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -207,7 +257,8 @@ public class TaskProgressResponseDto {
         equalsNullable(this.error, taskProgressResponseDto.error) &&
         Objects.equals(this.percentage, taskProgressResponseDto.percentage) &&
         Objects.equals(this.isCompleted, taskProgressResponseDto.isCompleted) &&
-        Objects.equals(this.status, taskProgressResponseDto.status);
+        Objects.equals(this.status, taskProgressResponseDto.status) &&
+        equalsNullable(this.keptPrivateRoomIds, taskProgressResponseDto.keptPrivateRoomIds);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -216,7 +267,7 @@ public class TaskProgressResponseDto {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, hashCodeNullable(error), percentage, isCompleted, status);
+    return Objects.hash(id, hashCodeNullable(error), percentage, isCompleted, status, hashCodeNullable(keptPrivateRoomIds));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -235,6 +286,7 @@ public class TaskProgressResponseDto {
     sb.append("    percentage: ").append(toIndentedString(percentage)).append("\n");
     sb.append("    isCompleted: ").append(toIndentedString(isCompleted)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append("    keptPrivateRoomIds: ").append(toIndentedString(keptPrivateRoomIds)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -329,6 +381,20 @@ public class TaskProgressResponseDto {
       } catch (UnsupportedEncodingException e) {
         // Should never happen, UTF-8 is always supported
         throw new RuntimeException(e);
+      }
+    }
+
+    // add `keptPrivateRoomIds` to the URL query string
+    if (getKeptPrivateRoomIds() != null) {
+      for (int i = 0; i < getKeptPrivateRoomIds().size(); i++) {
+        try {
+          joiner.add(String.format("%skeptPrivateRoomIds%s%s=%s", prefix, suffix,
+              "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix),
+              URLEncoder.encode(String.valueOf(getKeptPrivateRoomIds().get(i)), "UTF-8").replaceAll("\\+", "%20")));
+        } catch (UnsupportedEncodingException e) {
+          // Should never happen, UTF-8 is always supported
+          throw new RuntimeException(e);
+        }
       }
     }
 

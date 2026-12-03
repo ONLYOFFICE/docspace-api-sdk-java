@@ -39,13 +39,17 @@ import java.util.StringJoiner;
  * AiEditorToolsList200Response
  */
 @JsonPropertyOrder({
-  AiEditorToolsList200Response.JSON_PROPERTY_TOOLS
+  AiEditorToolsList200Response.JSON_PROPERTY_TOOLS,
+  AiEditorToolsList200Response.JSON_PROPERTY_PROMPT
 })
 @JsonTypeName("aiEditorToolsList_200_response")
 
 public class AiEditorToolsList200Response {
   public static final String JSON_PROPERTY_TOOLS = "tools";
   @javax.annotation.Nonnull  private List<AiEditorToolsList200ResponseToolsInner> tools = new ArrayList<>();
+
+  public static final String JSON_PROPERTY_PROMPT = "prompt";
+  @javax.annotation.Nonnull  private String prompt;
 
   public AiEditorToolsList200Response() {
   }
@@ -83,6 +87,30 @@ public class AiEditorToolsList200Response {
     this.tools = tools;
   }
 
+  public AiEditorToolsList200Response prompt(@javax.annotation.Nonnull String prompt) {
+    
+    this.prompt = prompt;
+    return this;
+  }
+
+  /**
+   * The system-prompt fragment the DocSpace tools ship for this catalog - the one the DocSpace chat appends to its own system prompt, such as the knowledge search's instructions. Empty when the tools have none or it could not be read.
+   * @return prompt
+   */
+  @javax.annotation.Nonnull  @JsonProperty(value = JSON_PROPERTY_PROMPT, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public String getPrompt() {
+    return prompt;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_PROMPT, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setPrompt(@javax.annotation.Nonnull String prompt) {
+    this.prompt = prompt;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -92,12 +120,13 @@ public class AiEditorToolsList200Response {
       return false;
     }
     AiEditorToolsList200Response aiEditorToolsList200Response = (AiEditorToolsList200Response) o;
-    return Objects.equals(this.tools, aiEditorToolsList200Response.tools);
+    return Objects.equals(this.tools, aiEditorToolsList200Response.tools) &&
+        Objects.equals(this.prompt, aiEditorToolsList200Response.prompt);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(tools);
+    return Objects.hash(tools, prompt);
   }
 
   @Override
@@ -105,6 +134,7 @@ public class AiEditorToolsList200Response {
     StringBuilder sb = new StringBuilder();
     sb.append("class AiEditorToolsList200Response {\n");
     sb.append("    tools: ").append(toIndentedString(tools)).append("\n");
+    sb.append("    prompt: ").append(toIndentedString(prompt)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -159,6 +189,16 @@ public class AiEditorToolsList200Response {
           joiner.add(getTools().get(i).toUrlQueryString(String.format("%stools%s%s", prefix, suffix,
               "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
         }
+      }
+    }
+
+    // add `prompt` to the URL query string
+    if (getPrompt() != null) {
+      try {
+        joiner.add(String.format("%sprompt%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getPrompt()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
       }
     }
 
