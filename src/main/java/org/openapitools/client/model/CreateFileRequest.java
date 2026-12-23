@@ -25,6 +25,10 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import org.openapitools.client.model.CreateFileRequestTemplateId;
+import org.openapitools.jackson.nullable.JsonNullable;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import org.openapitools.jackson.nullable.JsonNullable;
+import java.util.NoSuchElementException;
 
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonTypeName;
@@ -39,6 +43,7 @@ import java.util.StringJoiner;
   CreateFileRequest.JSON_PROPERTY_TITLE,
   CreateFileRequest.JSON_PROPERTY_TEMPLATE_ID,
   CreateFileRequest.JSON_PROPERTY_ENABLE_EXTERNAL_EXT,
+  CreateFileRequest.JSON_PROPERTY_FORM_URL,
   CreateFileRequest.JSON_PROPERTY_FORM_ID
 })
 
@@ -51,6 +56,9 @@ public class CreateFileRequest {
 
   public static final String JSON_PROPERTY_ENABLE_EXTERNAL_EXT = "enableExternalExt";
   @javax.annotation.Nullable  private Boolean enableExternalExt;
+
+  public static final String JSON_PROPERTY_FORM_URL = "formUrl";
+  @javax.annotation.Nullable  private JsonNullable<String> formUrl = JsonNullable.<String>undefined();
 
   public static final String JSON_PROPERTY_FORM_ID = "formId";
   @javax.annotation.Nullable  private Integer formId;
@@ -131,6 +139,37 @@ public class CreateFileRequest {
     this.enableExternalExt = enableExternalExt;
   }
 
+  public CreateFileRequest formUrl(@javax.annotation.Nullable String formUrl) {
+    this.formUrl = JsonNullable.<String>of(formUrl);
+    
+    return this;
+  }
+
+  /**
+   * The absolute address of a template file of the template gallery of the installation. It comes from the  gallery's catalog, which names it when a template is picked there.
+   * @return formUrl
+   */
+  @javax.annotation.Nullable  @JsonIgnore
+
+  public String getFormUrl() {
+        return formUrl.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_FORM_URL, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public JsonNullable<String> getFormUrl_JsonNullable() {
+    return formUrl;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_FORM_URL)
+  public void setFormUrl_JsonNullable(JsonNullable<String> formUrl) {
+    this.formUrl = formUrl;
+  }
+
+  public void setFormUrl(@javax.annotation.Nullable String formUrl) {
+    this.formUrl = JsonNullable.<String>of(formUrl);
+  }
+
   public CreateFileRequest formId(@javax.annotation.Nullable Integer formId) {
     
     this.formId = formId;
@@ -138,7 +177,7 @@ public class CreateFileRequest {
   }
 
   /**
-   * A template of the template gallery of the installation to copy, named by the identifier the gallery reports for  it; 0 means none.
+   * Not used: the id of a template of the template gallery, which older versions took. A value other than 0  returns 400; send the address of the template file in `formUrl` instead.
    * @return formId
    */
   @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_FORM_ID, required = false)
@@ -167,12 +206,24 @@ public class CreateFileRequest {
     return Objects.equals(this.title, createFileRequest.title) &&
         Objects.equals(this.templateId, createFileRequest.templateId) &&
         Objects.equals(this.enableExternalExt, createFileRequest.enableExternalExt) &&
+        equalsNullable(this.formUrl, createFileRequest.formUrl) &&
         Objects.equals(this.formId, createFileRequest.formId);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(title, templateId, enableExternalExt, formId);
+    return Objects.hash(title, templateId, enableExternalExt, hashCodeNullable(formUrl), formId);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -182,6 +233,7 @@ public class CreateFileRequest {
     sb.append("    title: ").append(toIndentedString(title)).append("\n");
     sb.append("    templateId: ").append(toIndentedString(templateId)).append("\n");
     sb.append("    enableExternalExt: ").append(toIndentedString(enableExternalExt)).append("\n");
+    sb.append("    formUrl: ").append(toIndentedString(formUrl)).append("\n");
     sb.append("    formId: ").append(toIndentedString(formId)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -249,6 +301,16 @@ public class CreateFileRequest {
     if (getEnableExternalExt() != null) {
       try {
         joiner.add(String.format("%senableExternalExt%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getEnableExternalExt()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
+    // add `formUrl` to the URL query string
+    if (getFormUrl() != null) {
+      try {
+        joiner.add(String.format("%sformUrl%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getFormUrl()), "UTF-8").replaceAll("\\+", "%20")));
       } catch (UnsupportedEncodingException e) {
         // Should never happen, UTF-8 is always supported
         throw new RuntimeException(e);

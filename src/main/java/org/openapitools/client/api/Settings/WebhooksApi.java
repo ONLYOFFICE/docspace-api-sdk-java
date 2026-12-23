@@ -302,7 +302,7 @@ public class WebhooksApi extends BaseApi {
 
   /**
    * Get the webhook triggers
-   * Returns the events that a webhook subscription can listen to. Any signed-in user can call it, including a  guest. The developer tools restriction does not apply here. The call is read-only. The list is the same for  every portal and has no paging. It shows user, group, file, folder, room, form, and agent events, in this  order. To build `triggers`, add the `id` values of the wanted events. The entry `*` has the value 0 and means  every event that the role of the creator allows. Use it alone. The `available` field shows whether your role  can subscribe to the event. The list also includes the events that your role cannot use. The portal refuses  such an event when you create or change a subscription.
+   * Returns the events that a webhook subscription can listen to. Any signed-in user can call it, including a guest.  The developer tools restriction does not apply here. The call is read-only. The list is the same for every  portal and has no paging. It shows user, group, file, folder, room, form, agent, skill set, and knowledge base  events, in this order. To build `triggers`, add the `id` values of the wanted events. The entry `*` has the  value 0 and means every event that the role of the creator allows. Use it alone. The `available` field shows  whether your role can subscribe to the event. The list also includes the events that your role cannot use. The  portal refuses such an event when you create or change a subscription.
    *
    * REST API Reference for getWebhookTriggers Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/get-webhook-triggers/
@@ -317,7 +317,7 @@ public class WebhooksApi extends BaseApi {
 
   /**
    * Get the webhook triggers
-   * Returns the events that a webhook subscription can listen to. Any signed-in user can call it, including a  guest. The developer tools restriction does not apply here. The call is read-only. The list is the same for  every portal and has no paging. It shows user, group, file, folder, room, form, and agent events, in this  order. To build `triggers`, add the `id` values of the wanted events. The entry `*` has the value 0 and means  every event that the role of the creator allows. Use it alone. The `available` field shows whether your role  can subscribe to the event. The list also includes the events that your role cannot use. The portal refuses  such an event when you create or change a subscription.
+   * Returns the events that a webhook subscription can listen to. Any signed-in user can call it, including a guest.  The developer tools restriction does not apply here. The call is read-only. The list is the same for every  portal and has no paging. It shows user, group, file, folder, room, form, agent, skill set, and knowledge base  events, in this order. To build `triggers`, add the `id` values of the wanted events. The entry `*` has the  value 0 and means every event that the role of the creator allows. Use it alone. The `available` field shows  whether your role can subscribe to the event. The list also includes the events that your role cannot use. The  portal refuses such an event when you create or change a subscription.
    *
    * REST API Reference for getWebhookTriggers Operation
    * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/get-webhook-triggers/

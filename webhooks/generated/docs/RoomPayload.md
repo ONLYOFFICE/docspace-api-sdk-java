@@ -2,7 +2,7 @@
 
 # RoomPayload
 
-The room carried by a room.* webhook, and the AI agent carried by every agent.* webhook.  Carries no logo, watermark, file lifetime, tags or chat settings; read them from `GET api/2.0/files/rooms/{id}`.
+The room carried by a room.* webhook, the AI agent carried by every agent.* webhook, the skill set carried by every skillSet.* webhook and the knowledge base carried by every knowledgeBase.* webhook.  Carries no logo, watermark, file lifetime, tags or chat settings; read them from `GET api/2.0/files/rooms/{id}`.
 
 ## Properties
 
@@ -35,7 +35,7 @@ The room carried by a room.* webhook, and the AI agent carried by every agent.* 
 |**indexing** | **Boolean** | True when the room numbers its files and folders in a fixed order; &#x60;order&#x60; on each entry is that number. |  [optional] |
 |**denyDownload** | **Boolean** | True when downloading, copying and printing the room&#39;s files is restricted for those who may only view them. |  [optional] |
 |**quotaLimit** | **Long** | The room&#39;s own quota in bytes, -1 for an explicit \&quot;no limit\&quot;. Absent when the room has no quota of its own, so the portal&#39;s default room quota applies, if room quotas are on, and absent as well for a subscription whose creator the REST API would not show a room quota to: one who may neither edit the room nor create in it and is not its editor, or, for a room in the archive, may not delete it. Unlike &#x60;quotaLimit&#x60; of the REST API, it is the stored value whether or not room quotas are turned on and wherever the room lies, the archive included, and it carries no default quota. |  [optional] |
-|**usedSpace** | **Long** | The space used by the room in bytes. Absent for an AI project when the subscription&#39;s creator may not edit it, as the REST API hides it from them: the files of a project belong to the members who added them. |  [optional] |
+|**usedSpace** | **Long** | The space used by the room in bytes. Absent for an AI agent when the subscription&#39;s creator may not edit it, as the REST API hides it from them: the files of an agent belong to the members who added them. |  [optional] |
 |**color** | **String** | The background colour of the room icon, as a hex RGB code. |  [optional] |
 |**cover** | **String** | The name of the cover picture chosen for the room icon; absent when none is chosen. |  [optional] |
 

@@ -33,7 +33,7 @@ import java.net.URLEncoder;
 import java.util.StringJoiner;
 
 /**
- * The AI model to set for the AI project.
+ * The AI model to set for the AI agent.
  */
 @JsonPropertyOrder({
   UpdateAiProjectModelRequest.JSON_PROPERTY_PROFILE_ID
@@ -54,7 +54,7 @@ public class UpdateAiProjectModelRequest {
   }
 
   /**
-   * ID of the AI model profile that answers in the project's chat; take it from the `id` of a profile that `GET api/2.0/ai/profiles/list` returns.
+   * ID of the AI model profile that answers in the agent's chat; take it from the `id` of a profile that `GET api/2.0/ai/profiles/list` returns.
    * @return profileId
    */
   @javax.annotation.Nonnull  @JsonProperty(value = JSON_PROPERTY_PROFILE_ID, required = true)

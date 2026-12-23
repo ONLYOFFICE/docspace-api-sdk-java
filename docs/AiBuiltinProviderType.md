@@ -35,6 +35,8 @@
 
 * `GPT4ALL` (value: `"gpt4all"`)
 
+* `PERPLEXITY` (value: `"perplexity"`)
+
 * `ONLYOFFICE` (value: `"onlyoffice"`)
 
 * `EXTERNAL` (value: `"external"`)

@@ -55,6 +55,7 @@ What the calling account may do with this entry, one flag per action, and the ch
 |**analyzeResponses** | **Boolean** |  |  [optional] |
 |**canUseAi** | **Boolean** |  |  [optional] |
 |**historyExport** | **Boolean** |  |  [optional] |
+|**createKnowledgeBase** | **Boolean** |  |  [optional] |
 
 
 

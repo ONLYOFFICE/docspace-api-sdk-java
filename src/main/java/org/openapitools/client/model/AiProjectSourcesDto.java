@@ -36,7 +36,7 @@ import java.net.URLEncoder;
 import java.util.StringJoiner;
 
 /**
- * The sources of an AI project: the Instructions and Knowledge rooms linked to it.
+ * The sources of an AI agent: the skill sets and knowledge bases linked to it.
  */
 @JsonPropertyOrder({
   AiProjectSourcesDto.JSON_PROPERTY_INSTRUCTIONS_ROOMS,
@@ -69,7 +69,7 @@ public class AiProjectSourcesDto {
   }
 
   /**
-   * Linked Instructions rooms, sorted by title.
+   * Linked skill sets, sorted by title.
    * @return instructionsRooms
    */
   @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_INSTRUCTIONS_ROOMS, required = false)
@@ -101,7 +101,7 @@ public class AiProjectSourcesDto {
   }
 
   /**
-   * Linked Knowledge rooms, sorted by title.
+   * Linked knowledge bases, sorted by title.
    * @return knowledgeRooms
    */
   @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_KNOWLEDGE_ROOMS, required = false)

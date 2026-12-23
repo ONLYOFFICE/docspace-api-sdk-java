@@ -18,8 +18,6 @@ Represents a price of the service.
 |**timeBound** | [**TimeBoundDto**](TimeBoundDto.md) | The period the price is effective in. |  [optional] |
 |**status** | **PriceStatus** | The price status. |  [optional] |
 |**created** | **OffsetDateTime** | The date and time when the price was created. |  [optional] |
-|**discountCategoryId** | **Integer** | The discount category ID. |  [optional] |
-|**discountCategory** | [**DiscountCategoryDto**](DiscountCategoryDto.md) | The discount category. |  [optional] |
 
 
 

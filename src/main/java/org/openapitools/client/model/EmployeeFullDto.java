@@ -86,6 +86,7 @@ import java.util.StringJoiner;
   EmployeeFullDto.JSON_PROPERTY_MOBILE_PHONE_ACTIVATION_STATUS,
   EmployeeFullDto.JSON_PROPERTY_IS_S_S_O,
   EmployeeFullDto.JSON_PROPERTY_THEME,
+  EmployeeFullDto.JSON_PROPERTY_PLUGIN_THEME,
   EmployeeFullDto.JSON_PROPERTY_QUOTA_LIMIT,
   EmployeeFullDto.JSON_PROPERTY_USED_SPACE,
   EmployeeFullDto.JSON_PROPERTY_SHARED,
@@ -201,6 +202,9 @@ public class EmployeeFullDto {
 
   public static final String JSON_PROPERTY_THEME = "theme";
   @javax.annotation.Nullable  private DarkThemeSettingsType theme;
+
+  public static final String JSON_PROPERTY_PLUGIN_THEME = "pluginTheme";
+  @javax.annotation.Nullable  private JsonNullable<String> pluginTheme = JsonNullable.<String>undefined();
 
   public static final String JSON_PROPERTY_QUOTA_LIMIT = "quotaLimit";
   @javax.annotation.Nullable  private JsonNullable<Long> quotaLimit = JsonNullable.<Long>undefined();
@@ -1175,6 +1179,37 @@ public class EmployeeFullDto {
     this.theme = theme;
   }
 
+  public EmployeeFullDto pluginTheme(@javax.annotation.Nullable String pluginTheme) {
+    this.pluginTheme = JsonNullable.<String>of(pluginTheme);
+    
+    return this;
+  }
+
+  /**
+   * The plugin theme drawn over `theme`, as the web client writes it: the plugin name and the key of one of its  themes joined by a colon. Only `GET api/2.0/people/@self` fills it. Null in other answers and when the account uses `theme` alone.
+   * @return pluginTheme
+   */
+  @javax.annotation.Nullable  @JsonIgnore
+
+  public String getPluginTheme() {
+        return pluginTheme.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_PLUGIN_THEME, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public JsonNullable<String> getPluginTheme_JsonNullable() {
+    return pluginTheme;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_PLUGIN_THEME)
+  public void setPluginTheme_JsonNullable(JsonNullable<String> pluginTheme) {
+    this.pluginTheme = pluginTheme;
+  }
+
+  public void setPluginTheme(@javax.annotation.Nullable String pluginTheme) {
+    this.pluginTheme = JsonNullable.<String>of(pluginTheme);
+  }
+
   public EmployeeFullDto quotaLimit(@javax.annotation.Nullable Long quotaLimit) {
     this.quotaLimit = JsonNullable.<Long>of(quotaLimit);
     
@@ -1538,6 +1573,7 @@ public class EmployeeFullDto {
         Objects.equals(this.mobilePhoneActivationStatus, employeeFullDto.mobilePhoneActivationStatus) &&
         Objects.equals(this.isSSO, employeeFullDto.isSSO) &&
         Objects.equals(this.theme, employeeFullDto.theme) &&
+        equalsNullable(this.pluginTheme, employeeFullDto.pluginTheme) &&
         equalsNullable(this.quotaLimit, employeeFullDto.quotaLimit) &&
         equalsNullable(this.usedSpace, employeeFullDto.usedSpace) &&
         equalsNullable(this.shared, employeeFullDto.shared) &&
@@ -1557,7 +1593,7 @@ public class EmployeeFullDto {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, displayName, avatar, avatarOriginal, avatarMax, avatarMedium, avatarSmall, profileUrl, hasAvatar, isAnonim, hashCodeNullable(firstName), hashCodeNullable(lastName), hashCodeNullable(userName), hashCodeNullable(email), hashCodeNullable(contacts), status, activationStatus, terminated, hashCodeNullable(department), hashCodeNullable(groups), hashCodeNullable(location), hashCodeNullable(notes), isAdmin, isRoomAdmin, isLDAP, hashCodeNullable(listAdminModules), isOwner, isVisitor, isCollaborator, hashCodeNullable(cultureName), hashCodeNullable(mobilePhone), mobilePhoneActivationStatus, isSSO, theme, hashCodeNullable(quotaLimit), hashCodeNullable(usedSpace), hashCodeNullable(shared), hashCodeNullable(isCustomQuota), aiServicesLimit, hashCodeNullable(loginEventId), hashCodeNullable(authCookieLifetime), createdBy, registrationDate, hashCodeNullable(hasPersonalFolder), hashCodeNullable(tfaAppEnabled));
+    return Objects.hash(id, displayName, avatar, avatarOriginal, avatarMax, avatarMedium, avatarSmall, profileUrl, hasAvatar, isAnonim, hashCodeNullable(firstName), hashCodeNullable(lastName), hashCodeNullable(userName), hashCodeNullable(email), hashCodeNullable(contacts), status, activationStatus, terminated, hashCodeNullable(department), hashCodeNullable(groups), hashCodeNullable(location), hashCodeNullable(notes), isAdmin, isRoomAdmin, isLDAP, hashCodeNullable(listAdminModules), isOwner, isVisitor, isCollaborator, hashCodeNullable(cultureName), hashCodeNullable(mobilePhone), mobilePhoneActivationStatus, isSSO, theme, hashCodeNullable(pluginTheme), hashCodeNullable(quotaLimit), hashCodeNullable(usedSpace), hashCodeNullable(shared), hashCodeNullable(isCustomQuota), aiServicesLimit, hashCodeNullable(loginEventId), hashCodeNullable(authCookieLifetime), createdBy, registrationDate, hashCodeNullable(hasPersonalFolder), hashCodeNullable(tfaAppEnabled));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1605,6 +1641,7 @@ public class EmployeeFullDto {
     sb.append("    mobilePhoneActivationStatus: ").append(toIndentedString(mobilePhoneActivationStatus)).append("\n");
     sb.append("    isSSO: ").append(toIndentedString(isSSO)).append("\n");
     sb.append("    theme: ").append(toIndentedString(theme)).append("\n");
+    sb.append("    pluginTheme: ").append(toIndentedString(pluginTheme)).append("\n");
     sb.append("    quotaLimit: ").append(toIndentedString(quotaLimit)).append("\n");
     sb.append("    usedSpace: ").append(toIndentedString(usedSpace)).append("\n");
     sb.append("    shared: ").append(toIndentedString(shared)).append("\n");
@@ -1996,6 +2033,16 @@ public class EmployeeFullDto {
     if (getTheme() != null) {
       try {
         joiner.add(String.format("%stheme%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getTheme()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
+    // add `pluginTheme` to the URL query string
+    if (getPluginTheme() != null) {
+      try {
+        joiner.add(String.format("%spluginTheme%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getPluginTheme()), "UTF-8").replaceAll("\\+", "%20")));
       } catch (UnsupportedEncodingException e) {
         // Should never happen, UTF-8 is always supported
         throw new RuntimeException(e);

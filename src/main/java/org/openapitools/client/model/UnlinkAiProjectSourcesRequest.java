@@ -35,7 +35,7 @@ import java.net.URLEncoder;
 import java.util.StringJoiner;
 
 /**
- * Rooms to unlink from the AI project.
+ * Rooms to unlink from the AI agent.
  */
 @JsonPropertyOrder({
   UnlinkAiProjectSourcesRequest.JSON_PROPERTY_ROOM_IDS
@@ -64,7 +64,7 @@ public class UnlinkAiProjectSourcesRequest {
   }
 
   /**
-   * IDs of the rooms to unlink. IDs that are not linked to the project are ignored.
+   * IDs of the rooms to unlink. IDs that are not linked to the agent are ignored.
    * @return roomIds
    */
   @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_ROOM_IDS, required = false)

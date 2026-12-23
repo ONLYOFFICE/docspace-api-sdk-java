@@ -40,10 +40,12 @@ import java.util.StringJoiner;
   AiChatEvent.JSON_PROPERTY_TYPE,
   AiChatEvent.JSON_PROPERTY_MESSAGE,
   AiChatEvent.JSON_PROPERTY_MESSAGE_ID,
+  AiChatEvent.JSON_PROPERTY_CLIENT_MESSAGE_ID,
   AiChatEvent.JSON_PROPERTY_IDX,
   AiChatEvent.JSON_PROPERTY_THREAD_ID,
   AiChatEvent.JSON_PROPERTY_AUTO_ALLOW,
   AiChatEvent.JSON_PROPERTY_SERVER_EXECUTED,
+  AiChatEvent.JSON_PROPERTY_HOST_CALL,
   AiChatEvent.JSON_PROPERTY_TITLE,
   AiChatEvent.JSON_PROPERTY_PROFILE_ID
 })
@@ -104,6 +106,9 @@ public class AiChatEvent {
   public static final String JSON_PROPERTY_MESSAGE_ID = "messageId";
   @javax.annotation.Nullable  private String messageId;
 
+  public static final String JSON_PROPERTY_CLIENT_MESSAGE_ID = "clientMessageId";
+  @javax.annotation.Nullable  private String clientMessageId;
+
   public static final String JSON_PROPERTY_IDX = "idx";
   @javax.annotation.Nullable  private BigDecimal idx;
 
@@ -115,6 +120,9 @@ public class AiChatEvent {
 
   public static final String JSON_PROPERTY_SERVER_EXECUTED = "serverExecuted";
   @javax.annotation.Nullable  private Boolean serverExecuted;
+
+  public static final String JSON_PROPERTY_HOST_CALL = "hostCall";
+  @javax.annotation.Nullable  private Boolean hostCall;
 
   public static final String JSON_PROPERTY_TITLE = "title";
   @javax.annotation.Nullable  private String title;
@@ -196,6 +204,30 @@ public class AiChatEvent {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setMessageId(@javax.annotation.Nullable String messageId) {
     this.messageId = messageId;
+  }
+
+  public AiChatEvent clientMessageId(@javax.annotation.Nullable String clientMessageId) {
+    
+    this.clientMessageId = clientMessageId;
+    return this;
+  }
+
+  /**
+   * Client `id` of a queued message (see `QueuedMessages`) that was stored: the consumer takes it out of its queue and shows it in the thread. Absent for the round's own `userMessage`.
+   * @return clientMessageId
+   */
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_CLIENT_MESSAGE_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public String getClientMessageId() {
+    return clientMessageId;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_CLIENT_MESSAGE_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setClientMessageId(@javax.annotation.Nullable String clientMessageId) {
+    this.clientMessageId = clientMessageId;
   }
 
   public AiChatEvent idx(@javax.annotation.Nullable BigDecimal idx) {
@@ -294,6 +326,30 @@ public class AiChatEvent {
     this.serverExecuted = serverExecuted;
   }
 
+  public AiChatEvent hostCall(@javax.annotation.Nullable Boolean hostCall) {
+    
+    this.hostCall = hostCall;
+    return this;
+  }
+
+  /**
+   * Set for the call a round was opened with through `SendStreamInput.seedCall`: no tool list names it, so the consumer runs the host's own function for it, without an approval dialog or tool middleware.
+   * @return hostCall
+   */
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_HOST_CALL, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public Boolean getHostCall() {
+    return hostCall;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_HOST_CALL, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setHostCall(@javax.annotation.Nullable Boolean hostCall) {
+    this.hostCall = hostCall;
+  }
+
   public AiChatEvent title(@javax.annotation.Nullable String title) {
     
     this.title = title;
@@ -354,17 +410,19 @@ public class AiChatEvent {
     return Objects.equals(this.type, aiChatEvent.type) &&
         Objects.equals(this.message, aiChatEvent.message) &&
         Objects.equals(this.messageId, aiChatEvent.messageId) &&
+        Objects.equals(this.clientMessageId, aiChatEvent.clientMessageId) &&
         Objects.equals(this.idx, aiChatEvent.idx) &&
         Objects.equals(this.threadId, aiChatEvent.threadId) &&
         Objects.equals(this.autoAllow, aiChatEvent.autoAllow) &&
         Objects.equals(this.serverExecuted, aiChatEvent.serverExecuted) &&
+        Objects.equals(this.hostCall, aiChatEvent.hostCall) &&
         Objects.equals(this.title, aiChatEvent.title) &&
         Objects.equals(this.profileId, aiChatEvent.profileId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, message, messageId, idx, threadId, autoAllow, serverExecuted, title, profileId);
+    return Objects.hash(type, message, messageId, clientMessageId, idx, threadId, autoAllow, serverExecuted, hostCall, title, profileId);
   }
 
   @Override
@@ -374,10 +432,12 @@ public class AiChatEvent {
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    message: ").append(toIndentedString(message)).append("\n");
     sb.append("    messageId: ").append(toIndentedString(messageId)).append("\n");
+    sb.append("    clientMessageId: ").append(toIndentedString(clientMessageId)).append("\n");
     sb.append("    idx: ").append(toIndentedString(idx)).append("\n");
     sb.append("    threadId: ").append(toIndentedString(threadId)).append("\n");
     sb.append("    autoAllow: ").append(toIndentedString(autoAllow)).append("\n");
     sb.append("    serverExecuted: ").append(toIndentedString(serverExecuted)).append("\n");
+    sb.append("    hostCall: ").append(toIndentedString(hostCall)).append("\n");
     sb.append("    title: ").append(toIndentedString(title)).append("\n");
     sb.append("    profileId: ").append(toIndentedString(profileId)).append("\n");
     sb.append("}");
@@ -452,6 +512,16 @@ public class AiChatEvent {
       }
     }
 
+    // add `clientMessageId` to the URL query string
+    if (getClientMessageId() != null) {
+      try {
+        joiner.add(String.format("%sclientMessageId%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getClientMessageId()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
     // add `idx` to the URL query string
     if (getIdx() != null) {
       try {
@@ -486,6 +556,16 @@ public class AiChatEvent {
     if (getServerExecuted() != null) {
       try {
         joiner.add(String.format("%sserverExecuted%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getServerExecuted()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
+    // add `hostCall` to the URL query string
+    if (getHostCall() != null) {
+      try {
+        joiner.add(String.format("%shostCall%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getHostCall()), "UTF-8").replaceAll("\\+", "%20")));
       } catch (UnsupportedEncodingException e) {
         // Should never happen, UTF-8 is always supported
         throw new RuntimeException(e);

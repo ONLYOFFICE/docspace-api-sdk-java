@@ -37,7 +37,7 @@ import java.net.URLEncoder;
 import java.util.StringJoiner;
 
 /**
- * An Instructions room with its skills.
+ * A skill set with its skills.
  */
 @JsonPropertyOrder({
   AiSkillsRoomDto.JSON_PROPERTY_ID,

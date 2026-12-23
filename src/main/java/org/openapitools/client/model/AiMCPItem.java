@@ -24,6 +24,9 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import org.openapitools.client.model.AiToolAnnotations;
 
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
@@ -43,7 +46,10 @@ import java.util.StringJoiner;
   AiMCPItem.JSON_PROPERTY_SERVER_TYPE,
   AiMCPItem.JSON_PROPERTY_REQUIRE_APPROVAL,
   AiMCPItem.JSON_PROPERTY_ANNOTATIONS,
-  AiMCPItem.JSON_PROPERTY_STRICT
+  AiMCPItem.JSON_PROPERTY_STRICT,
+  AiMCPItem.JSON_PROPERTY_INPUT_EXAMPLES,
+  AiMCPItem.JSON_PROPERTY_DEFER_LOADING,
+  AiMCPItem.JSON_PROPERTY_ALLOWED_CALLERS
 })
 
 public class AiMCPItem {
@@ -70,6 +76,49 @@ public class AiMCPItem {
 
   public static final String JSON_PROPERTY_STRICT = "strict";
   @javax.annotation.Nullable  private Boolean strict;
+
+  public static final String JSON_PROPERTY_INPUT_EXAMPLES = "inputExamples";
+  @javax.annotation.Nullable  private List<Object> inputExamples = new ArrayList<>();
+
+  public static final String JSON_PROPERTY_DEFER_LOADING = "deferLoading";
+  @javax.annotation.Nullable  private Boolean deferLoading;
+
+  /**
+   * Gets or Sets allowedCallers
+   */
+  public enum AllowedCallersEnum {
+    DIRECT(String.valueOf("direct")),
+    
+    PROGRAMMATIC(String.valueOf("programmatic"));
+
+    private String value;
+
+    AllowedCallersEnum(String value) {
+      this.value = value;
+    }
+
+    @JsonValue
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    @JsonCreator
+    public static AllowedCallersEnum fromValue(String value) {
+      for (AllowedCallersEnum b : AllowedCallersEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+  }
+  public static final String JSON_PROPERTY_ALLOWED_CALLERS = "allowedCallers";
+  @javax.annotation.Nullable  private List<AllowedCallersEnum> allowedCallers = new ArrayList<>();
 
   public AiMCPItem() {
   }
@@ -267,6 +316,94 @@ public class AiMCPItem {
     this.strict = strict;
   }
 
+  public AiMCPItem inputExamples(@javax.annotation.Nullable List<Object> inputExamples) {
+    
+    this.inputExamples = inputExamples;
+    return this;
+  }
+
+  public AiMCPItem addInputExamplesItem(Object inputExamplesItem) {
+    if (this.inputExamples == null) {
+      this.inputExamples = new ArrayList<>();
+    }
+    this.inputExamples.add(inputExamplesItem);
+    return this;
+  }
+
+  /**
+   * Sample arguments of a correct call, each one valid against `inputSchema`. Sent as `input_examples` to a provider that takes them (Anthropic refuses the request when an example does not fit the schema); ignored elsewhere.
+   * @return inputExamples
+   */
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_INPUT_EXAMPLES, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public List<Object> getInputExamples() {
+    return inputExamples;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_INPUT_EXAMPLES, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setInputExamples(@javax.annotation.Nullable List<Object> inputExamples) {
+    this.inputExamples = inputExamples;
+  }
+
+  public AiMCPItem deferLoading(@javax.annotation.Nullable Boolean deferLoading) {
+    
+    this.deferLoading = deferLoading;
+    return this;
+  }
+
+  /**
+   * Hold the tool back from the model until the provider's own tool search finds it. A source may set it either way to overrule the engine's own choice (every tool of an MCP server); the engine clears it on a profile whose provider cannot load a tool on demand.
+   * @return deferLoading
+   */
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_DEFER_LOADING, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public Boolean getDeferLoading() {
+    return deferLoading;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_DEFER_LOADING, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setDeferLoading(@javax.annotation.Nullable Boolean deferLoading) {
+    this.deferLoading = deferLoading;
+  }
+
+  public AiMCPItem allowedCallers(@javax.annotation.Nullable List<AllowedCallersEnum> allowedCallers) {
+    
+    this.allowedCallers = allowedCallers;
+    return this;
+  }
+
+  public AiMCPItem addAllowedCallersItem(AllowedCallersEnum allowedCallersItem) {
+    if (this.allowedCallers == null) {
+      this.allowedCallers = new ArrayList<>();
+    }
+    this.allowedCallers.add(allowedCallersItem);
+    return this;
+  }
+
+  /**
+   * Who may call the tool: the model itself (`direct`), code it wrote and the provider runs (`programmatic`), or both. Set by the engine when the host switched programmatic tool calling on, for the tools that run without an approval dialog; cleared on a profile whose provider runs no programs. Absent means direct calls only.
+   * @return allowedCallers
+   */
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_ALLOWED_CALLERS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public List<AllowedCallersEnum> getAllowedCallers() {
+    return allowedCallers;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_ALLOWED_CALLERS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setAllowedCallers(@javax.annotation.Nullable List<AllowedCallersEnum> allowedCallers) {
+    this.allowedCallers = allowedCallers;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -283,12 +420,15 @@ public class AiMCPItem {
         Objects.equals(this.serverType, aiMCPItem.serverType) &&
         Objects.equals(this.requireApproval, aiMCPItem.requireApproval) &&
         Objects.equals(this.annotations, aiMCPItem.annotations) &&
-        Objects.equals(this.strict, aiMCPItem.strict);
+        Objects.equals(this.strict, aiMCPItem.strict) &&
+        Objects.equals(this.inputExamples, aiMCPItem.inputExamples) &&
+        Objects.equals(this.deferLoading, aiMCPItem.deferLoading) &&
+        Objects.equals(this.allowedCallers, aiMCPItem.allowedCallers);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, description, inputSchema, enabled, serverType, requireApproval, annotations, strict);
+    return Objects.hash(name, description, inputSchema, enabled, serverType, requireApproval, annotations, strict, inputExamples, deferLoading, allowedCallers);
   }
 
   @Override
@@ -303,6 +443,9 @@ public class AiMCPItem {
     sb.append("    requireApproval: ").append(toIndentedString(requireApproval)).append("\n");
     sb.append("    annotations: ").append(toIndentedString(annotations)).append("\n");
     sb.append("    strict: ").append(toIndentedString(strict)).append("\n");
+    sb.append("    inputExamples: ").append(toIndentedString(inputExamples)).append("\n");
+    sb.append("    deferLoading: ").append(toIndentedString(deferLoading)).append("\n");
+    sb.append("    allowedCallers: ").append(toIndentedString(allowedCallers)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -422,6 +565,44 @@ public class AiMCPItem {
       } catch (UnsupportedEncodingException e) {
         // Should never happen, UTF-8 is always supported
         throw new RuntimeException(e);
+      }
+    }
+
+    // add `inputExamples` to the URL query string
+    if (getInputExamples() != null) {
+      for (int i = 0; i < getInputExamples().size(); i++) {
+        try {
+          joiner.add(String.format("%sinputExamples%s%s=%s", prefix, suffix,
+              "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix),
+              URLEncoder.encode(String.valueOf(getInputExamples().get(i)), "UTF-8").replaceAll("\\+", "%20")));
+        } catch (UnsupportedEncodingException e) {
+          // Should never happen, UTF-8 is always supported
+          throw new RuntimeException(e);
+        }
+      }
+    }
+
+    // add `deferLoading` to the URL query string
+    if (getDeferLoading() != null) {
+      try {
+        joiner.add(String.format("%sdeferLoading%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getDeferLoading()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
+    // add `allowedCallers` to the URL query string
+    if (getAllowedCallers() != null) {
+      for (int i = 0; i < getAllowedCallers().size(); i++) {
+        try {
+          joiner.add(String.format("%sallowedCallers%s%s=%s", prefix, suffix,
+              "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix),
+              URLEncoder.encode(String.valueOf(getAllowedCallers().get(i)), "UTF-8").replaceAll("\\+", "%20")));
+        } catch (UnsupportedEncodingException e) {
+          // Should never happen, UTF-8 is always supported
+          throw new RuntimeException(e);
+        }
       }
     }
 

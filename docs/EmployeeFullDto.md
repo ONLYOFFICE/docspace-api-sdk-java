@@ -42,6 +42,7 @@ The full list of user parameters.
 |**mobilePhoneActivationStatus** | **MobilePhoneActivationStatus** | The mobile phone activation status. For another account a User or a Guest always gets the default value,  as the phone itself is not returned to them. |  [optional] |
 |**isSSO** | **Boolean** | Specifies if the SSO settings are enabled for the user or not. |  [optional] |
 |**theme** | **DarkThemeSettingsType** | The user theme settings. |  [optional] |
+|**pluginTheme** | **String** | The plugin theme drawn over `theme`, as the web client writes it: the plugin name and the key of one of its  themes joined by a colon. Only `GET api/2.0/people/@self` fills it. Null in other answers and when the account uses `theme` alone. |  [optional] |
 |**quotaLimit** | **Long** | The user quota limit. |  [optional] |
 |**usedSpace** | **Double** | The portal used space of the user. |  [optional] |
 |**shared** | **Boolean** | Specifies if the user has access rights. |  [optional] |

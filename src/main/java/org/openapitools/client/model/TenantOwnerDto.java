@@ -24,7 +24,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import java.time.OffsetDateTime;
+import java.util.UUID;
 import org.openapitools.jackson.nullable.JsonNullable;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -37,133 +37,112 @@ import java.net.URLEncoder;
 import java.util.StringJoiner;
 
 /**
- * Represents a discount category applied to the price.
+ * The owner of a portal.
  */
 @JsonPropertyOrder({
-  DiscountCategoryDto.JSON_PROPERTY_ID,
-  DiscountCategoryDto.JSON_PROPERTY_VALUE_DISCOUNT,
-  DiscountCategoryDto.JSON_PROPERTY_DESCRIPTION,
-  DiscountCategoryDto.JSON_PROPERTY_CREATED
+  TenantOwnerDto.JSON_PROPERTY_ID,
+  TenantOwnerDto.JSON_PROPERTY_EMAIL,
+  TenantOwnerDto.JSON_PROPERTY_DISPLAY_NAME
 })
 
-public class DiscountCategoryDto {
+public class TenantOwnerDto {
   public static final String JSON_PROPERTY_ID = "id";
-  @javax.annotation.Nullable  private Integer id;
+  @javax.annotation.Nullable  private UUID id;
 
-  public static final String JSON_PROPERTY_VALUE_DISCOUNT = "valueDiscount";
-  @javax.annotation.Nullable  private Double valueDiscount;
+  public static final String JSON_PROPERTY_EMAIL = "email";
+  @javax.annotation.Nullable  private JsonNullable<String> email = JsonNullable.<String>undefined();
 
-  public static final String JSON_PROPERTY_DESCRIPTION = "description";
-  @javax.annotation.Nullable  private JsonNullable<String> description = JsonNullable.<String>undefined();
+  public static final String JSON_PROPERTY_DISPLAY_NAME = "displayName";
+  @javax.annotation.Nullable  private JsonNullable<String> displayName = JsonNullable.<String>undefined();
 
-  public static final String JSON_PROPERTY_CREATED = "created";
-  @javax.annotation.Nullable  private OffsetDateTime created;
-
-  public DiscountCategoryDto() {
+  public TenantOwnerDto() {
   }
 
 
-  public DiscountCategoryDto id(@javax.annotation.Nullable Integer id) {
+  public TenantOwnerDto id(@javax.annotation.Nullable UUID id) {
     
     this.id = id;
     return this;
   }
 
   /**
-   * The discount category unique identifier.
+   * The ID of the account of the portal owner.
    * @return id
    */
   @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
-  public Integer getId() {
+  public UUID getId() {
     return id;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setId(@javax.annotation.Nullable Integer id) {
+  public void setId(@javax.annotation.Nullable UUID id) {
     this.id = id;
   }
 
-  public DiscountCategoryDto valueDiscount(@javax.annotation.Nullable Double valueDiscount) {
-    
-    this.valueDiscount = valueDiscount;
-    return this;
-  }
-
-  /**
-   * The discount value.
-   * @return valueDiscount
-   */
-  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_VALUE_DISCOUNT, required = false)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
-  public Double getValueDiscount() {
-    return valueDiscount;
-  }
-
-
-  @JsonProperty(value = JSON_PROPERTY_VALUE_DISCOUNT, required = false)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setValueDiscount(@javax.annotation.Nullable Double valueDiscount) {
-    this.valueDiscount = valueDiscount;
-  }
-
-  public DiscountCategoryDto description(@javax.annotation.Nullable String description) {
-    this.description = JsonNullable.<String>of(description);
+  public TenantOwnerDto email(@javax.annotation.Nullable String email) {
+    this.email = JsonNullable.<String>of(email);
     
     return this;
   }
 
   /**
-   * The discount category description.
-   * @return description
+   * The email address of the portal owner.
+   * @return email
    */
   @javax.annotation.Nullable  @JsonIgnore
 
-  public String getDescription() {
-        return description.orElse(null);
+  public String getEmail() {
+        return email.orElse(null);
   }
 
-  @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = false)
+  @JsonProperty(value = JSON_PROPERTY_EMAIL, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public JsonNullable<String> getDescription_JsonNullable() {
-    return description;
+  public JsonNullable<String> getEmail_JsonNullable() {
+    return email;
   }
   
-  @JsonProperty(JSON_PROPERTY_DESCRIPTION)
-  public void setDescription_JsonNullable(JsonNullable<String> description) {
-    this.description = description;
+  @JsonProperty(JSON_PROPERTY_EMAIL)
+  public void setEmail_JsonNullable(JsonNullable<String> email) {
+    this.email = email;
   }
 
-  public void setDescription(@javax.annotation.Nullable String description) {
-    this.description = JsonNullable.<String>of(description);
+  public void setEmail(@javax.annotation.Nullable String email) {
+    this.email = JsonNullable.<String>of(email);
   }
 
-  public DiscountCategoryDto created(@javax.annotation.Nullable OffsetDateTime created) {
+  public TenantOwnerDto displayName(@javax.annotation.Nullable String displayName) {
+    this.displayName = JsonNullable.<String>of(displayName);
     
-    this.created = created;
     return this;
   }
 
   /**
-   * The date and time when the discount category was created.
-   * @return created
+   * The name of the portal owner, as the portal shows it.
+   * @return displayName
    */
-  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_CREATED, required = false)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  @javax.annotation.Nullable  @JsonIgnore
 
-  public OffsetDateTime getCreated() {
-    return created;
+  public String getDisplayName() {
+        return displayName.orElse(null);
   }
 
-
-  @JsonProperty(value = JSON_PROPERTY_CREATED, required = false)
+  @JsonProperty(value = JSON_PROPERTY_DISPLAY_NAME, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setCreated(@javax.annotation.Nullable OffsetDateTime created) {
-    this.created = created;
+  public JsonNullable<String> getDisplayName_JsonNullable() {
+    return displayName;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_DISPLAY_NAME)
+  public void setDisplayName_JsonNullable(JsonNullable<String> displayName) {
+    this.displayName = displayName;
+  }
+
+  public void setDisplayName(@javax.annotation.Nullable String displayName) {
+    this.displayName = JsonNullable.<String>of(displayName);
   }
 
   @Override
@@ -174,11 +153,10 @@ public class DiscountCategoryDto {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    DiscountCategoryDto discountCategoryDto = (DiscountCategoryDto) o;
-    return Objects.equals(this.id, discountCategoryDto.id) &&
-        Objects.equals(this.valueDiscount, discountCategoryDto.valueDiscount) &&
-        equalsNullable(this.description, discountCategoryDto.description) &&
-        Objects.equals(this.created, discountCategoryDto.created);
+    TenantOwnerDto tenantOwnerDto = (TenantOwnerDto) o;
+    return Objects.equals(this.id, tenantOwnerDto.id) &&
+        equalsNullable(this.email, tenantOwnerDto.email) &&
+        equalsNullable(this.displayName, tenantOwnerDto.displayName);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -187,7 +165,7 @@ public class DiscountCategoryDto {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, valueDiscount, hashCodeNullable(description), created);
+    return Objects.hash(id, hashCodeNullable(email), hashCodeNullable(displayName));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -200,11 +178,10 @@ public class DiscountCategoryDto {
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class DiscountCategoryDto {\n");
+    sb.append("class TenantOwnerDto {\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
-    sb.append("    valueDiscount: ").append(toIndentedString(valueDiscount)).append("\n");
-    sb.append("    description: ").append(toIndentedString(description)).append("\n");
-    sb.append("    created: ").append(toIndentedString(created)).append("\n");
+    sb.append("    email: ").append(toIndentedString(email)).append("\n");
+    sb.append("    displayName: ").append(toIndentedString(displayName)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -262,30 +239,20 @@ public class DiscountCategoryDto {
       }
     }
 
-    // add `valueDiscount` to the URL query string
-    if (getValueDiscount() != null) {
+    // add `email` to the URL query string
+    if (getEmail() != null) {
       try {
-        joiner.add(String.format("%svalueDiscount%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getValueDiscount()), "UTF-8").replaceAll("\\+", "%20")));
+        joiner.add(String.format("%semail%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getEmail()), "UTF-8").replaceAll("\\+", "%20")));
       } catch (UnsupportedEncodingException e) {
         // Should never happen, UTF-8 is always supported
         throw new RuntimeException(e);
       }
     }
 
-    // add `description` to the URL query string
-    if (getDescription() != null) {
+    // add `displayName` to the URL query string
+    if (getDisplayName() != null) {
       try {
-        joiner.add(String.format("%sdescription%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getDescription()), "UTF-8").replaceAll("\\+", "%20")));
-      } catch (UnsupportedEncodingException e) {
-        // Should never happen, UTF-8 is always supported
-        throw new RuntimeException(e);
-      }
-    }
-
-    // add `created` to the URL query string
-    if (getCreated() != null) {
-      try {
-        joiner.add(String.format("%screated%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getCreated()), "UTF-8").replaceAll("\\+", "%20")));
+        joiner.add(String.format("%sdisplayName%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getDisplayName()), "UTF-8").replaceAll("\\+", "%20")));
       } catch (UnsupportedEncodingException e) {
         // Should never happen, UTF-8 is always supported
         throw new RuntimeException(e);

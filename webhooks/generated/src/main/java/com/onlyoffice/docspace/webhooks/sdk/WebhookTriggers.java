@@ -65,6 +65,14 @@ public final class WebhookTriggers {
         types.put("agent.created", RoomPayload.class);
         types.put("agent.updated", RoomPayload.class);
         types.put("agent.deleted", RoomPayload.class);
+        types.put("skillSet.created", RoomPayload.class);
+        types.put("skillSet.updated", RoomPayload.class);
+        types.put("skillSet.deleted", RoomPayload.class);
+        types.put("skillSet.copied", RoomPayload.class);
+        types.put("knowledgeBase.created", RoomPayload.class);
+        types.put("knowledgeBase.updated", RoomPayload.class);
+        types.put("knowledgeBase.deleted", RoomPayload.class);
+        types.put("knowledgeBase.copied", RoomPayload.class);
         PAYLOAD_TYPES = Collections.unmodifiableMap(types);
     }
 
@@ -109,6 +117,14 @@ public final class WebhookTriggers {
         deliveries.put("agent.created", RoomDelivery.class);
         deliveries.put("agent.updated", RoomDelivery.class);
         deliveries.put("agent.deleted", RoomDelivery.class);
+        deliveries.put("skillSet.created", RoomDelivery.class);
+        deliveries.put("skillSet.updated", RoomDelivery.class);
+        deliveries.put("skillSet.deleted", RoomDelivery.class);
+        deliveries.put("skillSet.copied", RoomDelivery.class);
+        deliveries.put("knowledgeBase.created", RoomDelivery.class);
+        deliveries.put("knowledgeBase.updated", RoomDelivery.class);
+        deliveries.put("knowledgeBase.deleted", RoomDelivery.class);
+        deliveries.put("knowledgeBase.copied", RoomDelivery.class);
         DELIVERY_TYPES = Collections.unmodifiableMap(deliveries);
     }
 

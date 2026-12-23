@@ -209,4 +209,44 @@ public final class WebhookRouter extends AbstractWebhookRouter {
     public WebhookRegistration onAgentDeleted(DeliveryHandler<RoomDelivery> handler) {
         return on("agent.deleted", RoomDelivery.class, handler);
     }
+
+    /** Registers a handler for {@code skillSet.created}; closing the result removes it. */
+    public WebhookRegistration onSkillSetCreated(DeliveryHandler<RoomDelivery> handler) {
+        return on("skillSet.created", RoomDelivery.class, handler);
+    }
+
+    /** Registers a handler for {@code skillSet.updated}; closing the result removes it. */
+    public WebhookRegistration onSkillSetUpdated(DeliveryHandler<RoomDelivery> handler) {
+        return on("skillSet.updated", RoomDelivery.class, handler);
+    }
+
+    /** Registers a handler for {@code skillSet.deleted}; closing the result removes it. */
+    public WebhookRegistration onSkillSetDeleted(DeliveryHandler<RoomDelivery> handler) {
+        return on("skillSet.deleted", RoomDelivery.class, handler);
+    }
+
+    /** Registers a handler for {@code skillSet.copied}; closing the result removes it. */
+    public WebhookRegistration onSkillSetCopied(DeliveryHandler<RoomDelivery> handler) {
+        return on("skillSet.copied", RoomDelivery.class, handler);
+    }
+
+    /** Registers a handler for {@code knowledgeBase.created}; closing the result removes it. */
+    public WebhookRegistration onKnowledgeBaseCreated(DeliveryHandler<RoomDelivery> handler) {
+        return on("knowledgeBase.created", RoomDelivery.class, handler);
+    }
+
+    /** Registers a handler for {@code knowledgeBase.updated}; closing the result removes it. */
+    public WebhookRegistration onKnowledgeBaseUpdated(DeliveryHandler<RoomDelivery> handler) {
+        return on("knowledgeBase.updated", RoomDelivery.class, handler);
+    }
+
+    /** Registers a handler for {@code knowledgeBase.deleted}; closing the result removes it. */
+    public WebhookRegistration onKnowledgeBaseDeleted(DeliveryHandler<RoomDelivery> handler) {
+        return on("knowledgeBase.deleted", RoomDelivery.class, handler);
+    }
+
+    /** Registers a handler for {@code knowledgeBase.copied}; closing the result removes it. */
+    public WebhookRegistration onKnowledgeBaseCopied(DeliveryHandler<RoomDelivery> handler) {
+        return on("knowledgeBase.copied", RoomDelivery.class, handler);
+    }
 }

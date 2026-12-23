@@ -50,7 +50,7 @@ import java.util.Set;
 import com.onlyoffice.docspace.webhooks.sdk.JSON;
 
 /**
- * The room carried by a room.* webhook, and the AI agent carried by every agent.* webhook.  Carries no logo, watermark, file lifetime, tags or chat settings; read them from &#x60;GET api/2.0/files/rooms/{id}&#x60;.
+ * The room carried by a room.* webhook, the AI agent carried by every agent.* webhook, the skill set carried by every skillSet.* webhook and the knowledge base carried by every knowledgeBase.* webhook.  Carries no logo, watermark, file lifetime, tags or chat settings; read them from &#x60;GET api/2.0/files/rooms/{id}&#x60;.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.25.0")
 public class RoomPayload {
@@ -726,7 +726,7 @@ public class RoomPayload {
   }
 
   /**
-   * The space used by the room in bytes. Absent for an AI project when the subscription&#39;s creator may not edit it, as the REST API hides it from them: the files of a project belong to the members who added them.
+   * The space used by the room in bytes. Absent for an AI agent when the subscription&#39;s creator may not edit it, as the REST API hides it from them: the files of an agent belong to the members who added them.
    * @return usedSpace
    */
   @javax.annotation.Nullable

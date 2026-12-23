@@ -24,6 +24,9 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import org.openapitools.client.model.AiActionArgs;
 import org.openapitools.client.model.AiThreadMessageLike;
 
@@ -42,7 +45,9 @@ import java.util.StringJoiner;
   AiSendStreamBody.JSON_PROPERTY_ACTION_ARGS,
   AiSendStreamBody.JSON_PROPERTY_ENTITY_ID,
   AiSendStreamBody.JSON_PROPERTY_CONTEXT_ENTITY_ID,
-  AiSendStreamBody.JSON_PROPERTY_PROFILE_ID
+  AiSendStreamBody.JSON_PROPERTY_PROFILE_ID,
+  AiSendStreamBody.JSON_PROPERTY_QUEUED_MESSAGES,
+  AiSendStreamBody.JSON_PROPERTY_QUEUE_ID
 })
 
 public class AiSendStreamBody {
@@ -63,6 +68,12 @@ public class AiSendStreamBody {
 
   public static final String JSON_PROPERTY_PROFILE_ID = "profileId";
   @javax.annotation.Nullable  private String profileId;
+
+  public static final String JSON_PROPERTY_QUEUED_MESSAGES = "queuedMessages";
+  @javax.annotation.Nullable  private List<AiThreadMessageLike> queuedMessages = new ArrayList<>();
+
+  public static final String JSON_PROPERTY_QUEUE_ID = "queueId";
+  @javax.annotation.Nullable  private String queueId;
 
   public AiSendStreamBody() {
   }
@@ -212,6 +223,62 @@ public class AiSendStreamBody {
     this.profileId = profileId;
   }
 
+  public AiSendStreamBody queuedMessages(@javax.annotation.Nullable List<AiThreadMessageLike> queuedMessages) {
+    
+    this.queuedMessages = queuedMessages;
+    return this;
+  }
+
+  public AiSendStreamBody addQueuedMessagesItem(AiThreadMessageLike queuedMessagesItem) {
+    if (this.queuedMessages == null) {
+      this.queuedMessages = new ArrayList<>();
+    }
+    this.queuedMessages.add(queuedMessagesItem);
+    return this;
+  }
+
+  /**
+   * The messages the user queued while a reply ran, as they stood when this request left, oldest first. Each is a user message with a client `id` of 1 to 64 letters, digits, `-` or `_`, and text or an attachment within the limit. The round stores them right after its user message.
+   * @return queuedMessages
+   */
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_QUEUED_MESSAGES, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public List<AiThreadMessageLike> getQueuedMessages() {
+    return queuedMessages;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_QUEUED_MESSAGES, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setQueuedMessages(@javax.annotation.Nullable List<AiThreadMessageLike> queuedMessages) {
+    this.queuedMessages = queuedMessages;
+  }
+
+  public AiSendStreamBody queueId(@javax.annotation.Nullable String queueId) {
+    
+    this.queueId = queueId;
+    return this;
+  }
+
+  /**
+   * Names the round for `POST api/2.0/ai/ai/queue-messages`, which hands it the messages the user queues while it runs. Opens no queue on `send-with-stream-openai`, whose stream reports no stored user message. One that a running round of the caller still holds is refused with 409.
+   * @return queueId
+   */
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_QUEUE_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public String getQueueId() {
+    return queueId;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_QUEUE_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setQueueId(@javax.annotation.Nullable String queueId) {
+    this.queueId = queueId;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -226,12 +293,14 @@ public class AiSendStreamBody {
         Objects.equals(this.actionArgs, aiSendStreamBody.actionArgs) &&
         Objects.equals(this.entityId, aiSendStreamBody.entityId) &&
         Objects.equals(this.contextEntityId, aiSendStreamBody.contextEntityId) &&
-        Objects.equals(this.profileId, aiSendStreamBody.profileId);
+        Objects.equals(this.profileId, aiSendStreamBody.profileId) &&
+        Objects.equals(this.queuedMessages, aiSendStreamBody.queuedMessages) &&
+        Objects.equals(this.queueId, aiSendStreamBody.queueId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(threadId, userMessage, actionArgs, entityId, contextEntityId, profileId);
+    return Objects.hash(threadId, userMessage, actionArgs, entityId, contextEntityId, profileId, queuedMessages, queueId);
   }
 
   @Override
@@ -244,6 +313,8 @@ public class AiSendStreamBody {
     sb.append("    entityId: ").append(toIndentedString(entityId)).append("\n");
     sb.append("    contextEntityId: ").append(toIndentedString(contextEntityId)).append("\n");
     sb.append("    profileId: ").append(toIndentedString(profileId)).append("\n");
+    sb.append("    queuedMessages: ").append(toIndentedString(queuedMessages)).append("\n");
+    sb.append("    queueId: ").append(toIndentedString(queueId)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -335,6 +406,26 @@ public class AiSendStreamBody {
     if (getProfileId() != null) {
       try {
         joiner.add(String.format("%sprofileId%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getProfileId()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
+    // add `queuedMessages` to the URL query string
+    if (getQueuedMessages() != null) {
+      for (int i = 0; i < getQueuedMessages().size(); i++) {
+        if (getQueuedMessages().get(i) != null) {
+          joiner.add(getQueuedMessages().get(i).toUrlQueryString(String.format("%squeuedMessages%s%s", prefix, suffix,
+              "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+        }
+      }
+    }
+
+    // add `queueId` to the URL query string
+    if (getQueueId() != null) {
+      try {
+        joiner.add(String.format("%squeueId%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getQueueId()), "UTF-8").replaceAll("\\+", "%20")));
       } catch (UnsupportedEncodingException e) {
         // Should never happen, UTF-8 is always supported
         throw new RuntimeException(e);

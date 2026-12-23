@@ -64,6 +64,8 @@ public enum AiBuiltinProviderType {
   
   GPT4ALL("gpt4all"),
   
+  PERPLEXITY("perplexity"),
+  
   ONLYOFFICE("onlyoffice"),
   
   EXTERNAL("external");

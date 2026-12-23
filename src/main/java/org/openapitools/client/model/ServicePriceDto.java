@@ -25,14 +25,9 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import java.time.OffsetDateTime;
-import org.openapitools.client.model.DiscountCategoryDto;
 import org.openapitools.client.model.PriceStatus;
 import org.openapitools.client.model.PriceTimeUnit;
 import org.openapitools.client.model.TimeBoundDto;
-import org.openapitools.jackson.nullable.JsonNullable;
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import org.openapitools.jackson.nullable.JsonNullable;
-import java.util.NoSuchElementException;
 
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonTypeName;
@@ -53,9 +48,7 @@ import java.util.StringJoiner;
   ServicePriceDto.JSON_PROPERTY_SERVICE_PRICE,
   ServicePriceDto.JSON_PROPERTY_TIME_BOUND,
   ServicePriceDto.JSON_PROPERTY_STATUS,
-  ServicePriceDto.JSON_PROPERTY_CREATED,
-  ServicePriceDto.JSON_PROPERTY_DISCOUNT_CATEGORY_ID,
-  ServicePriceDto.JSON_PROPERTY_DISCOUNT_CATEGORY
+  ServicePriceDto.JSON_PROPERTY_CREATED
 })
 
 public class ServicePriceDto {
@@ -88,12 +81,6 @@ public class ServicePriceDto {
 
   public static final String JSON_PROPERTY_CREATED = "created";
   @javax.annotation.Nullable  private OffsetDateTime created;
-
-  public static final String JSON_PROPERTY_DISCOUNT_CATEGORY_ID = "discountCategoryId";
-  @javax.annotation.Nullable  private JsonNullable<Integer> discountCategoryId = JsonNullable.<Integer>undefined();
-
-  public static final String JSON_PROPERTY_DISCOUNT_CATEGORY = "discountCategory";
-  @javax.annotation.Nullable  private DiscountCategoryDto discountCategory;
 
   public ServicePriceDto() {
   }
@@ -339,61 +326,6 @@ public class ServicePriceDto {
     this.created = created;
   }
 
-  public ServicePriceDto discountCategoryId(@javax.annotation.Nullable Integer discountCategoryId) {
-    this.discountCategoryId = JsonNullable.<Integer>of(discountCategoryId);
-    
-    return this;
-  }
-
-  /**
-   * The discount category ID.
-   * @return discountCategoryId
-   */
-  @javax.annotation.Nullable  @JsonIgnore
-
-  public Integer getDiscountCategoryId() {
-        return discountCategoryId.orElse(null);
-  }
-
-  @JsonProperty(value = JSON_PROPERTY_DISCOUNT_CATEGORY_ID, required = false)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public JsonNullable<Integer> getDiscountCategoryId_JsonNullable() {
-    return discountCategoryId;
-  }
-  
-  @JsonProperty(JSON_PROPERTY_DISCOUNT_CATEGORY_ID)
-  public void setDiscountCategoryId_JsonNullable(JsonNullable<Integer> discountCategoryId) {
-    this.discountCategoryId = discountCategoryId;
-  }
-
-  public void setDiscountCategoryId(@javax.annotation.Nullable Integer discountCategoryId) {
-    this.discountCategoryId = JsonNullable.<Integer>of(discountCategoryId);
-  }
-
-  public ServicePriceDto discountCategory(@javax.annotation.Nullable DiscountCategoryDto discountCategory) {
-    
-    this.discountCategory = discountCategory;
-    return this;
-  }
-
-  /**
-   * The discount category.
-   * @return discountCategory
-   */
-  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_DISCOUNT_CATEGORY, required = false)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
-  public DiscountCategoryDto getDiscountCategory() {
-    return discountCategory;
-  }
-
-
-  @JsonProperty(value = JSON_PROPERTY_DISCOUNT_CATEGORY, required = false)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setDiscountCategory(@javax.annotation.Nullable DiscountCategoryDto discountCategory) {
-    this.discountCategory = discountCategory;
-  }
-
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -412,25 +344,12 @@ public class ServicePriceDto {
         Objects.equals(this.servicePrice, servicePriceDto.servicePrice) &&
         Objects.equals(this.timeBound, servicePriceDto.timeBound) &&
         Objects.equals(this.status, servicePriceDto.status) &&
-        Objects.equals(this.created, servicePriceDto.created) &&
-        equalsNullable(this.discountCategoryId, servicePriceDto.discountCategoryId) &&
-        Objects.equals(this.discountCategory, servicePriceDto.discountCategory);
-  }
-
-  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
-    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
+        Objects.equals(this.created, servicePriceDto.created);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, accountNumber, serviceId, timeUnit, costPrice, extraCharge, servicePrice, timeBound, status, created, hashCodeNullable(discountCategoryId), discountCategory);
-  }
-
-  private static <T> int hashCodeNullable(JsonNullable<T> a) {
-    if (a == null) {
-      return 1;
-    }
-    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
+    return Objects.hash(id, accountNumber, serviceId, timeUnit, costPrice, extraCharge, servicePrice, timeBound, status, created);
   }
 
   @Override
@@ -447,8 +366,6 @@ public class ServicePriceDto {
     sb.append("    timeBound: ").append(toIndentedString(timeBound)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    created: ").append(toIndentedString(created)).append("\n");
-    sb.append("    discountCategoryId: ").append(toIndentedString(discountCategoryId)).append("\n");
-    sb.append("    discountCategory: ").append(toIndentedString(discountCategory)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -589,21 +506,6 @@ public class ServicePriceDto {
         // Should never happen, UTF-8 is always supported
         throw new RuntimeException(e);
       }
-    }
-
-    // add `discountCategoryId` to the URL query string
-    if (getDiscountCategoryId() != null) {
-      try {
-        joiner.add(String.format("%sdiscountCategoryId%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getDiscountCategoryId()), "UTF-8").replaceAll("\\+", "%20")));
-      } catch (UnsupportedEncodingException e) {
-        // Should never happen, UTF-8 is always supported
-        throw new RuntimeException(e);
-      }
-    }
-
-    // add `discountCategory` to the URL query string
-    if (getDiscountCategory() != null) {
-      joiner.add(getDiscountCategory().toUrlQueryString(prefix + "discountCategory" + suffix));
     }
 
     return joiner.toString();

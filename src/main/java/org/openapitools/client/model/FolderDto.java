@@ -31,6 +31,7 @@ import java.net.URI;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.openapitools.client.model.AiSummaryDto;
 import org.openapitools.client.model.ApiDateTime;
 import org.openapitools.client.model.ChatSettingsDto;
 import org.openapitools.client.model.EmployeeDto;
@@ -45,6 +46,7 @@ import org.openapitools.client.model.LogoDto;
 import org.openapitools.client.model.MetadataMatchDto;
 import org.openapitools.client.model.RoomDataLifetimeDto;
 import org.openapitools.client.model.RoomType;
+import org.openapitools.client.model.VectorizationStatus;
 import org.openapitools.client.model.WatermarkDto;
 import org.openapitools.jackson.nullable.JsonNullable;
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -88,7 +90,9 @@ import java.util.StringJoiner;
   FolderDto.JSON_PROPERTY_SAVE_FORM_AS_X_L_S_X,
   FolderDto.JSON_PROPERTY_SEND_FORM_TO_EXTERNAL_D_B,
   FolderDto.JSON_PROPERTY_ORIGINAL_FORM_ID,
-  FolderDto.JSON_PROPERTY_LINKED_PROJECTS_COUNT
+  FolderDto.JSON_PROPERTY_LINKED_PROJECTS_COUNT,
+  FolderDto.JSON_PROPERTY_VECTORIZATION_STATUS,
+  FolderDto.JSON_PROPERTY_AI_SUMMARY
 })
 
 @JsonIgnoreProperties(
@@ -181,6 +185,12 @@ public class FolderDto extends FileEntryDto {
 
   public static final String JSON_PROPERTY_LINKED_PROJECTS_COUNT = "linkedProjectsCount";
   @javax.annotation.Nullable  private JsonNullable<Integer> linkedProjectsCount = JsonNullable.<Integer>undefined();
+
+  public static final String JSON_PROPERTY_VECTORIZATION_STATUS = "vectorizationStatus";
+  @javax.annotation.Nullable  private VectorizationStatus vectorizationStatus;
+
+  public static final String JSON_PROPERTY_AI_SUMMARY = "aiSummary";
+  @javax.annotation.Nullable  private AiSummaryDto aiSummary;
 
   public FolderDto() {
 
@@ -957,6 +967,54 @@ public class FolderDto extends FileEntryDto {
     this.linkedProjectsCount = JsonNullable.<Integer>of(linkedProjectsCount);
   }
 
+  public FolderDto vectorizationStatus(@javax.annotation.Nullable VectorizationStatus vectorizationStatus) {
+    
+    this.vectorizationStatus = vectorizationStatus;
+    return this;
+  }
+
+  /**
+   * How far the indexing of a Knowledge room's files for AI search has got, taken over all of them: `Failed` when  the indexing of any file failed, otherwise `InProgress` while any file is still being indexed, otherwise  `Completed`. It is the `vectorizationStatus` of the files in the room as `GET api/2.0/files/{folderId}`  returns them, so a file whose indexing stopped without an answer counts as `InProgress`. Null for a Knowledge  room that holds no file queued for indexing, for every other room type and for a folder that is not a room.
+   * @return vectorizationStatus
+   */
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_VECTORIZATION_STATUS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public VectorizationStatus getVectorizationStatus() {
+    return vectorizationStatus;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_VECTORIZATION_STATUS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setVectorizationStatus(@javax.annotation.Nullable VectorizationStatus vectorizationStatus) {
+    this.vectorizationStatus = vectorizationStatus;
+  }
+
+  public FolderDto aiSummary(@javax.annotation.Nullable AiSummaryDto aiSummary) {
+    
+    this.aiSummary = aiSummary;
+    return this;
+  }
+
+  /**
+   * The chat model and the linked Instructions and Knowledge rooms of an AI project. Filled in for an AI project  only: null for every other room type and for a folder that is not a room.
+   * @return aiSummary
+   */
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_AI_SUMMARY, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public AiSummaryDto getAiSummary() {
+    return aiSummary;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_AI_SUMMARY, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setAiSummary(@javax.annotation.Nullable AiSummaryDto aiSummary) {
+    this.aiSummary = aiSummary;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -994,6 +1052,8 @@ public class FolderDto extends FileEntryDto {
         equalsNullable(this.sendFormToExternalDB, folderDto.sendFormToExternalDB) &&
         equalsNullable(this.originalFormId, folderDto.originalFormId) &&
         equalsNullable(this.linkedProjectsCount, folderDto.linkedProjectsCount) &&
+        Objects.equals(this.vectorizationStatus, folderDto.vectorizationStatus) &&
+        Objects.equals(this.aiSummary, folderDto.aiSummary) &&
         super.equals(o);
   }
 
@@ -1003,7 +1063,7 @@ public class FolderDto extends FileEntryDto {
 
   @Override
   public int hashCode() {
-    return Objects.hash(parentId, filesCount, foldersCount, hashCodeNullable(isShareable), _new, mute, hashCodeNullable(tags), logo, pinned, roomType, _private, indexing, denyDownload, lifetime, watermark, type, hashCodeNullable(inRoom), hashCodeNullable(quotaLimit), hashCodeNullable(isCustomQuota), hashCodeNullable(usedSpace), hashCodeNullable(passwordProtected), hashCodeNullable(expired), chatSettings, rootRoomType, hashCodeNullable(saveFormAsXLSX), hashCodeNullable(sendFormToExternalDB), hashCodeNullable(originalFormId), hashCodeNullable(linkedProjectsCount), super.hashCode());
+    return Objects.hash(parentId, filesCount, foldersCount, hashCodeNullable(isShareable), _new, mute, hashCodeNullable(tags), logo, pinned, roomType, _private, indexing, denyDownload, lifetime, watermark, type, hashCodeNullable(inRoom), hashCodeNullable(quotaLimit), hashCodeNullable(isCustomQuota), hashCodeNullable(usedSpace), hashCodeNullable(passwordProtected), hashCodeNullable(expired), chatSettings, rootRoomType, hashCodeNullable(saveFormAsXLSX), hashCodeNullable(sendFormToExternalDB), hashCodeNullable(originalFormId), hashCodeNullable(linkedProjectsCount), vectorizationStatus, aiSummary, super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1046,6 +1106,8 @@ public class FolderDto extends FileEntryDto {
     sb.append("    sendFormToExternalDB: ").append(toIndentedString(sendFormToExternalDB)).append("\n");
     sb.append("    originalFormId: ").append(toIndentedString(originalFormId)).append("\n");
     sb.append("    linkedProjectsCount: ").append(toIndentedString(linkedProjectsCount)).append("\n");
+    sb.append("    vectorizationStatus: ").append(toIndentedString(vectorizationStatus)).append("\n");
+    sb.append("    aiSummary: ").append(toIndentedString(aiSummary)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -1714,6 +1776,21 @@ public class FolderDto extends FileEntryDto {
         // Should never happen, UTF-8 is always supported
         throw new RuntimeException(e);
       }
+    }
+
+    // add `vectorizationStatus` to the URL query string
+    if (getVectorizationStatus() != null) {
+      try {
+        joiner.add(String.format("%svectorizationStatus%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getVectorizationStatus()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
+    // add `aiSummary` to the URL query string
+    if (getAiSummary() != null) {
+      joiner.add(getAiSummary().toUrlQueryString(prefix + "aiSummary" + suffix));
     }
 
     return joiner.toString();

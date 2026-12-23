@@ -2,7 +2,7 @@
 
 # AiSkillsDto
 
-Instructions rooms with their skills.
+Skill sets with their skills.
 
 ## Properties
 

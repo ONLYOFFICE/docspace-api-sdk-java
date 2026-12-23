@@ -2,7 +2,7 @@
 
 # AiSkillsRoomDto
 
-An Instructions room with its skills.
+A skill set with its skills.
 
 ## Properties
 

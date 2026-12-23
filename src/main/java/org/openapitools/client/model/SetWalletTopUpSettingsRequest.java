@@ -158,7 +158,7 @@ public class SetWalletTopUpSettingsRequest {
   }
 
   /**
-   * The three-letter ISO 4217 code both amounts are expressed in; it has to be the currency of the wallet.
+   * The three-letter ISO 4217 code both amounts are expressed in: a `currency` of `subAccounts` in  `GET api/2.0/portal/payment/customer/balance`, in the same letter case.
    * @return currency
    */
   @javax.annotation.Nullable  @JsonIgnore

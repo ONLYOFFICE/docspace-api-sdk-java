@@ -9,6 +9,7 @@ The interface theme the calling account has chosen.
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**theme** | **DarkThemeSettingsType** | The theme type. |  [optional] |
+|**pluginTheme** | **String** | The plugin theme drawn over `theme`, as the web client writes it: the plugin name and the key of one of its  themes joined by a colon. Null when the account uses `theme` alone. |  [optional] |
 |**lastModified** | **OffsetDateTime** | The last modified date. |  [optional] |
 
 

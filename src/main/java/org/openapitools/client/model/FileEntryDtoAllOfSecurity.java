@@ -81,7 +81,8 @@ import java.util.StringJoiner;
   FileEntryDtoAllOfSecurity.JSON_PROPERTY_UPDATE_XLSX,
   FileEntryDtoAllOfSecurity.JSON_PROPERTY_ANALYZE_RESPONSES,
   FileEntryDtoAllOfSecurity.JSON_PROPERTY_CAN_USE_AI,
-  FileEntryDtoAllOfSecurity.JSON_PROPERTY_HISTORY_EXPORT
+  FileEntryDtoAllOfSecurity.JSON_PROPERTY_HISTORY_EXPORT,
+  FileEntryDtoAllOfSecurity.JSON_PROPERTY_CREATE_KNOWLEDGE_BASE
 })
 @JsonTypeName("FileEntryDto_allOf_security")
 
@@ -226,6 +227,9 @@ public class FileEntryDtoAllOfSecurity {
 
   public static final String JSON_PROPERTY_HISTORY_EXPORT = "HistoryExport";
   @javax.annotation.Nullable  private Boolean historyExport;
+
+  public static final String JSON_PROPERTY_CREATE_KNOWLEDGE_BASE = "CreateKnowledgeBase";
+  @javax.annotation.Nullable  private Boolean createKnowledgeBase;
 
   public FileEntryDtoAllOfSecurity() {
   }
@@ -1359,6 +1363,30 @@ public class FileEntryDtoAllOfSecurity {
     this.historyExport = historyExport;
   }
 
+  public FileEntryDtoAllOfSecurity createKnowledgeBase(@javax.annotation.Nullable Boolean createKnowledgeBase) {
+    
+    this.createKnowledgeBase = createKnowledgeBase;
+    return this;
+  }
+
+  /**
+   * Get createKnowledgeBase
+   * @return createKnowledgeBase
+   */
+  @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_CREATE_KNOWLEDGE_BASE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public Boolean getCreateKnowledgeBase() {
+    return createKnowledgeBase;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_CREATE_KNOWLEDGE_BASE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setCreateKnowledgeBase(@javax.annotation.Nullable Boolean createKnowledgeBase) {
+    this.createKnowledgeBase = createKnowledgeBase;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -1414,12 +1442,13 @@ public class FileEntryDtoAllOfSecurity {
         Objects.equals(this.updateXlsx, fileEntryDtoAllOfSecurity.updateXlsx) &&
         Objects.equals(this.analyzeResponses, fileEntryDtoAllOfSecurity.analyzeResponses) &&
         Objects.equals(this.canUseAi, fileEntryDtoAllOfSecurity.canUseAi) &&
-        Objects.equals(this.historyExport, fileEntryDtoAllOfSecurity.historyExport);
+        Objects.equals(this.historyExport, fileEntryDtoAllOfSecurity.historyExport) &&
+        Objects.equals(this.createKnowledgeBase, fileEntryDtoAllOfSecurity.createKnowledgeBase);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(read, comment, fillForms, review, create, createFrom, edit, delete, customFilter, editRoom, rename, readHistory, lock, editHistory, copyTo, copy, moveTo, move, pin, mute, editAccess, duplicate, submitToFormGallery, download, convert, copySharedLink, readLinks, reconnect, createRoomFrom, copyLink, embed, changeOwner, indexExport, startFilling, fillingStatus, resetFilling, stopFilling, openForm, editInternal, editExpiration, vectorization, askAi, useChat, updateXlsx, analyzeResponses, canUseAi, historyExport);
+    return Objects.hash(read, comment, fillForms, review, create, createFrom, edit, delete, customFilter, editRoom, rename, readHistory, lock, editHistory, copyTo, copy, moveTo, move, pin, mute, editAccess, duplicate, submitToFormGallery, download, convert, copySharedLink, readLinks, reconnect, createRoomFrom, copyLink, embed, changeOwner, indexExport, startFilling, fillingStatus, resetFilling, stopFilling, openForm, editInternal, editExpiration, vectorization, askAi, useChat, updateXlsx, analyzeResponses, canUseAi, historyExport, createKnowledgeBase);
   }
 
   @Override
@@ -1473,6 +1502,7 @@ public class FileEntryDtoAllOfSecurity {
     sb.append("    analyzeResponses: ").append(toIndentedString(analyzeResponses)).append("\n");
     sb.append("    canUseAi: ").append(toIndentedString(canUseAi)).append("\n");
     sb.append("    historyExport: ").append(toIndentedString(historyExport)).append("\n");
+    sb.append("    createKnowledgeBase: ").append(toIndentedString(createKnowledgeBase)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -1984,6 +2014,16 @@ public class FileEntryDtoAllOfSecurity {
     if (getHistoryExport() != null) {
       try {
         joiner.add(String.format("%sHistoryExport%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getHistoryExport()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
+    // add `CreateKnowledgeBase` to the URL query string
+    if (getCreateKnowledgeBase() != null) {
+      try {
+        joiner.add(String.format("%sCreateKnowledgeBase%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getCreateKnowledgeBase()), "UTF-8").replaceAll("\\+", "%20")));
       } catch (UnsupportedEncodingException e) {
         // Should never happen, UTF-8 is always supported
         throw new RuntimeException(e);

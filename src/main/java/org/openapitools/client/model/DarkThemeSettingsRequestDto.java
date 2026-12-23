@@ -25,6 +25,10 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import org.openapitools.client.model.DarkThemeSettingsType;
+import org.openapitools.jackson.nullable.JsonNullable;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import org.openapitools.jackson.nullable.JsonNullable;
+import java.util.NoSuchElementException;
 
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonTypeName;
@@ -36,12 +40,16 @@ import java.util.StringJoiner;
  * The theme settings request parameters.
  */
 @JsonPropertyOrder({
-  DarkThemeSettingsRequestDto.JSON_PROPERTY_THEME
+  DarkThemeSettingsRequestDto.JSON_PROPERTY_THEME,
+  DarkThemeSettingsRequestDto.JSON_PROPERTY_PLUGIN_THEME
 })
 
 public class DarkThemeSettingsRequestDto {
   public static final String JSON_PROPERTY_THEME = "theme";
   @javax.annotation.Nonnull  private DarkThemeSettingsType theme;
+
+  public static final String JSON_PROPERTY_PLUGIN_THEME = "pluginTheme";
+  @javax.annotation.Nullable  private JsonNullable<String> pluginTheme = JsonNullable.<String>undefined();
 
   public DarkThemeSettingsRequestDto() {
   }
@@ -71,6 +79,37 @@ public class DarkThemeSettingsRequestDto {
     this.theme = theme;
   }
 
+  public DarkThemeSettingsRequestDto pluginTheme(@javax.annotation.Nullable String pluginTheme) {
+    this.pluginTheme = JsonNullable.<String>of(pluginTheme);
+    
+    return this;
+  }
+
+  /**
+   * The plugin theme to draw over `theme`, as the web client writes it: the plugin name and the key of one of its  themes joined by a colon.
+   * @return pluginTheme
+   */
+  @javax.annotation.Nullable  @JsonIgnore
+
+  public String getPluginTheme() {
+        return pluginTheme.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_PLUGIN_THEME, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public JsonNullable<String> getPluginTheme_JsonNullable() {
+    return pluginTheme;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_PLUGIN_THEME)
+  public void setPluginTheme_JsonNullable(JsonNullable<String> pluginTheme) {
+    this.pluginTheme = pluginTheme;
+  }
+
+  public void setPluginTheme(@javax.annotation.Nullable String pluginTheme) {
+    this.pluginTheme = JsonNullable.<String>of(pluginTheme);
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -80,12 +119,24 @@ public class DarkThemeSettingsRequestDto {
       return false;
     }
     DarkThemeSettingsRequestDto darkThemeSettingsRequestDto = (DarkThemeSettingsRequestDto) o;
-    return Objects.equals(this.theme, darkThemeSettingsRequestDto.theme);
+    return Objects.equals(this.theme, darkThemeSettingsRequestDto.theme) &&
+        equalsNullable(this.pluginTheme, darkThemeSettingsRequestDto.pluginTheme);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(theme);
+    return Objects.hash(theme, hashCodeNullable(pluginTheme));
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -93,6 +144,7 @@ public class DarkThemeSettingsRequestDto {
     StringBuilder sb = new StringBuilder();
     sb.append("class DarkThemeSettingsRequestDto {\n");
     sb.append("    theme: ").append(toIndentedString(theme)).append("\n");
+    sb.append("    pluginTheme: ").append(toIndentedString(pluginTheme)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -144,6 +196,16 @@ public class DarkThemeSettingsRequestDto {
     if (getTheme() != null) {
       try {
         joiner.add(String.format("%stheme%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getTheme()), "UTF-8").replaceAll("\\+", "%20")));
+      } catch (UnsupportedEncodingException e) {
+        // Should never happen, UTF-8 is always supported
+        throw new RuntimeException(e);
+      }
+    }
+
+    // add `pluginTheme` to the URL query string
+    if (getPluginTheme() != null) {
+      try {
+        joiner.add(String.format("%spluginTheme%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getPluginTheme()), "UTF-8").replaceAll("\\+", "%20")));
       } catch (UnsupportedEncodingException e) {
         // Should never happen, UTF-8 is always supported
         throw new RuntimeException(e);

@@ -32,7 +32,7 @@ import java.net.URLEncoder;
 import java.util.StringJoiner;
 
 /**
- * A skill of an Instructions room: a Markdown file in the room root with a YAML frontmatter.
+ * A skill of a skill set: a Markdown file in the room root with a YAML frontmatter.
  */
 @JsonPropertyOrder({
   AiSkillDto.JSON_PROPERTY_ID,

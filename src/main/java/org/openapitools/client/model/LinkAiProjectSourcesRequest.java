@@ -35,7 +35,7 @@ import java.net.URLEncoder;
 import java.util.StringJoiner;
 
 /**
- * Rooms to link to the AI project.
+ * Rooms to link to the AI agent.
  */
 @JsonPropertyOrder({
   LinkAiProjectSourcesRequest.JSON_PROPERTY_ROOM_IDS
@@ -64,7 +64,7 @@ public class LinkAiProjectSourcesRequest {
   }
 
   /**
-   * IDs of the Instructions and Knowledge rooms to link. Each must be an active room the caller can read; rooms already linked are skipped.
+   * IDs of the skill sets and knowledge bases to link. Each must be an active room the caller can read; rooms already linked are skipped.
    * @return roomIds
    */
   @javax.annotation.Nullable  @JsonProperty(value = JSON_PROPERTY_ROOM_IDS, required = false)

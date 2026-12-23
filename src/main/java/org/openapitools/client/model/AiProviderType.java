@@ -28,7 +28,7 @@ import java.net.URLEncoder;
 import java.util.StringJoiner;
 
 /**
- * Provider type identifier. Accepts all 17 built-in types with autocomplete, plus any custom `string` for dynamically registered providers.
+ * Provider type identifier. Accepts all 18 built-in types with autocomplete, plus any custom `string` for dynamically registered providers.
  */
 @JsonPropertyOrder({
 })

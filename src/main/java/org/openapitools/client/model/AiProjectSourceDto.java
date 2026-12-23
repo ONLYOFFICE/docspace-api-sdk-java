@@ -33,7 +33,7 @@ import java.net.URLEncoder;
 import java.util.StringJoiner;
 
 /**
- * A room linked to an AI project as its source.
+ * A room linked to an AI agent as its source.
  */
 @JsonPropertyOrder({
   AiProjectSourceDto.JSON_PROPERTY_ID,
